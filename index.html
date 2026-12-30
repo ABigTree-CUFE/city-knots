@@ -293,6 +293,141 @@ button.goal:hover{text-decoration:underline}
 </main>
 <div id="modal" hidden></div>
 <script>
+// Inline, opt-in, independent of the game save and of the teacher editor.
+(function(settings){
+'use strict';
+try {
+ const {game,version,endpoint,keys,site}=settings;
+ if(location.origin!==site||window.self!==window.top||!window.crypto?.getRandomValues||!window.fetch)return;
+ const key='cufe.lessons.stats.v1.'+game;
+ const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ let consent=null,current=null,pending=null,ready=false,prompt,control,visitLogged=false;
+ const lifetime=90*86400000;
+ const load=()=>{try{
+   const c=JSON.parse(localStorage.getItem(key));
+   if(c&&c.until>Date.now()&&c.until<=Date.now()+lifetime&&(c.id===false||typeof c.id==='string'&&/^[0-9a-f]{32}$/.test(c.id)))return c;
+ }catch{}return null};
+ const on=()=>!!consent?.id&&consent.until>Date.now();
+ function send(row){
+  if(!on())return;
+  try{
+   const payload=JSON.stringify(row);
+   fetch(endpoint+'/v1/collect',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:payload}).catch(()=>{});
+  }catch{}
+ }
+ function entry(mode,level,retry,seed){
+  return {id:uuid(),visitor:consent.id,game,level,mode,retry:+!!retry,seed:game==='city'&&Number.isSafeInteger(seed)&&seed>0?seed:null,version,
+    outcome:'view',seconds:0,actions:{},ending:'',rate:null,operation:null,rev:0};
+ }
+ function tick(){
+  if(!current)return;
+  const t=performance.now();
+  if(current.start!=null)current.ms+=Math.max(0,Math.min(60000,t-current.start));
+  current.start=document.hidden||prompt?.open?null:t;
+ }
+ function snapshot(outcome){
+  if(!current||!on())return;
+  tick();
+  const r=current.row;
+  r.seconds=Math.min(86400,Math.floor(current.ms/1000));
+  if(r.outcome===outcome&&!current.dirty&&r.rev&&outcome==='partial')return;
+  current.dirty=false;r.rev++;r.outcome=outcome;send(r);
+ }
+ function activate(){
+  if(!ready||!on()||!pending||current)return;
+  const {mode,level,retry,seed}=pending;
+  current={row:entry(mode,level,retry,seed),start:null,ms:0,dirty:true};
+  snapshot('playing');
+ }
+ function setup(){
+  if(!ready||!on())return;
+  if(!visitLogged){
+    const r=entry('visit',-1,false,null);r.rev=1;send(r);visitLogged=true;
+  }
+  if(game==='heirs')activate();
+ }
+ function begin(info){
+  snapshot('partial');current=null;
+  pending={level:info.level,mode:info.mode,retry:info.retry,seed:info.seed};
+  if(game==='heirs')activate();
+ }
+ function action(name,n=1){
+  if(!keys.includes(name)||!Number.isInteger(n)||!on())return;
+  activate();if(!current)return;
+  const a=current.row.actions;
+  const v=Math.min(9999,(a[name]||0)+n);
+  if(v>0)a[name]=v;else delete a[name];
+  tick();current.dirty=true;
+ }
+ function finish(result){
+  activate();
+  if(current&&on()){
+   const r=current.row;
+   r.ending=result.ending||'';
+   if(game==='city'){
+    r.rate=Number.isFinite(result.rate)?result.rate:null;
+    r.operation=Number.isFinite(result.operation)?result.operation:null;
+   }
+   snapshot(result.outcome);
+  }
+  pending=null;current=null;
+ }
+ window.LessonStats=Object.freeze({begin,action,finish});
+ function change(choice){
+  if(!choice?.id||choice?.id!==consent?.id){
+   if(current)pending=null;
+   current=null;visitLogged=false;
+  }
+  consent=choice;
+  control.title=on()?'课堂统计已开启，点击可关闭':'课堂统计已关闭，点击可开启';
+  control.setAttribute('aria-label',control.title);
+  setup();
+ }
+ function answer(yes){
+  const c={id:yes?(on()?consent.id:uuid()):false,until:Date.now()+lifetime};
+  try{localStorage.setItem(key,JSON.stringify(c))}catch{
+   if(!yes)try{localStorage.removeItem(key)}catch{}
+  }
+  prompt.close();change(c);tick();
+ }
+ function show(){
+  if(prompt.open)return;
+  prompt.querySelector('small').textContent=on()?'当前已参加 · 可随时停止':consent?'当前未参加':'自愿选择 · 不影响成绩';
+  prompt.querySelector('[data-off]').textContent=on()?'停止统计':'不参加';
+  prompt.querySelector('[data-on]').textContent=on()?'继续参加':'同意参加';
+  prompt.showModal();tick();
+ }
+ function mount(){
+  const host=document.createElement('div');
+  const shadow=host.attachShadow({mode:'open'});
+  shadow.innerHTML='<style>:host{all:initial}dialog{box-sizing:border-box;margin:auto;width:min(400px,92vw);max-height:88dvh;overflow:auto;padding:23px 24px;border:1px solid #46706a;border-radius:15px;background:#fffdf5;color:#19383a;box-shadow:0 12px 70px #0e222352;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;text-align:left}dialog::backdrop{background:#071e29aa}small{color:#28685b;font-size:13px;font-weight:600}h2{font-size:21px;line-height:1.4;margin:5px 0 10px}p{margin:9px 0}.fine{font-size:13px;color:#4f6261}div{display:flex;gap:10px;margin-top:18px}button{color:#17483f;flex:1;border:1px solid #69968a;background:#e6f2ed;padding:9px 4px;border-radius:8px;cursor:pointer;font:600 15px system-ui}button:focus-visible{outline:3px solid #ba8131;outline-offset:2px}</style>'+
+   '<dialog aria-labelledby="title"><small></small><h2 id="title">愿意帮老师改进游戏吗？</h2><p>同意后，老师可以统计访问、关卡、操作次数、时长和结局。用随机编号区分浏览器，不填姓名和学号。</p><p class="fine">数据由 Cloudflare 处理，老师可查看、导出近 90 天的记录。统计库不保存 IP 地址。可随时点“统计”停止后续记录。</p><p class="fine">不参加也能完整游玩，存档不受影响。</p><div><button data-off>不参加</button><button data-on>同意参加</button></div></dialog>';
+  prompt=shadow.querySelector('dialog');
+  if(typeof prompt.showModal!=='function')return;
+  document.body.appendChild(host);
+  prompt.querySelector('[data-on]').onclick=()=>answer(true);
+  prompt.querySelector('[data-off]').onclick=()=>answer(false);
+  prompt.addEventListener('cancel',e=>{e.preventDefault();prompt.close();if(!consent)answer(false);tick()});
+  ['click','pointerdown','keydown','keyup'].forEach(type=>shadow.addEventListener(type,e=>e.stopPropagation()));
+  control=document.createElement('button');control.type='button';control.textContent='统计';
+  control.style.cssText='font:500 13px/1.4 system-ui;color:#deeee9;padding:4px 6px;background:#173843;border:1px solid #6b9194;white-space:nowrap;border-radius:6px;cursor:pointer;flex:none;min-width:36px;box-shadow:none;';
+  control.onclick=e=>{e.stopPropagation();show()};
+  const parent=document.querySelector(game==='city'?'.foot':'header nav');
+  if(!parent)return;
+  parent.appendChild(control);
+  ready=true;change(load());if(!consent)show();
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)change(load())});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)snapshot('partial');else if(current)snapshot('playing')});
+  window.addEventListener('pagehide',()=>{snapshot('partial');if(current)current.start=null});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&current)snapshot('playing')});
+  setInterval(()=>{if(!document.hidden&&current&&on()&&!prompt.open)snapshot('playing')},45000);
+ }
+ document.addEventListener('DOMContentLoaded',()=>{try{mount()}catch{try{prompt?.close()}catch{}}},{once:true});
+}catch{}
+})({"game":"city","version":"6cd5dfc.1","keys":["link","link_cross","cut","cut_cross","reg_loose","reg_normal","reg_strict","split","merge","plaza","union","school","press","hint","hint_detail","undo","forecast","rewind"],"site":"https://abigtree-cufe.github.io","endpoint":"https://class-games-stats.lauzemking.workers.dev"});
+
+</script>
+<script>
 (function(){
 "use strict";
 const previewRun=0;
@@ -1904,10 +2039,50 @@ function refresh(){
  $('undo').disabled=stack.length===0||obs;
  choose(tool);decorate();
 }
+/* lesson-stats:city:v1 */
+let cityAttempt;
+function cityReport(method,...args){
+ try{window.LessonStats?.[method](...args)}catch{}
+}
+function cityBegin(defer=false){
+ if(previewRun)return;
+ const level=activeIndex(),mode=['lesson','easy','normal','hard'][game.diff];
+ const seed=game.seed,previous=cityAttempt;
+ const retry=!!previous?.started&&previous.info.level===level&&previous.info.mode===mode&&
+   (level>0||previous.info.seed===seed);
+ const info={level,mode,retry};
+ if(Number.isSafeInteger(seed)&&seed>0)info.seed=seed;
+ cityAttempt={info,started:false,closed:false};
+ if(!defer)cityActivate();
+}
+function cityActivate(){
+ if(cityAttempt&&!cityAttempt.started){
+  cityAttempt.started=true;
+  cityReport('begin',cityAttempt.info);
+ }
+}
+function cityCount(key,n=1){
+ if(!key||!cityAttempt||cityAttempt.closed)return;
+ cityActivate();
+ cityReport('action',key,n);
+}
+function cityKey(a){
+ if(a?.t==='link'||a?.t==='cut')return a.t+(area(a.i)===area(a.j)?'':'_cross');
+ if(a?.t==='reg')return ['reg_loose','reg_normal','reg_strict'][a.v];
+ if(a?.t==='club')return game.split[a.d]?'split':'merge';
+ if(a?.t==='build')return ['plaza','union','school','press'][a.k];
+}
+function cityFinish(g,won){
+ if(!cityAttempt?.started||cityAttempt.closed)return;
+ cityAttempt.closed=true;
+ const result={outcome:won?'pass':'fail',rate:g.mean,operation:g.ops};
+ if(!game.lv)result.ending=ending(game);
+ cityReport('finish',result);
+}
 function start(seed,world=-1,initial=false,diff=0){
  if(completed<(diff?20:19)||![0,1,2,3].includes(diff))return;
  document.body.classList.remove("training");confirmed=false;forecast=false;
- hide();anim=null;boot++;game=town(seed,!diff?2:world===-1?Math.floor(rng(seed*733+391)()*3):world,diff);
+ hide();anim=null;boot++;game=town(seed,!diff?2:world===-1?Math.floor(rng(seed*733+391)()*3):world,diff);cityBegin(initial&&completed===20&&boot===1);
  stack=[];yearFour=null;motion=0;elapsed=0;speed=1;paused=true;begun=false;freeze=false;tool=0;bounce=null;sparks=[];clearInput();refresh();msg.classList.remove('on');
  if(!initial)say('第 1 年 · 点事件卡看后续',1500)
 }
@@ -1918,7 +2093,7 @@ function action(a,p){
  if(reason){clearInput();tip();say(reason);return false}
  confirmed=false;forecast=false;
  let old=measure.mean,was=measure.rows;
- stack.push(copy(game));apply(game,a);
+ stack.push(copy(game));apply(game,a);cityCount(cityKey(a));
  if(!begun){begun=true;paused=false}
  if(a.t==='link')bounce={i:a.i,j:a.j,t:motion};
  refresh();
@@ -1942,13 +2117,13 @@ function action(a,p){
  return true;
 }
 function undo(){
- if(!stack.length||game.y>4)return;confirmed=false;forecast=false;game=stack.pop();sparks=[];bounce=null;clearInput();refresh();say('已撤回',750);
+ if(!stack.length||game.y>4)return;cityCount(cityKey(game.log[game.y-1]?.at(-1)),-1);cityCount('undo');confirmed=false;forecast=false;game=stack.pop();sparks=[];bounce=null;clearInput();refresh();say('已撤回',750);
 }
 function advance(){
  if(game.lv){submitLesson();return}
  if(game.y===7){showEnd();return}
  if(freeze||drag||view)return;
- const last=game.y;next(game);stack=[];elapsed=0;tool=0;begun=true;paused=false;sparks=[];clearInput();
+ cityActivate();const last=game.y;next(game);stack=[];elapsed=0;tool=0;begun=true;paused=false;sparks=[];clearInput();
  if(game.y===4)yearFour=copy(game);
  if(game.y===7){refresh();showEnd();return}
  refresh();
@@ -1957,9 +2132,9 @@ function advance(){
 }
 function rewind(){
  if(!yearFour)return;
- hide();game=copy(yearFour);stack=[];elapsed=0;paused=true;begun=true;speed=1;tool=0;sparks=[];bounce=null;clearInput();refresh();say('回到第四年 · 点继续或直接操作');
+ hide();game=copy(yearFour);cityBegin();cityCount('rewind');stack=[];elapsed=0;paused=true;begun=true;speed=1;tool=0;sparks=[];bounce=null;clearInput();refresh();say('回到第四年 · 点继续或直接操作');
 }
-function toggle(){if(game.lv||game.y>6)return;clearInput();begun=true;setPause(!paused);tip()}
+function toggle(){if(game.lv||game.y>6)return;cityActivate();clearInput();begun=true;setPause(!paused);tip()}
 function local(e){const r=board.getBoundingClientRect();const scale=game.count===1?2:1;return {x:(e.clientX-r.left)*560/r.width/scale,y:(e.clientY-r.top)*320/r.height/scale-(game.count===2?80:0)}}
 function nearest(p,no=-1){
  let id=-1,m=board.getBoundingClientRect().width<600?19:16;
@@ -2064,13 +2239,13 @@ function openLevel(n,seed=randomSeed()){
  if(!Number.isInteger(n)||n<1||n>20||n>completed+1)return;
  if(n===20){start(completed===19?1983:seed,completed===19?2:-1,true);if(completed<20)finalBrief();return}
  hide();document.body.classList.add('training');
- boot++;game=lesson(n,seed);initialState=copy(game);baseline=qStats(initialState);initialRates=baseline.rows.map(r=>r.value);stack=[];yearFour=null;phaseSave=null;confirmed=false;forecast=false;showClue=false;
+ boot++;game=lesson(n,seed);cityBegin();initialState=copy(game);baseline=qStats(initialState);initialRates=baseline.rows.map(r=>r.value);stack=[];yearFour=null;phaseSave=null;confirmed=false;forecast=false;showClue=false;
  motion=0;elapsed=0;speed=1;paused=false;begun=false;freeze=false;tool=course[n][6];bounce=null;sparks=[];
  clearInput();refresh();msg.classList.remove('on');if(n===10&&(completed<10||previewRun))opsIntro()
 }
 function retryLevel(){
  if(game.lv===15&&game.phase===2&&phaseSave){
-  hide();game=copy(phaseSave);stack=[];tool=0;begun=false;showClue=false;bounce=null;sparks=[];refresh();say('回到第二季');return
+  hide();game=copy(phaseSave);cityBegin();stack=[];tool=0;begun=false;showClue=false;bounce=null;sparks=[];refresh();say('回到第二季');return
  }
  if(game.lv)openLevel(game.lv,game.seed);else start(game.seed,game.w,false,game.diff)
 }
@@ -2104,12 +2279,12 @@ function submitLesson(){
  }
  if(game.lv===19&&cleared(game,measure)){
   if(forecast){forecast=false;showClue=1;refresh();return}
-  forecast=true;confirmed=cleared(game,future(game));
+  forecast=true;confirmed=cleared(game,future(game));cityCount('forecast');
   showClue=false;
   refresh();if(confirmed)showSuccess();return
  }
  if(!game.ap){retryLevel();return}
- showClue=showClue===2?0:showClue?2:1;decorate()
+ showClue=showClue===2?0:showClue?2:1;if(showClue)cityCount(showClue===2?'hint_detail':'hint');decorate()
 }
 function levelMenu(){
  const i=activeIndex();
@@ -2360,7 +2535,7 @@ function pairArt(){
 function lessonPanel(s,g,b,elem){
  const n=s.lv,idx=(n-1)%5;
  const reached=doneNow(),nextPhase=stagePass(),canTest=n===19&&cleared(s,g)&&!confirmed;
- if(reached)completeLevel(n);
+ if(reached)completeLevel(n);if(reached)cityFinish(previewMeasure||g,true);
  const agenda=targets(s,previewMeasure||g),mark=reached||nextPhase;
  const [title,topic]=course[n];
  const indicator=previewCity&&!confirmed?'卸任未达标':mark?(nextPhase?'第一季达标':'本关通过'):n===15?'第 '+s.phase+' 季':topic;
@@ -2424,7 +2599,7 @@ function endTable(q){
 function showEnd(){
  const s=game,h=s.history,last=h[5],won=(!!s.diff||h[3].pass)&&h[4].pass&&last.pass;
  if(s.y!==7)return;
- if(!s.diff&&won){completeLevel(20);toolsAndSaving(s)}
+ if(!s.diff&&won){completeLevel(20);toolsAndSaving(s)}cityFinish(last,won);
  let cue='';
  if(!won){
   const missed=!s.diff&&!h[3].pass?3:h[4].pass?5:4,g=stats(replay(s,s.w).steps.filter(f=>f.s.y===missed+1).at(-1).s);
@@ -2496,7 +2671,7 @@ document.addEventListener('click',e=>{
  if(a==='levels')levelMenu();
  if(a==='level'){if(+i===game.lv||+i===20&&!game.lv&&!game.diff){hide();return}openLevel(+i)}
  if(a==='restart'){if(game.diff)settings();else retryLevel()}
- if(a==='hint'){showClue=!showClue;decorate()}
+ if(a==='hint'){showClue=!showClue;if(showClue)cityCount('hint');decorate()}
  if(a==='free')settings(+i);
  if(a==='reroll')openLevel(game.lv);
  if(a==='settings')settings();
