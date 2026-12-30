@@ -1,0 +1,2577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142e37">
+<title>一城千结· 湖畔市课堂版</title>
+<style>
+*{box-sizing:border-box} :root{--out:#0c212b;--deep:#152f3a;--card:#21434c;--rim:#43636a;--base:#e9f4e5;--low:#aac7c3;--gold:#ffcf69;--mint:#80e4bd;--red:#ffac8f;--ink:#183541;--paper:#fff2cf;--side:clamp(218px,19vw,269px);--gap:13px}
+html,body{margin:0;min-height:100%;color:var(--base);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;background-color:#102932}
+body{background:radial-gradient(ellipse at 50% 40%,#35566045 0,transparent 80%),radial-gradient(#89bebc10 1px,transparent 1.3px);background-size:100% 100%,12px 12px;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:8px 12px 12px;font-size:14px;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;display:inline-flex;gap:6px;justify-content:center;align-items:center;padding:0;white-space:nowrap;touch-action:manipulation;-webkit-appearance:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.44;cursor:default}button:active:not(:disabled){transform:translateY(2px)}button:hover:not(:disabled){filter:brightness(1.12)}button svg{flex-shrink:0}
+b,strong,h1,h2,h3,p{margin:0}small{font-size:12px;color:var(--low)}svg{vertical-align:middle}canvas{display:block;image-rendering:pixelated}
+.row,.brand,.controls,.panelHead,.tags,.meter,.metrics,.evalrow,.feed,.panelTop,.toolrow,.settings,.head,.status,.price,.days,.stats,.eventline,.stamp,.resActions,.timeline,.reward{display:flex;align-items:center}
+.between,.head,.panelHead,.panelTop,.stats,.feed,.eventline,.status,.evalrow{justify-content:space-between}
+#root{width:min(100%,1500px,calc((100dvh - 229px)*1.75 + var(--side) + 22px));min-width:min(920px,100%);margin:auto}
+.head{height:53px;padding:0 2px 10px}.brand{gap:12px}.brand h1{font-size:clamp(19px,1.75vw,27px);font-weight:900;letter-spacing:1.5px;color:#fff4cf;text-shadow:0 3px #091c27;line-height:1.2}.brand canvas{width:45px;height:40px}.brand small{margin-left:4px;border-left:1px solid var(--rim);padding-left:14px;font-weight:600;letter-spacing:1px}
+.controls{gap:7px}.subtle,.btn,.keybtn{font-size:13px;border:1px solid #57757b;border-radius:7px;background:#24434c;box-shadow:0 3px #0b222b;line-height:1;height:33px;padding:0 10px;font-weight:600}.subtle{border-color:transparent;box-shadow:none;background:transparent;color:var(--low)}
+#full{padding:0;width:35px}#seed{font-variant-numeric:tabular-nums;color:var(--low);letter-spacing:1px}.keybtn{width:34px;padding:0}.btn.lit,.primary{background:var(--gold);color:#233640;border-color:#ffde8d;box-shadow:0 3px #b3773d,0 5px #122832}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:var(--gap)}
+#play{min-width:0;display:flex;flex-direction:column}
+#stage{position:relative;isolation:isolate;box-shadow:0 0 0 2px #0b202b,0 5px 0 #0c202b,0 11px 28px #081d2655;border:3px solid #688687;border-radius:11px;overflow:hidden;background:#2886a1}
+#field{width:100%;aspect-ratio:7/4;touch-action:none;cursor:crosshair}
+.quad{position:absolute;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;width:50%;height:50%;padding:1.55% 2.25% 0;--mark:#ffd582}
+.zone,.symptom{display:flex;align-items:center;justify-content:center;background:#112e37f2;color:#fff7df;border:1.5px solid #10252e;box-shadow:0 2px #0b2d3e36,0 0 0 1px #fff8cf75 inset;font-size:clamp(12px,1.05vw,16px);font-weight:800;line-height:1.1;border-radius:6px;min-height:27px;overflow:hidden;gap:7px;padding-left:9px}
+.zone b{background:var(--mark);color:var(--ink);padding:4px 8px;font:900 16px/1.1 ui-monospace,Consolas,monospace;min-width:30px;text-align:center}
+.symptom{background:#fff5d9f5;border-color:#674f3999;color:#663b28;gap:4px;font-size:clamp(11px,1vw,14px);padding:3px 7px;min-height:26px}.symptom.fine{color:#1e604c;background:#dcf7ce}.symptom svg{width:15px;height:15px}
+#tip{display:flex;align-items:center;gap:7px;color:#e6edce;font-size:13px;min-height:37px;padding:6px 3px 3px;line-height:1.4}
+#tip svg{color:var(--gold);flex:none}#tip em{font-style:normal;color:var(--gold)}#tip .trail{margin-left:auto;font-size:12px;color:#abcac8;white-space:nowrap}
+#feedback{position:absolute;z-index:5;pointer-events:none;left:50%;bottom:6%;transform:translate(-50%,4px);opacity:0;transition:opacity .15s,transform .2s;font-weight:bold;background:#122c37f5;border:1px solid #f6e2a7;color:#fff1ce;border-radius:10px;padding:9px 15px;white-space:nowrap;max-width:96%;font-size:14px}
+#feedback.on{transform:translate(-50%,0);opacity:1}
+.toolrow{gap:7px;background:#1c3b46;border:1px solid #365966;border-radius:10px;box-shadow:0 3px #091f2a;padding:8px;flex:1;min-height:73px}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;align-self:stretch;flex:1}
+.tool{gap:7px;position:relative;background:linear-gradient(#355966,#294955);border:1px solid #537179;box-shadow:0 3px #132c37;border-radius:7px;padding:4px 5px 5px;color:#f7f6dc;min-width:0}
+.tool.chosen{background:linear-gradient(#ffdf87,#ffc25b);border-color:#ffe5ae;color:var(--ink);box-shadow:0 3px #ae6b37}.tool.chosen small{color:#5f4b32}.tool span{text-align:left}.tool strong{display:block;font-size:15px;line-height:1.4;letter-spacing:1px}.tool small{display:flex;align-items:center;gap:2px;color:#c3d7d5;font-weight:bold;font-size:12px}.tool>svg{width:27px;height:27px}.tool kbd{color:#c3d7d5;position:absolute;top:4px;left:6px;font:10px Consolas,monospace;opacity:.75}.tool.chosen kbd{color:#765127}
+.wallet{padding:1px 9px 0 4px;display:flex;flex-direction:column;gap:7px;text-align:left;min-width:103px;color:var(--gold);font-size:15px;font-weight:900}.wallet .row{gap:6px}.dots{display:flex;gap:3px}.dots i{display:block;width:8px;height:12px;background:#0b2733;border-radius:2px;border:1px solid #405d60}.dots .on{background:#7debc1;border-color:#b6f6ce;box-shadow:inset 0 -3px #4ab798}.wallet b{font-family:Consolas,monospace}.wallet small{color:var(--gold);font:600 15px Consolas,monospace}
+#undo{flex-flow:column;height:100%;min-width:45px;min-height:51px;border:none;background:#193541;color:#dfede4;border-radius:6px;font-size:11px}
+aside{display:flex;flex-direction:column;gap:11px;min-width:0}
+.pane{background:#20414b;border-radius:10px;border:1px solid var(--rim);box-shadow:0 3px var(--out);padding:14px}
+.pane.clock{background:linear-gradient(145deg,#294c57,#1e404b)}
+#year{font-size:21px;color:#fff1c5;letter-spacing:1px}.tag{font-size:12px;padding:3px 7px;border-radius:4px;background:#17313b;color:#b5d9d1;white-space:nowrap}
+#yearline{display:flex;align-items:center;gap:5px;margin:12px 0 9px}
+#yearline i{background:#102c37;height:8px;border-radius:2px;flex:1;box-shadow:inset 0 2px #0e2831}#yearline i:nth-child(5){margin-left:6px}#yearline i.off{outline:1px solid #778d8a;outline-offset:-1px}#yearline i.past{background:var(--mint);box-shadow:inset 0 -2px #4ba388}#yearline i.now{background:var(--gold);box-shadow:0 0 9px #efaf4633}
+.days{gap:5px;justify-content:space-between;margin-top:9px}.days .btn{padding:0 8px;font-size:12px;flex:1;height:31px}.days #speed{flex:none;width:47px}.days b{font:700 16px Consolas;color:#f0efe2;min-width:40px}.days #pause{min-width:65px}
+.report{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.panelHead strong{font-size:15px;letter-spacing:1px}
+.metrics{justify-content:space-between;align-items:flex-end;gap:3px;margin:2px 0 6px}
+.metrics b{font:900 29px/1 Consolas,monospace;color:var(--red);font-variant-numeric:tabular-nums}.metrics .met{color:var(--mint)}
+.metrics label{font-size:13px;font-weight:bold;display:flex;align-items:center;gap:5px;margin-bottom:2px;color:#f2eedc}
+.bar{height:7px;background:#0c2933;border-radius:3px;position:relative}.bar span{border-radius:3px;display:block;height:100%;transition:width .28s;background:#f49575}.bar span.met{background:#6adbb2}.bar i{position:absolute;top:-2px;width:2px;height:11px;background:#fff7c7}
+.goal{border-top:1px solid var(--rim);padding-top:9px;text-align:center;font-size:12px;line-height:1.5;color:#f5d988}
+.event{background:#faedc9;color:#27414a;border:2px solid #dfca98;position:relative;padding:12px;overflow:hidden;box-shadow:0 3px #857358}
+.event .eventline{justify-content:flex-start;gap:9px}.eventline .stamp{background:#f4d99e;border:1px solid #ceb57d;width:40px;height:40px;flex-shrink:0;justify-content:center;border-radius:7px;color:#354d4b}.event small{color:#816346;display:block;margin-top:3px;line-height:1.35}.event strong{font-size:16px;letter-spacing:1px}
+.feed{font-size:12px;padding-top:9px;margin-top:10px;border-top:1px dashed #beaa80;gap:4px;line-height:1.5}.feed span{color:#835f43}
+#forward{width:100%;font-weight:900;font-size:16px;min-height:46px;letter-spacing:1px;margin-top:1px}
+#modal{position:fixed;inset:0;z-index:15;background:#081d29b8;display:grid;place-items:center;overflow:auto;padding:15px;backdrop-filter:blur(3px)}
+#modal[hidden],[hidden]{display:none!important}
+.dialog{width:min(480px,100%);margin:auto;background:#1e404a;border:1px solid #73928e;box-shadow:0 0 0 4px #0f2630,0 14px 50px #00141ea6;padding:21px;border-radius:15px;position:relative;max-height:calc(100dvh - 36px);overflow:auto;color:#e7f4e7}
+.dialog.wide{width:min(760px,100%)}.dialog.theatre{width:min(1330px,100%)}.dialog h2{font-size:22px;color:#fff0bc;letter-spacing:1px}.dialog .panelTop{gap:12px;margin-bottom:15px}.dialog .panelTop .keybtn{height:30px}
+.dialog p{font-size:14px;line-height:1.65;color:#c9ded6;margin:10px 0}.dialog .btn{min-height:39px;padding:0 13px}.dialog b{color:#ffdc90}.dialog .primary{font-weight:900}.dialog .muted{font-size:12px;color:var(--low)}
+.dialog .block{background:#112f39;border-radius:9px;padding:12px 14px;margin:9px 0;line-height:1.7}.dialog .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dialog .card{display:flex;align-items:center;gap:10px;white-space:normal;background:#2d5059;border:1px solid #55717b;box-shadow:0 3px #102c37;border-radius:9px;padding:12px;text-align:left;justify-content:flex-start}
+.dialog .card:hover{border-color:var(--gold)}.dialog .card span{flex:1}.dialog .card small{display:block;line-height:1.55}.card canvas{width:60px;height:48px;flex:none}.card .price{gap:4px;float:right;color:#ffd579;font:700 14px Consolas}.resActions{justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.steps>div{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #355760;font-size:13px}.steps svg{flex:none;color:var(--gold)}.steps b{white-space:nowrap}
+input,select{max-width:100%;min-width:0;border:1px solid #678789;background:#112f39;padding:9px 11px;border-radius:6px;font-weight:bold}
+.settings{gap:9px;flex-wrap:wrap;justify-content:space-between;margin:12px 0}.settings input{width:7em;font-size:17px;letter-spacing:2px}
+#bottomnote{text-align:center;color:#9cbab9;font-size:11px;line-height:1.4;padding-top:11px;letter-spacing:.6px}
+.ending{color:#ffdd8d;font-size:27px;letter-spacing:2px;line-height:1.4;text-align:center;margin:6px 0 3px}.summary{text-align:center;color:#c6dfd7;font-size:14px;margin-bottom:12px}
+.evalrow{display:grid;grid-template-columns:1fr repeat(3,1.2fr) 1fr;gap:4px;line-height:2;text-align:center;border-top:1px solid #385761;font-size:14px}.evalrow.labels{color:var(--low);font-size:12px;border:none}.good{color:var(--mint)!important}.bad{color:var(--red)!important}
+.theatres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.world{min-width:0;background:#112f39;border:1px solid #487179;border-radius:9px;overflow:hidden}.world.origin{border:2px solid var(--gold)}.world .stats{padding:9px;gap:4px;font-size:13px}.world canvas{width:100%}.world .block{font-size:12px;padding:0 9px 5px}.world .stats strong{font-size:15px}
+.timeline{gap:12px;margin-top:16px}.timeline input{flex:1;accent-color:var(--gold);min-width:55px;padding:0}.timeline span{font-size:13px}.timeline b{white-space:nowrap}
+@media(min-height:850px) and (min-width:1100px){.pane{padding:17px}.report{gap:13px}.metrics b{font-size:33px}.metrics label{font-size:15px}.tool strong{font-size:17px}.toolrow{min-height:81px}.brand h1{font-size:26px}.head{height:59px}.tools{gap:10px}#tip{font-size:14px;min-height:41px}}
+@media(max-height:730px),(max-width:1050px){.head{height:45px}.pane{padding:10px 12px}aside{gap:9px}.report{gap:7px}.metrics b{font-size:24px}#year{font-size:18px}.event .stamp{width:34px;height:34px}.toolrow{min-height:65px;padding:6px;gap:5px}.tool{gap:5px}.tool kbd{display:none}.tool>svg{width:22px}.tool strong{font-size:14px}.wallet{min-width:90px;padding-right:3px}.wallet .dots i{width:6px}#tip{min-height:33px}.days{margin-top:5px}#yearline{margin:9px 0}.goal{padding-top:6px}.zone b{font-size:14px}.zone,.symptom{min-height:22px}.feed{margin-top:7px;padding-top:6px}.brand canvas{height:34px;width:38px}#forward{min-height:39px}#root{width:min(100%,calc((100dvh - 205px)*1.75 + var(--side) + 22px))}}
+@media(max-width:950px){.brand small,.trail{display:none}.tool>svg{width:21px}.tool kbd{display:none}.controls{gap:4px}.subtle{padding:0 5px}.tool{padding:3px;gap:3px}.toolrow,.tools{gap:4px}.wallet{min-width:86px}.tools .tool small{font-size:11px}.zone,.symptom{font-size:11px;padding:2px 4px;min-height:21px}.zone{padding:0 0 0 5px}.zone b{padding:4px;font-size:12px;min-width:22px}.zone{gap:4px}.symptom svg{display:none}}
+@media(max-width:850px){
+ body{padding:9px;display:block}.head{height:45px}#root{min-width:0;width:100%}#layout{display:flex;flex-direction:column;gap:11px}#play{display:contents}#stage{order:1}#tip{order:2;margin:-9px 0;min-height:31px;font-size:12px}.toolrow{order:3;min-height:60px}.tools .tool>svg{display:none}.tool strong{font-size:13px}
+ aside{display:grid;order:4;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.clock{grid-column:1}.report{grid-column:2;grid-row:1/span 2}.event{grid-column:1;grid-row:2}.pane{padding:10px}#forward{grid-column:1/-1;grid-row:3}.brand{gap:5px}.brand h1{font-size:17px}.brand canvas{height:28px;width:32px}
+ .controls .btn{padding:5px 7px;height:29px;font-size:12px}.controls .subtle span{display:none}#full{width:29px}#seed{letter-spacing:0;font-size:11px}.dialog{padding:14px}.dialog .card{padding:9px}.dialog .grid{grid-template-columns:1fr}.card canvas{width:48px;height:36px}.theatres{grid-template-columns:1fr}.world{display:grid;grid-template-columns:40% 60%;align-items:center}.world .stats:first-child{grid-column:2;grid-row:1}.world canvas:first-of-type{grid-column:1;grid-row:1/span 3}.world .stats{padding:3px 6px;font-size:11px}.world .stats strong{font-size:12px}.world .block{display:none}.timeline{gap:5px;flex-wrap:wrap}
+}
+@media(max-width:560px){body{padding:6px}.controls .btn svg,#full,.brand canvas{display:none}.controls .btn{font-size:11px;padding:4px 5px}.brand h1{font-size:15px;letter-spacing:0}.zone,.symptom{font-size:9px;min-height:14px;line-height:1;padding:2px 3px;border-radius:3px;border-width:1px}.zone{padding:0 0 0 3px;gap:2px}.zone b{padding:2px 3px;font-size:10px;min-width:15px}.tools .tool strong{letter-spacing:0;font-size:12px}.wallet{min-width:62px;font-size:11px;padding:0}.wallet .dots{gap:2px}.wallet .dots i{width:4px;height:9px}.wallet .row{gap:2px}.wallet small{font-size:11px}.wallet svg{width:12px}#undo{font-size:10px;min-width:28px}.tools{gap:3px}.toolrow{padding:4px;min-height:54px;gap:3px}.pane{padding:8px}.days{gap:3px}.days .btn{min-width:0;height:27px;font-size:11px}.days #pause{min-width:0}.days #speed{width:33px}.days b{font-size:13px;min-width:31px}.days svg{width:12px}.metrics label,.feed,.event small,.panelHead small,.goal,.tag{font-size:11px}.metrics b{font-size:19px}.event strong,.panelHead strong{font-size:13px}.event .stamp{display:none}.metrics label svg{display:none}.metrics small{font-size:11px}.controls .btn{gap:0}.evalrow{font-size:12px}.dialog .btn{font-size:12px;padding:0 9px}.panelTop h2{font-size:18px}.quad{padding:1.15% 1.9% 0}#bottomnote{letter-spacing:0;font-size:10px}.timeline span{font-size:11px}#tip{font-size:11px}#tip svg{display:none}}
+@media(min-height:850px) and (min-width:1100px){#root{width:min(100%,1500px,calc((100dvh - 246px)*1.75 + var(--side) + 22px))}}
+@media(min-width:851px) and (max-height:655px){#bottomnote{display:none}#root{min-width:min(825px,100%)}.feed{font-size:11px}.pane{padding:8px 10px}.tools .tool kbd{display:none}}
+@media(max-width:980px){.feed{font-size:11px}}
+@media(max-width:560px){#bottomnote{font-size:0}.world .stats{flex-wrap:wrap}}
+#lessonHud,.training aside>.pane{display:none}
+.training #lessonHud{display:flex;flex:1;flex-direction:column;gap:11px}
+.training #layout{align-items:stretch}.training .toolrow{flex:none}.training #play{justify-content:flex-start}
+#seed{color:var(--gold);border-color:#b59f66}.training #forward.clueButton{background:#244550;color:var(--base);box-shadow:0 3px #0a2029;border-color:var(--rim);font-weight:600;font-size:14px}
+.intro{background:linear-gradient(135deg,#2a515b,#20414b);overflow:hidden}
+.intro .stats b{color:#ffdc8c;font-size:17px;letter-spacing:1px}
+.intro .tag{display:flex;gap:4px;color:#fce9b7;font-weight:700;align-items:center}
+.intro.solved .tag{background:#94e3ba;color:#193932}
+.intro h2{font-size:clamp(21px,1.8vw,26px);color:var(--paper);letter-spacing:1.5px;margin:12px 0 5px;text-shadow:0 2px #13303a}
+.way{display:flex;gap:5px;margin-top:13px}.way i{height:7px;background:#14303b;flex:1;border-radius:2px;box-shadow:inset 0 2px #0f2931}
+.way .now{background:var(--gold);box-shadow:inset 0 -2px #be8c42}.way .past{background:var(--mint);box-shadow:inset 0 -2px #4ba388}
+.prompt{font-size:15px;line-height:1.65;color:#daf1e6}
+.goals{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.goals .stats{min-height:28px;letter-spacing:1px;color:var(--low);font-size:14px}
+.goals small{margin-top:auto;border-top:1px solid #42606a;padding-top:10px;font-size:11px;line-height:1.55}
+.goals #badge{width:46px;height:36px}
+.target{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;max-height:92px;padding:8px 10px;border-radius:7px;background:#102f3b;line-height:1.5;min-height:52px}
+.target span{color:#e5f3e9;font-size:14px;font-weight:600}
+.target b{display:block;color:#a7c9c1;font-size:14px}
+.target strong{font:800 24px/1.3 Consolas,"Microsoft YaHei",monospace;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.target:not(:has(b)) strong{font-size:14px}
+.clue,.bulletin{display:flex;align-items:center;gap:8px;background:#f8e9c0;border:1px solid #fff0c7;box-shadow:0 3px #8b7350;color:#24414b;border-radius:9px;padding:12px;font-size:14px;line-height:1.6}
+.bulletin svg,.clue svg{flex:none}.clue{background:#293e3f;border-color:#9e8f64;color:#ffe6ab;box-shadow:0 3px #112630;font-size:13px}.forecast{font-size:12px;line-height:1.65}
+.solo{padding:3% 4% 0}.solo .zone,.solo .symptom{font-size:clamp(12px,1.5vw,19px);min-height:32px;gap:7px}
+.solo .zone b{font-size:clamp(15px,1.7vw,22px);padding:6px 12px}.solo .symptom{padding:6px 10px}.solo .symptom svg{width:18px;height:18px}
+.lockedZone{position:absolute;left:75%;top:82.7%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;pointer-events:none;border:1px solid #87b6b9;color:#daefe6;background:#153644ea;border-radius:6px;box-shadow:0 3px #122e39;font-size:13px;letter-spacing:1px;padding:5px 10px;white-space:nowrap}
+.chapter{display:grid;grid-template-columns:100px 1fr;align-items:center;padding:9px 0;border-top:1px solid #43616b}.chapterName{display:flex;align-items:center;flex-flow:column;font-size:13px;gap:2px}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.stop{flex-direction:column;height:69px;border:1px solid #5e8185;background:#284c56;box-shadow:0 3px #112d37;border-radius:8px;font-size:13px;gap:4px}
+.stop b{font:bold 20px/1 Consolas,monospace;display:flex;align-items:center;gap:3px;color:#c7d7ce}
+.stop:disabled{opacity:.65}.stop.exam{border-color:#c9a765}.stop.exam b,.stop.exam span{color:var(--gold)}
+.stop.won{background:#1d504d;border-color:#5a9884}.stop.won b{color:var(--mint)}
+.stop.here,.stop:not(:disabled):hover{background:var(--gold);color:#203944;border-color:#ffe5a1;box-shadow:0 3px #ad773f}
+.stop.here b,.stop.here span,.stop:not(:disabled):hover b,.stop:not(:disabled):hover span{color:inherit}
+.freeLine{background:#14313b;border-radius:8px;display:flex;align-items:center;gap:10px;padding:12px;margin-top:9px}.freeLine strong{color:#f9df97}.freeLine .row{margin-left:auto;gap:7px}.freeLine button{min-width:78px}
+.chartroom p.muted{margin:12px 0 0;text-align:center}.chartroom .panelTop{margin-bottom:14px}
+.grid .card:only-child{grid-column:1/-1}
+@media(min-width:851px) and (max-height:800px){
+.training #lessonHud{gap:8px}.training .pane{padding:10px 12px}.goals{gap:6px}.target{max-height:78px;padding:6px 8px;min-height:44px}
+.intro h2{font-size:20px;margin:8px 0 3px}.prompt{font-size:14px;line-height:1.5}.way{margin-top:8px}.bulletin,.clue{padding:8px 10px;font-size:13px}.target strong{font-size:21px}.target span,.target b{font-size:13px}.goals small{padding-top:6px}
+}
+@media(max-width:850px){
+.training aside{display:flex;gap:9px}.training #lessonHud{display:grid;gap:8px;grid-template-columns:1fr 1.23fr;grid-template-rows:auto auto}
+.intro{grid-column:1;grid-row:1}.intro h2{font-size:18px;margin:7px 0 2px}.intro .stats b{font-size:15px}.prompt{font-size:13px;line-height:1.5}.way{margin-top:8px}.goals{grid-column:2;grid-row:1/3;gap:5px;justify-content:flex-start}.bulletin,.clue{padding:7px;gap:4px;font-size:12px}.clue{grid-column:1/-1}.target{padding:5px 7px;min-height:37px;max-height:58px}.target strong{font-size:20px}.target span,.target b{font-size:12px}.target b{display:inline;margin-left:4px}.goals small{padding-top:5px;font-size:10px}.goals .stats{font-size:12px;min-height:17px}.goals #badge{width:33px;height:26px}
+.chapter{grid-template-columns:70px 1fr}.rail{gap:6px}.chapterName canvas{width:58px}.freeLine .btn{min-width:55px}.stop{height:60px;font-size:12px}
+}
+@media(max-width:560px){
+.intro .tag{padding:3px 4px}.intro .stats b{font-size:13px}.solo .zone,.solo .symptom{min-height:19px;font-size:12px;gap:4px}.solo .zone b{font-size:13px;padding:3px 6px}.solo .symptom{padding:3px 5px}.lockedZone{font-size:10px;padding:3px 5px;gap:3px;letter-spacing:0}.target strong{font-size:16px;gap:1px}.target:not(:has(b)) strong{font-size:11px}.target svg{display:none}.target{min-height:31px;line-height:1.25}.target span,.target b{font-size:11px}
+.chapter{grid-template-columns:46px 1fr;gap:3px}.chapterName{font-size:11px}.chapterName canvas{width:46px}.rail{gap:4px}.stop{height:54px;font-size:10px}.stop b{font-size:15px}.stop b svg{width:10px}.freeLine{gap:4px;flex-wrap:wrap;font-size:13px;padding:7px}.freeLine .row{width:100%;margin-top:4px}.freeLine .btn{flex:1;min-height:32px}.chartroom{padding:10px}.chartroom p.muted{font-size:10px}
+}
+
+.training .goals{justify-content:flex-start}
+.before{margin-top:auto;padding:10px 3px 4px}
+.before .stats{min-height:22px;font-size:12px;letter-spacing:0}.before .stats b{font-size:13px}
+.miniRate{display:grid;grid-template-columns:1fr 30px 19px 30px;align-items:center;text-align:center;font-size:13px;margin:9px 0 5px}
+.miniRate span:first-child{text-align:left}.miniRate span:last-of-type{color:#85a5a4}
+.miniRate strong,.miniRate b{font:800 18px Consolas,monospace}.miniRate strong{color:#b5d1c7}
+.minibar{height:7px;background:#102f3b;border-radius:5px;position:relative}.minibar i{height:100%;display:block;border-radius:5px}
+.minibar em{position:absolute;top:-3px;height:13px;width:2px;background:#ffe2a5}
+.before+small{margin-top:4px}
+@media(max-width:850px),(max-height:660px){.before{display:none}}
+@media(min-width:851px) and (max-height:790px){.before{padding:0 2px}.miniRate{margin:4px 0}.miniRate strong,.miniRate b{font-size:16px}.minibar{height:5px}.minibar em{height:11px}.before .stats{min-height:17px}.goals:has(.target:nth-child(4)) .before{display:none}#lessonHud:has(.clue) .before{display:none}.goals .target{max-height:72px}}
+@media(min-height:791px) and (min-width:851px){#lessonHud:has(.clue) .goals:has(.target:nth-child(4)) .before{display:none}}
+@media(min-width:851px) and (max-height:700px){.training .goals:has(.forecast){gap:4px}.training .goals:has(.forecast) .target{padding-top:3px;padding-bottom:3px;min-height:40px}.training .goals:has(.forecast) .target b{display:inline;margin-left:3px}}
+
+
+button.zone{pointer-events:auto}
+button.zone:hover,button.bulletin:hover,button.event:hover{outline:2px solid #ffd97b;outline-offset:1px}
+button.bulletin,button.event{width:100%;text-align:left;white-space:normal}
+button.bulletin{justify-content:flex-start;gap:6px}
+button.bulletin svg:last-child{margin-left:auto}
+button.event{display:block}
+button.goal{white-space:normal}
+button.goal:hover{text-decoration:underline}
+.card .boost{color:#aaf1cb}.card .cost{color:#ffc3a5}
+.ledger{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;padding:9px;border-bottom:1px solid #42626a;align-items:center}
+.ledger.current{background:#0a28358a;color:var(--gold);border-radius:4px}
+.outputs{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
+.outputs div{background:#152e39;padding:11px 4px;border-radius:6px;flex:1;text-align:center}
+.outputs b,.meterrow b{font:800 17px Consolas,monospace}
+.meterrow{display:grid;grid-template-columns:75px 1fr 48px;align-items:center;gap:10px;font-size:14px;margin:8px 0}
+.meterrow div{height:8px;border-radius:5px;background:#112e39}
+.meterrow i{height:100%;border-radius:5px;display:block}
+.meterrow b{text-align:right}
+.capline{color:var(--gold);font-size:18px;margin:13px 0}
+.district-meta .stats{margin:5px 0;font-size:14px}
+.dialog .block p{margin:6px 0 0}
+.dialog details{padding:10px 0;border-bottom:1px solid #41616a}
+.dialog details p{font-size:14px;line-height:1.7}
+.dialog summary{cursor:pointer;color:#ffda90;font-weight:bold}
+.testlink{display:flex;width:100%;gap:12px;border:1px solid #56717a;background:#102e39;border-radius:7px;color:var(--gold);font-weight:800;margin:12px 0 5px;padding:9px}
+.trialrow{padding:10px 0;border-bottom:1px solid #42626a}
+.trialrow .values{margin:6px 0 0;font-size:14px}
+.event .eventline{justify-content:flex-start;gap:9px}
+.event .eventline>svg{margin-left:auto}
+@media(max-width:560px){.event .stamp{display:none}.event .eventline{gap:5px}.intro .tag{font-size:10px}.bulletin{line-height:1.4}.bulletin svg{width:15px}.trialrow .stats{font-size:13px}.outputs div{font-size:12px}.outputs b{font-size:14px}.ledger{font-size:13px;padding:8px 1px}.district-meta .stats{font-size:12px}}
+@media(min-width:851px) and (max-height:800px){.training .bulletin{padding:7px 9px;font-size:13px}.training .intro h2{font-size:21px;margin:7px 0 4px}.training #lessonHud{gap:9px}.training .target{min-height:46px;padding:7px}.training .goals{gap:7px}.training .clue{padding:8px 10px}}
+@media(min-width:851px) and (max-height:710px){.training .intro{padding:8px 10px}.training .intro h2{font-size:18px}.training .prompt{font-size:12px}.training .target{min-height:32px;padding:5px}.training .target b{display:inline;margin-left:4px}.training .target span{font-size:12px}.training .target strong{font-size:16px}.training .goals{gap:5px}.training .goals small{margin-top:auto}.training .clue{font-size:12px}}
+
+.dialog .card:disabled{opacity:.86;background:#1b3640;border-color:#354e56;box-shadow:none}
+.dialog .card:disabled .price{color:#ffb492}
+.dialog .card small{line-height:1.5}
+.meterrow{grid-template-columns:65px minmax(25px,1fr) 34px 40px;gap:6px}
+.meterrow>span:nth-child(3){text-align:right}
+.dialog .district-meta .stats{color:#d5ece4}
+@media(max-width:460px){.district-meta .stats{font-size:12px}.meterrow{font-size:12px}}
+
+
+/* 课堂版 */
+#mission{display:none}.training #townTitle{display:none}.training .head{height:auto;min-height:53px;gap:15px}
+.training .brand{flex:none;gap:7px}.training .brand h1{font-size:clamp(17px,1.39vw,23px)}
+.training #mission{display:flex;flex:1;align-items:center;gap:10px;padding-left:15px;border-left:1px solid #45636a;min-width:0;line-height:1.4}
+.number{display:inline-block;padding:4px 8px;background:var(--gold);color:#19343a;border-radius:5px;white-space:nowrap;font-weight:900;font-size:14px}
+#mission b{font-size:clamp(16px,1.45vw,22px);color:#ffe8b0;flex-shrink:0;max-width:35%;overflow-wrap:anywhere}
+.purpose{color:#eef6ec;font-size:clamp(13px,1.1vw,17px);overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.foot #bottomnote{margin:0;padding:0;color:#9fbebd;text-align:left;line-height:20px}
+#saveBadge{color:#abdbc9;font-size:12px;line-height:20px;gap:4px}#saveBadge:hover{color:var(--gold)}
+.training .intro{padding-block:13px}
+.training #lessonHud .target{flex:1;max-height:80px}
+.training .goals{justify-content:flex-start;gap:10px}.training .goals small{letter-spacing:0}
+.training .target span{overflow-wrap:anywhere}.training .target strong{font-size:clamp(16px,1.7vw,24px)}
+.training .target:not(:has(b)) strong{font-size:14px}.training .target b{font-size:13px;font-weight:500}
+.training #tip{min-height:36px}
+.training .intro .tag{font-size:13px;line-height:1.25;text-align:right}
+.training .zone.noRate{padding:5px 10px}
+.wallet .apLabel{color:#baf4d7}.wallet:has(.apLabel){gap:2px;align-items:center}
+.wallet:has(.apLabel) small{font-weight:500;color:#b1cecf;font-size:12px}
+.taskOne{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;border-radius:8px;padding:12px 6px;gap:9px;background:#122f3b;line-height:1.4}
+.taskOne b{font-size:clamp(16px,1.35vw,21px);color:#ffe3a4}
+.taskOne span{font-size:13px;color:#c9e2d5}
+.twoFaces canvas{width:min(145px,12vw);height:auto}
+.symb{display:inline-flex;flex:none}.goldwire{width:22px;height:4px;background:#ffc661;position:relative;border-radius:5px}.goldwire:before,.goldwire:after{content:'';position:absolute;border-radius:50%;background:#ffdc8a;width:7px;height:7px;left:-1px;top:-1px;box-shadow:0 0 0 1px #6f4c29}.goldwire:after{left:auto;right:-1px}
+.bubble{font:900 18px/11px sans-serif;border-radius:3px;background:#ffedca;color:#995637;width:20px;height:15px;justify-content:center}
+.ring{width:17px;height:17px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 2px #102732}
+.miniGuide,.recapLink{display:flex;align-items:center;gap:10px;white-space:normal;text-align:left;color:#caeee4;border:1px solid #427070;background:#1b4047;padding:11px 12px;border-radius:9px;font-size:13px;line-height:1.6;justify-content:flex-start}
+.miniGuide>svg:last-child{margin-left:auto;opacity:.85}
+.miniGuide>svg:first-child{color:var(--gold)}
+.recapLink{color:var(--gold);justify-content:center}
+.legend{padding:5px 0}.gRow{display:grid;grid-template-columns:25px 80px 1fr;align-items:center;gap:9px;line-height:1.5;padding:9px 0;border-bottom:1px solid #395c64;font-size:14px}.gRow span{color:#cfe7df}.gRow>i{display:flex;align-items:center;justify-content:center;color:#ffda8d;font-style:normal}
+.dialog .manualText,.dialog .concept p,.legend .gRow span,.dialog .block{white-space:pre-line;overflow-wrap:anywhere}
+.dialog .manualText{font-size:16px;line-height:1.8;background:#14323d;padding:14px;border-radius:9px;color:#ecf9ee}
+.shipment>div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 5px;align-items:center}.shipment p{margin:3px 0 6px}
+.shipment>div>i{color:var(--gold);display:grid;place-items:center}
+.track{background:#102e38;border-radius:10px;height:7px;overflow:hidden}
+.track i{display:block;height:100%;background:#7fdbbb;border-radius:8px}.shipment>div:last-child .track i{background:#ffd47c}
+.dialog .concept{padding:14px 16px;background:linear-gradient(110deg,#f7ebc9,#ffefc5);color:#193844;border-radius:9px;border-left:4px solid #ebaf4a;margin:14px 0}
+.concept .stats{gap:10px;flex-wrap:wrap;line-height:1.3}
+.dialog .concept b{color:#204049;font-size:17px}.dialog .concept span{font-size:12px;color:#39605e;font-weight:700}
+.dialog .concept p{margin:7px 0 0;font-size:15px;line-height:1.75;color:#1c3942}
+.dialog.passcard{width:min(462px,100%);border:2px solid #87c4b0;animation:showPass .33s ease-out}
+.passcard .panelTop{margin:0}.passcard .panelTop h2{font-size:17px;color:var(--mint)}
+.passcard .winhero{text-align:center;margin-bottom:12px}
+.winhero h3{font-size:18px;color:#fff1c1;line-height:1.5;text-wrap:balance}
+.winstamp{display:flex;justify-content:center;align-items:center;gap:17px;padding:6px 0 12px;color:#ffcd65}
+.winstamp svg{animation:shine .58s ease both}.winstamp svg:last-child{animation-delay:.12s}
+.winstamp canvas{width:136px;animation:land .55s ease-out both;filter:drop-shadow(0 4px #10292e)}
+.receipt{background:#112f3a;border-radius:9px;padding:8px 15px}
+.receipt>div{display:grid;grid-template-columns:1fr auto 30px auto;align-items:center;padding:5px 0}
+.receipt em,.receipt b{font:800 17px Consolas,"Microsoft YaHei",sans-serif}
+.receipt em{color:#b0c9c5}.receipt i{font-style:normal;text-align:center;color:#89a9ab}
+.dialog .receipt b,.savednote{color:var(--mint)}.savednote{text-align:center;font-size:12px}
+.savednote svg{margin-right:5px}
+.passcard .resActions{margin-top:14px}
+@keyframes land{0%{transform:translateY(-12px);opacity:0}65%{transform:translateY(3px)}100%{transform:translateY(0);opacity:1}}
+@keyframes shine{0%{opacity:0;transform:rotate(-60deg) scale(.1)}70%{transform:scale(1.3)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes showPass{0%{opacity:.1;transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.winstamp svg,.winstamp canvas,.dialog.passcard{animation:none}}
+@media(min-width:851px) and (max-height:750px){.training .head{min-height:45px}.training .intro{padding-block:9px}.training #lessonHud .target{max-height:68px}.miniGuide{padding:8px 10px;line-height:1.45;font-size:12px}.training .goals{gap:7px}.training .way{margin-top:7px}.training .head{padding-bottom:8px}.foot{margin-top:6px}}
+@media(min-width:851px) and (max-width:1120px){.training .brand h1{display:none}.training .controls .btn{padding:0 7px}.training .head{gap:8px}.training #mission{border:0;padding:0;gap:7px}.training .brand canvas{width:34px;height:30px}}
+@media(max-width:850px){
+ .training .head{flex-wrap:wrap;gap:7px;padding-bottom:9px}.training .head #mission{flex:1 0 100%;order:3;border:0;padding:4px 0;gap:8px}.training .head #mission b{font-size:15px}.number{font-size:12px;padding:4px 5px}
+ .training .goals{gap:5px}.training .intro{padding:10px}.training .intro .tag{font-size:11px}
+ .training #lessonHud{grid-template-rows:auto auto auto;gap:6px}.training .goals{grid-row:1/4}.training .clue,.training .bulletin,.miniGuide,.recapLink{grid-column:1;padding:8px;line-height:1.4;font-size:12px}.miniGuide{gap:6px}.training .target b{display:block;font-size:11px}
+ .training #lessonHud .target{max-height:none}.taskOne{gap:4px;padding:7px 3px}.taskOne b{font-size:15px}.twoFaces canvas{width:90px}.training .wallet:has(.apLabel){min-width:70px}
+}
+@media(max-width:600px){.training #mission{display:grid;grid-template-columns:auto 1fr}.training #mission b{max-width:none}.training .purpose{grid-column:1/-1;line-height:1.4}.training .head #mission{gap:4px 8px;padding-bottom:0}.training .intro .stats b{font-size:13px}.training .intro .tag{font-size:10px}.training .head{gap:5px}.training .target strong{font-size:15px}.training .miniGuide svg:last-child{display:none}.foot{margin-top:6px;justify-content:center}.foot #bottomnote{display:none}#saveBadge{font-size:11px}.gRow{grid-template-columns:22px 65px 1fr;gap:4px;font-size:12px}.dialog .concept p{font-size:14px}.dialog .concept{padding:11px}.training .taskOne span{font-size:11px}.training .target:not(:has(b)) strong{font-size:12px}.training .bulletin{gap:4px}.training .clue>svg{display:none}.training .controls .btn{padding:4px 6px}.controls .btn{font-size:11px}.tool small{white-space:normal}}
+@media(max-width:400px){.head .brand h1{font-size:13px;letter-spacing:0}.controls{gap:3px}.controls .btn{padding:4px 5px}.training .intro .stats{flex-wrap:wrap}.training .wallet:has(.apLabel){min-width:57px}.training .wallet small{font-size:10px}.training .gRow{grid-template-columns:21px 60px 1fr}.training .target b{display:block}.training .taskOne b{font-size:13px}}
+
+.dialog .editJump{margin:8px 0 0;font-size:12px;min-height:30px;height:31px;color:#fff3d5}.dialog .resActions .editJump{margin:0;height:39px}
+.dialog .concept .stats,.dialog .resActions{flex-wrap:wrap}.dialog .concept,.dialog .block,.dialog h2,.dialog h3,.dialog .summary,.training .purpose,.training .miniGuide,.training .clue,.training .target{overflow-wrap:anywhere}
+.dialog .block p,.dialog .summary,.dialog .manualText,.dialog .concept p{white-space:pre-wrap}
+.training .clue{max-height:25vh;overflow:auto}.dialog p,.dialog .gRow{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<main id="root">
+<header class="head"><div class="brand"><canvas id="logo" width="34" height="30"></canvas><h1>一城千结</h1><small id="townTitle"></small></div>
+<div id="mission" aria-live="polite"></div><div class="controls"><button id="seed" class="btn" data-do="levels"></button><button class="btn" data-do="manual" id="manualBtn"></button><button class="btn" data-do="help" id="help">玩法</button><button class="btn" id="new" data-do="restart">换局</button><button class="btn" id="full" data-do="full" title="全屏" aria-label="全屏"></button></div></header>
+<div id="layout">
+<section id="play">
+<div id="stage"><canvas id="field" width="1120" height="640"></canvas><div id="zones"></div><div id="feedback" role="status"></div></div>
+<div id="tip"></div>
+<div class="toolrow"><div class="wallet" id="wallet"></div><div class="tools" id="tools"></div><button id="undo" data-do="undo"></button></div>
+</section>
+<aside><section id="lessonHud" aria-live="polite"></section>
+<section class="pane clock"><div class="panelHead"><strong id="year"></strong><span id="term" class="tag"></span></div><div id="yearline"></div>
+<div class="days"><b id="time"></b><button id="pause" class="btn" data-do="pause"></button><button id="speed" class="btn" data-do="speed">1×</button></div>
+</section>
+<section class="pane report"><div class="panelHead"><strong>模拟年自杀率</strong><small>每 10 万人</small></div>
+<div id="m0"></div><div id="m1"></div><div id="m2"></div>
+<button class="goal" id="goal" data-do="trials" title="查看百年之城的考验"></button></section>
+<button class="pane event" data-do="event" id="event" title="查看事件与后续变化"></button>
+<button id="forward" class="btn primary" data-do="next"></button>
+</aside>
+</div><div class="foot"><div id="bottomnote"></div><button id="saveBadge" data-do="progress"></button></div>
+</main>
+<div id="modal" hidden></div>
+<script>
+(function(){
+"use strict";
+const previewRun=0;
+function unText(t){return String(t).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')}
+function phrase(t,s,d){return t.replace(/\{(事发区|另一区|检修区|待调整区)\}/g,(_,k)=>DN[({'事发区':s.focal,'另一区':s.side,'检修区':s.roadFrom??(s.side-2),'待调整区':d})[k]]||'')}
+const DN=['老城区','工业区','商业区','军营区'], WN=['涂尔干世界','塔尔德世界','混合世界'];
+const facilities=[
+ ['社区广场',80,'开幕最多撮合两对，以后每年一对','聚集让消息传得更快'],
+ ['工会',95,'协调生产，协商报酬规则','依附增强，消息传得更快，年费 5 金'],
+ ['学校',100,'前三年跨圈结伴，增加转岗机会','开办首年占用人手，每年花 12 金'],
+ ['报社',75,'招聘信息传得更远，帮助运转','新闻冲击也会放大，每年花 8 金']
+];
+const WT=['观察孤立、集体义务和规则变化。','沿着关系追踪消息，比较各区的回声。','同一波消息，在失序的街区停留更久。'];
+const cap=(v,a,b)=>Math.max(a,Math.min(b,v)),copy=v=>JSON.parse(JSON.stringify(v)),area=i=>Math.floor(i/15),nodes=Array.from({length:60},(_,i)=>i),four=[0,1,2,3];
+function rng(n){return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}}
+function edge(s,a,b){return s.e.findIndex(([u,v])=>u===a&&v===b||u===b&&v===a)}
+const has=(s,d,k)=>s.built[d].includes(k)?1:0;
+const zeros=()=>[0,0,0,0],ones=()=>[1,1,1,1];
+const fee={link:1,cut:1,reg:2,club:2,build:3};
+function actionCost(s,t){return t==='build'&&s&&!s.lv&&(s.diff===0||s.diff===1||s.diff===2)?2:fee[t]}
+function buildPrice(s){return '{点数} / 座'.replace(/\{点数\}|^\s*[23](?=\s*\/)/g,String(actionCost(s,'build')))}
+const zoneRoles=['照料','生产','交易','应急'],gnames=['宽松','适中','严苛'];
+function fresh(seed,w,diff=0){
+ return {seed,w,diff,count:4,y:1,e:[],plan:[],reg:ones(),lastReg:ones(),split:ones(),built:[[],[],[],[]],ap:diff===1?8:diff===3?5:6,gold:diff===1?180:diff===3?90:110,stamp:0,shock:zeros(),jobs:zeros(),duty:zeros(),trace:zeros(),tight:zeros(),market:zeros(),alarm:zeros(),strain:zeros(),opened:zeros(),need:[100,100,100,100],cohort:nodes.map(i=>(i%5+((i%15/5)|0))%3),log:[[]],history:[],trials:[],layout:[],testSites:[]}
+}
+function groupOf(s,i){const d=area(i);return 3*d+(s.split[d]?s.cohort[i]:0)}
+function matching(d,adj){
+ let paired=new Int16Array(60),seen=new Uint8Array(60),stamp=0,n=0;
+ function push(i){
+  for(let j of adj[i])if(area(j)!==d&&seen[j]!==stamp){
+   seen[j]=stamp;if(!paired[j]||push(paired[j]-1)){paired[j]=i+1;return 1}
+  }
+  return 0
+ }
+ for(let i=d*15;i<d*15+15;i++){stamp++;n+=push(i)}
+ return n
+}
+function repairFloor(s){return s.diff&&s.plan[4]?.k===10?[0,70,65,55][s.diff]:0}
+function examCity(s){return !s.diff&&!s.lv&&s.plan.length===6}
+function examLinks(s,rows,diffuse){
+ const hire=s.plan[0].d,team=s.plan[1].d,circle=s.plan[2].d;
+ const signal=diffuse(four.map(i=>+(i===hire)));
+ const reach=Math.min(100,Math.round(100*Math.max(...signal.filter((v,d)=>d!==hire))));
+ const staff=s.y===1?reach:s.y===4?Math.max(s.hire||0,Math.round(.7*reach)):s.hire;
+ const agreed=has(s,team,1)?2:s.reg[team]===1?1:0;
+ const trust=s.y===2?(agreed===2?10:agreed===1?6:-20):s.y>2&&s.y<5?Math.max(s.team??-20,agreed===2?4:agreed===1?0:-20):s.team;
+ const friends=rows[circle].outside;
+ const support=s.y===3?friends:s.network;
+ return {hire,team,circle,reach,staff,capacity:45+Math.round(.6*staff),trust,friends,support};
+}
+function remember(s,g){
+ const e=g.effects;if(!e)return;
+ if(s.y===1||s.y===4)s.hire=e.staff;
+ if(s.y>=2&&s.y<=4)s.team=e.trust;
+ if(s.y===3)s.network=e.friends;
+}
+function stats(s){
+ const N=s.count||4,len=N*15,degree=new Uint8Array(len),foreign=new Uint8Array(len),group=new Uint8Array(len),adj=Array.from({length:len},()=>[]),mat=four.map(zeros),rows=[],outsideN=new Uint8Array(len),diversity=new Uint8Array(len);
+ for(let i=0;i<len;i++)group[i]=groupOf(s,i);
+ for(const [a,b] of s.e){
+  degree[a]++;degree[b]++;adj[a].push(b);adj[b].push(a);
+  let u=area(a),v=area(b);if(u!==v){foreign[a]++;foreign[b]++;mat[u][v]++;mat[v][u]++}
+ }
+ const seen=new Uint8Array(len),circles=new Uint8Array(12);
+ let rawTotal=0,work=0,required=0,worst=0;
+ for(let d=0;d<N;d++){
+  const blk=s.built[d],plaza=+blk.includes(0),union=+blk.includes(1),school=+blk.includes(2),news=+blk.includes(3),single=!s.split[d],start=d*15;
+  let links=0,n=0,cross=0,hub=0,weak=0,outside=0,isum=0,dep=0,closed=0,bridges=0,reach2=0,div=0;
+  for(let i=start;i<start+15;i++){
+   const deg=degree[i],mark=i+1;
+   n+=+(deg===0);links+=deg;hub=Math.max(hub,deg);cross+=+(foreign[i]>0);
+   let ext=0,others=0,within=0,kinds=0,cohesive=false;
+   seen[i]=mark;
+   for(let j of adj[i]){
+    seen[j]=mark;
+    if(group[j]===group[i])within++;else ext++;
+    if(circles[group[j]]!==mark){kinds++;circles[group[j]]=mark}
+   }
+   let indirect=0;
+   for(let j of adj[i]){
+    for(let k of adj[j]){
+     if(k!==i&&seen[k]===mark&&group[i]===group[k]&&group[j]===group[i]&&degree[k]>1&&adj[i].includes(k))cohesive=true;
+     if(seen[k]===mark)continue;
+     seen[k]=mark;indirect++;if(group[k]!==group[i])others++;
+    }
+   }
+   outsideN[i]=ext;diversity[i]=kinds;outside+=+(ext>0);
+   weak+=+(indirect===0);div+=kinds;reach2+=Math.min(5,indirect);
+   const help=deg+.24*Math.min(5,indirect)+.34*Math.max(0,kinds-1);
+   isum+=deg?1.75/(.45+help*help):2.65;
+   const fallback=ext+.24*Math.min(3,others)+.42*Math.max(0,kinds-1)+(s.lv?school*.75:0);
+   dep+=1/(1+1.35*fallback);
+   closed+=cohesive?1:within>=2?.5:0;
+   bridges+=+(ext>0&&deg>=2);
+  }
+  links/=2;
+  const routes=matching(d,adj),peers=mat[d].filter(x=>x>0).length;
+  const diff=s.reg[d]-1,lo=+(diff<0),hi=+(diff>0),mid=+(diff===0),market=s.market[d],em=s.alarm[d],churn=+(s.y>1&&Math.abs(s.lastReg[d]-s.reg[d])===2);
+  const cohesion=.48+.52*closed/15,depend=dep/15;
+  const duty=(single?7.7:2.4)+(d===3?3:0)+union*3.8+s.duty[d]*6;
+  const cult=cohesion*duty*depend+Math.max(0,hub-4)*.64, bound=cap(cult/10,0,1);
+  const iso=isum/15*8.7*(single?.87:1);
+  const unrestLevel=Math.abs(market);
+  const anomy=(lo*1.15+unrestLevel*(mid?4:hi?2.6:8)+s.strain[d]+churn*1.8)*(union?.31:1);
+  const cage=hi*(2.8+1.85*Math.min(4,s.tight[d]))*(s.lv && school ? .45 : 1)*(1-(s.lv ? .28 : .72)*outside/15);
+  const rule=anomy+cage,unrest=iso+cult+rule;
+  const reach=cap(.42+.014*links+.004*reach2+.025*cross+.095*plaza+.14*news+.045*union+.03*Math.max(0,hub-3),.42,1.38);
+  const demand=s.need[d];
+  const prod=([94,98,91,96][d]+lo*15-hi*6-2.8*n-1.4*weak+(market>0?9:market<0?-15:0)-9*school*(s.opened[d]===s.y)+union*4);
+  const coord=60+single*22+union*(single?7:12)+Math.min(16,bridges*1.45)-n*.8+mid*5+hi*12-lo*6+em*(hi?13:single?-12:-24);
+  const flow=N===1?110:([41,34,35,41][d]+Math.min(4,routes)*13+Math.min(2,peers)*4-6*(cross>routes+1));
+  rows.push({d,n,cross,hub,links,iso,cult,rule,unrest,anomy,cage,reach,prod,coord,flow,single,outside,routes,weak,div:div/15,depend,cohesion,bound,peers,diff,news,plaza,demand});
+ }
+ function diffuse(src){
+  let a=rows.map(r=>src[r.d]*(1+.52*r.news+.12*r.plaza));
+  for(let i=1;i<N;i++){
+   const prev=a.slice();let more=false;
+   for(let d=0;d<N;d++)for(let j=0;j<N;j++)if(mat[d][j]&&prev[j]>0){
+    const f=Math.min(.86,.19+rows[j].reach*.15+.085*Math.min(mat[d][j],4)+rows[d].news*.16+rows[j].news*.09);
+    if(a[d]<prev[j]*f){a[d]=prev[j]*f;more=true}
+   }
+   if(!more)break;
+  }
+  return a
+ }
+ const effects=examCity(s)?examLinks(s,rows,diffuse):null;
+ const wave=diffuse(s.shock),offers=diffuse(s.jobs);
+ for(let r of rows){
+  const d=r.d,offer=offers[d],exposure=wave[d]*r.reach;
+  r.offer=offer;r.wave=wave[d];
+  r.surge=exposure*(s.w===0?0:s.w===1?(s.lv?10.9:11.2*1.10):s.lv?4.15+.67*Math.min(r.unrest,16):3.35+.51*Math.min(r.unrest,16));
+  if(effects&&(s.y===6||s.y===7&&s.log.length===6)&&d===effects.circle&&s.w===2){
+   r.surge*=1+(.8-.08*effects.support);
+  }
+  r.echo=s.trace[d];r.struct=r.unrest*(s.w===1?0:s.w===0?1.22:1);
+  r.value=cap(Math.round(5+r.struct+r.surge+r.echo),4,68);
+  r.prod+=offer*14+r.news*4;r.coord+=offer*7;r.flow+=offer*9+r.news*6;
+  if(effects&&s.y===4&&d===effects.hire){
+   r.prod=Math.min(r.prod,effects.capacity);
+   r.coord+=Math.min(9,effects.staff*.12);
+  }
+  if(effects&&s.y===5&&d===effects.team)r.coord+=effects.trust;
+  r.access=N;
+  if(N===4&&!s.lv){
+   let mask=1<<d;
+   for(let p=0;p<3;p++)for(let j=0;j<4;j++)if(mask&(1<<j))for(let z=0;z<4;z++)if(mat[j][z])mask|=1<<z;
+   r.access=four.reduce((n,i)=>n+((mask>>i)&1),0);
+   if(r.access<=2)r.flow=Math.min(65,r.flow)
+  }
+  const output=Math.min(r.prod,r.coord,r.flow,r.demand);
+  r.bottleId=output>=r.demand?3:output===r.flow?2:output===r.coord?1:0;r.bottle=output>=r.demand?'满负荷':output===r.flow?'流通':output===r.coord?'协作':'生产';
+  r.economy=cap(Math.round(output/r.demand*100),0,100);
+  work+=Math.max(0,output);required+=r.demand;
+  const issues=[[r.iso,'落单 '+r.n,'牵线'],[r.cult,'集体压力','跨圈牵线'],[r.anomy,'分配失序','规制或工会'],[r.cage,'管制过严','放宽规制']];
+  if(!r.n)issues[0][1]='支持不足';
+  let factor=s.w===1?0:s.w===0?1.22:1,main=0;
+  for(let k=1;k<4;k++)if(issues[k][0]>issues[main][0])main=k;
+  let msg=r.surge+r.echo,lead=issues[main];
+  if(msg>factor*lead[0])lead=[msg,'消息余波','减少传播通道'];else lead=[lead[0]*factor,lead[1],lead[2]];
+  r.icon=lead[0]>2?(msg>factor*issues[main][0]?'paper':['alert','flag','storm','lock'][main]):r.economy<70&&(!s.lv||s.lv>=10)?'alert':'ok';
+  r.txt=lead[0]>2?lead[1]:r.economy<70&&(!s.lv||s.lv>=10)?(r.bottleId===2?'跨区联系不足':r.bottleId===0?'生产不足':'协作不足'):'平稳';r.hint=lead[0]>2?lead[2]:r.economy<70&&(!s.lv||s.lv>=10)?'查看运转':'观察';
+  rawTotal+=r.value;worst=Math.max(worst,r.value)
+ }
+ const mean=Math.round(rawTotal/N),ops=cap(Math.round(100*work/required),0,100);
+ const local=!s.lv&&s.y===5&&repairFloor(s)?{d:s.plan[4].d,min:repairFloor(s)}:effects&&(s.y===4||s.y===5)?{d:s.plan[s.y-1].d,min:s.y===4?70:60}:null;
+ if(local){local.value=rows[local.d].economy;local.pass=local.value>=local.min}
+ return {rows,mean,worst,ops,...(s.lv?{}:{effects,local}),pass:mean<=12&&worst<=18&&ops>=70&&(!local||local.pass),degree,foreign,mat,group,outsideN,diversity}
+}
+
+function wage(s){
+ let cash=80;for(let d=0;d<s.count;d++)cash+=25*(s.reg[d]===0)-12*has(s,d,2)-8*has(s,d,3)-5*has(s,d,1);return cash
+}
+function check(s,a){
+ if(s.y>4)return '已卸任';
+ if(!Object.hasOwn(fee,a.t))return '操作无效';
+ if(s.ap<actionCost(s,a.t))return '行动力不足';
+ if(a.t==='link'||a.t==='cut'){
+  if(a.i===a.j||![a.i,a.j].every(i=>Number.isInteger(i)&&i>=0&&i<15*s.count))return '选另一位居民';
+  if(a.t==='cut')return edge(s,a.i,a.j)<0?'请点中连线':'';
+  if(edge(s,a.i,a.j)>=0)return '两人已相连';
+  let x=0,y=0;for(let [i,j] of s.e){if(i===a.i||j===a.i)x++;if(i===a.j||j===a.j)y++}
+  if(x>=6||y>=6)return '联系已满，换个人试试'
+ }else{
+  if(!Number.isInteger(a.d)||a.d<0||a.d>=s.count)return '街区未开放';
+  if(a.t==='reg'&&(![0,1,2].includes(a.v)||a.v===s.reg[a.d]))return '选择另一档';
+  if(a.t==='build'){
+   if(!facilities[a.k]||has(s,a.d,a.k))return '已建造';
+   if(s.gold<facilities[a.k][1])return '金币不足';
+   if(s.built[a.d].length>=2)return '本区已建满'
+  }
+ }
+ return ''
+}
+function introduce(s,d,school){
+ let list=nodes.slice(d*15,d*15+15),deg=new Uint8Array(60),out=new Uint8Array(60);
+ for(let [a,b] of s.e){deg[a]++;deg[b]++;if(groupOf(s,a)!==groupOf(s,b)){out[a]++;out[b]++}}
+ list.sort((a,b)=>school?(out[a]-out[b]||deg[a]-deg[b]):deg[a]-deg[b]);
+ let i=list.find(x=>school?deg[x]<5&&(s.lv||out[x]===0):!deg[x]);if(i==null)return;
+ let choices=school?list.concat(nodes.slice(0,s.count*15).filter(b=>area(b)!==d).sort((a,b)=>deg[a]-deg[b])):list;
+ let j=choices.find(b=>i!==b&&deg[b]<5&&edge(s,b,i)<0&&(!school||groupOf(s,i)!==groupOf(s,b)));
+ if(j!=null)s.e.push([i,j])
+}
+function apply(s,a){
+ const reason=check(s,a);if(reason)return reason;
+ const d=a.d;s.ap-=actionCost(s,a.t);
+ if(a.t==='link')s.e.push([a.i,a.j]);
+ if(a.t==='cut')s.e.splice(edge(s,a.i,a.j),1);
+ if(a.t==='reg')s.reg[d]=a.v;
+ if(a.t==='club')s.split[d]^=1;
+ if(a.t==='build'){
+  s.gold-=facilities[a.k][1];s.built[d].push(a.k);
+  if(a.k===0){introduce(s,d,false);introduce(s,d,false)}
+  if(a.k===2){s.opened[d]=s.y;introduce(s,d,true)}
+ }
+ s.log[s.y-1].push({...a});s.stamp++;return ''
+}
+const reports=[
+ ['岗位招募','case','空缺岗位正在招人。金线和报社把机会送到邻区，消息送达后运转会提高。'],
+ ['订单激增','coin','利润突然增长，旧分配办法失去公信力。工会能协商新标准，宽松时争议更大。'],
+ ['金融风暴','storm','收入骤降，旧有报酬标准难以维持。招聘援助会传向邻区，工会能缓冲冲击。'],
+ ['工厂搬迁','factory','同事各奔东西，几段联系中断。看看谁失去了支持，工会能保住部分关系。'],
+ ['头版新闻','paper','消息从这里传开。报社扩大覆盖，金线越多也越容易传到邻区。'],
+ ['热议蔓延','paper','消息再次传来。人际联系、广场与报社会扩大传播，早先的余波也可能还在。'],
+ ['荣誉动员','flag','各社团被合并，集体义务加重。圈外支持能给居民保留选择。'],
+ ['紧急管制','lock','紧急任务需要统一调度，规制转为严苛。动员有助协作，持续太久会限制出路。'],
+ ['桥梁检修','gear','一条金线中断。另找两端都空闲的联络人，可以恢复运输。'],
+ ['离任观察','flag','街区自行运作。广场和学校继续促成联系，严苛的影响也会累积。'],
+ ['集中抢修','gear','抢修需要协调。合社、工会或短期动员能帮助完成任务。'],
+ ['转岗通知','case','新的岗位开放。报社既能发布机会，也会放大后续的新闻。']
+];
+function makePlan(seed,diff){
+ const r=rng(seed*956719+347),pick=a=>a[Math.floor(r()*a.length)],zone=()=>pick(four);
+ let p=[{k:0,d:zone()},{k:pick([1,2,3]),d:zone()},{k:4,d:zone()},{k:pick([6,7,8]),d:zone()},{k:diff===3?pick([1,2,8,10]):(diff===1?0:11),d:zone()},{k:5,d:zone()}];
+ if(diff===0&&seed===1983)p=[{k:0,d:1},{k:2,d:0},{k:4,d:2},{k:6,d:3},{k:11,d:2},{k:5,d:0}];
+ return p
+}
+function town(seed,w,diff=0){
+ const s=fresh(seed,w,diff),rand=rng(seed*731389+873),pick=a=>a[Math.floor(rand()*a.length)];
+ s.plan=makePlan(seed,diff);
+ let kinds=diff===3?[0,1,2,3]:[0,1,2,4];
+ function shuffle(a){for(let k=a.length-1;k>0;k--){let b=Math.floor(rand()*(k+1));[a[k],a[b]]=[a[b],a[k]]}return a}
+ shuffle(kinds);
+ let effort=shuffle([0,1,2,1]),split=shuffle([0,0,1,1]);
+ for(let d=0;d<4;d++){
+  const type=kinds[d],offset=15*d;
+  let order=Array.from({length:15},(_,j)=>j);
+  const flip=pick([0,1]),mirror=pick([0,1]);
+  const ix=j=>offset+(flip?2-Math.floor(j/5):Math.floor(j/5))*5+(mirror?4-j%5:j%5);
+  const add=(i,j)=>{i=ix(i);j=ix(j);if(i!==j&&edge(s,i,j)<0)s.e.push([i,j])};
+  const colors=shuffle([0,1,2]);let grouping=pick([0,1,2]); 
+  for(let j of order)s.cohort[ix(j)]=colors[grouping===0?Math.floor(j/5):grouping===1?(j%5+Math.floor(j/5))%3:Math.floor((j%5)*3/5)];
+  if(type===0){
+   for(let j of [0,5,10])for(let i=0;i<4;i++)add(j+i,j+i+1);
+   add(0,5);add(5,10);add(4,9);add(9,14);add(2,7);
+  }else if(type===1){
+   for(let j of [0,5,10]){add(j,j+1);add(j+1,j+2);add(j+3,j+4);if(j!==pick([0,5,10]))add(j+2,j+3)}
+   add(0,5);add(9,14);
+  }else if(type===2){
+   for(let i of [1,2,3,6,8,12])add(7,i);
+   for(let [a,b] of [[0,1],[5,6],[3,4],[8,9],[10,11],[11,12],[12,13],[13,14]])add(a,b);
+  }else if(type===3){
+   for(let j of [0,5,10]){add(j,j+1);add(j+3,j+4)}
+   add(0,5);add(4,9)
+  }else {for(let j of [0,5,10])for(let i=0;i<4;i++)add(j+i,j+i+1);add(5,10);add(9,14)}
+  const no=type===3?1:type===1?1:type===0?0:1;
+  if(no){let ix0=ix(pick(type===2?[0,4,5,9]:[0,4,10,14]));s.e=s.e.filter(([a,b])=>a!==ix0&&b!==ix0)}
+  s.layout.push(['街坊','小圈','枢纽','疏散','邻里'][type]);
+  s.split[d]=split[d];s.reg[d]=effort[d];s.lastReg[d]=s.reg[d];s.tight[d]=+(effort[d]===2);
+  s.need[d]=diff===1?86:diff===3?pick([100,103,106,109]):diff===2?98:106
+ }
+ const roads=[[[4,15],[9,20],[14,25]],[[10,30],[12,32],[14,34]],[[25,45],[27,47],[29,49]],[[34,45],[39,50],[44,55]]];
+ const first=shuffle([0,1,2,3]);
+ for(let k=0;k<4;k++){
+  let options=shuffle(roads[first[k]].slice());
+  let count=(k===3&&diff===3?0:1)+(k<1||diff===1||k===1&&diff!==3?1:0);
+  for(let j=0;j<count;j++)s.e.push(options[j])
+ }
+ s.testSites=shuffle(four.slice());if(diff===0){
+ const rot=seed%4,crisis=(rot+1)%4,col=rot,corps=(rot+2)%4,src=(rot+3)%4;
+ s.plan=[{k:0,d:crisis},{k:2,d:col},{k:6,d:corps},{k:1,d:crisis},{k:[8,1,2,10][rot],d:col},{k:5,d:src}];
+ s.ap=5;s.gold=110;s.need=[109,109,109,109];
+ s.e=s.e.filter(([i,j])=>area(i)===area(j));
+ s.e.push([9,20],[10,30],[29,49]);
+}
+trigger(s,s.plan[0]);return s
+}
+function blockRoad(s,d){
+ let k=s.e.findIndex(([i,j])=>area(i)!==area(j)&&(area(i)===d||area(j)===d));if(k>=0)s.e.splice(k,1)
+}
+function trigger(s,p){
+ const {k,d}=p,hard=s.diff===3;
+ if(k===0||k===11)s.jobs[d]=1;
+ if(k===1||k===2){s.market[d]=k===1?1:-1;if(k===2)s.jobs[d]=.55}
+ if(k===3){
+  let count=has(s,d,1)?1:2;
+  s.e=s.e.filter(([i,j])=>area(i)!==d||area(j)!==d||count--<=0)
+ }
+ if(k===4||k===5)s.shock[d]=(hard?.86:s.diff===1?.65:examCity(s)?0.74:.82)*(k===5?1:1.08);
+ if(k===6){s.split[d]=0;s.duty[d]=1}
+ if(k===7){s.reg[d]=2;s.alarm[d]=1}
+ if(k===8)blockRoad(s,d);
+ if(k===10)s.alarm[d]=1;
+ if(!s.diff&&!s.lv&&s.y===5&&s.plan.length===6&&s.plan[4]===p)s.need[d]+=26;
+if(hard&&s.y===5){s.need[d]+=k===10?34:k===8?12:22;}
+}
+function digest(g){return {...(g.local?{local:{...g.local}}:{}),mean:g.mean,worst:g.worst,ops:g.ops,pass:g.pass,each:g.rows.map(r=>r.value),out:g.rows.map(r=>r.economy)}}
+function transition(s,g){
+ remember(s,g);
+ const gain=wage(s);
+ for(let d=0;d<s.count;d++){
+  let r=g.rows[d];s.trace[d]=(r.surge+r.echo)*(s.w===0?0:s.w===1?.32:.14+Math.min(.4,r.unrest*.034));
+  s.tight[d]=s.reg[d]===2?Math.min(5,s.tight[d]+1):0;
+  s.strain[d]=Math.min(4,.35*s.strain[d]+(Math.abs(s.reg[d]-s.lastReg[d])===2?1.6:0)+Math.abs(s.market[d])*(s.reg[d]===0?1.8:.8));
+  s.lastReg[d]=s.reg[d];s.duty[d]*=.42;
+  s.jobs[d]=s.shock[d]=s.alarm[d]=s.market[d]=0;
+ }
+ s.y++;s.gold+=gain;
+ for(let d=0;d<s.count;d++){
+  if(has(s,d,0))introduce(s,d,false);
+  if(has(s,d,2)&&s.y-s.opened[d]<3)introduce(s,d,true)
+ }
+ s.log.push([]);s.ap=s.y<=4?(s.diff===1?8:s.diff===3?5:!s.diff&&!s.lv?5:6)+Math.min(2,s.ap):0;
+}
+const trialNames=['经济危机','突然繁荣','头版新闻','联络中断'];
+function stress(s,g=stats(s)){
+ return [2,1,4,8].map((k,i)=>{
+  const q=copy(s),d=s.testSites[i];
+  transition(q,g);trigger(q,{k,d});
+  if(k===4)q.shock[d]=s.diff===3?.99:examCity(s)?0.81:.94;
+  if(k===8&&s.diff===3)blockRoad(q,d);
+  if(k===1||k===2){q.need[d]+=16;if(s.diff===3)q.market[(d+1)%4]=q.market[d]}
+  return {...digest(stats(q)),name:trialNames[i],d}
+ })
+}
+function next(s){
+ const g=stats(s);
+ s.history.push(digest(g));
+ if(s.y===6){s.trials=stress(s,g);s.y=7;return}
+ transition(s,g);trigger(s,s.plan[s.y-1]);s.stamp++
+}
+function ending(s){
+ const [a,b,c]=s.history.slice(3);
+ if((s.diff||a.pass)&&b.pass&&c.pass)return s.trials.length===4&&s.trials.every(z=>z.pass)?'百年之城':'优秀市长';
+ if(a.pass)return '合格市长';return c.ops<70?'城市停摆':'仍需努力'
+}
+function replay(s,w){
+ const q=town(s.seed,w,s.diff),steps=[];
+ for(let y=0;y<6;y++){
+  steps.push({s:copy(q),a:null});
+  for(const a of s.log[y]||[]){let err=apply(q,a);if(err)throw Error(err);steps.push({s:copy(q),a})}
+  next(q);
+ }
+ return {steps,q}
+}
+
+const chapters=['老城区','工业区','商业区','军营区'];
+const course=[null,
+ ['初次相遇','牵线','这里有两个人落单了，帮他们交个朋友吧。','点一下带「…」的居民，再点另一位落单者。','现在每个人都有朋友了！',2,0],
+ ['松开绳结','剪线','帮金圈里的居民减负，别让别人落单。','剪掉金圈居民通向左下方的斜线。','最忙的人松了口气，朋友太多也不一定是好事。',2,1],
+ ['奖金怎么分','规制','大家发财了，但是吵架了！','把老城区的规制从宽松调到适中。','奖金有了分配标准，工人仍能转岗。',3,2],
+ ['同一面旗','社团','让至少十人拥有其他社团的朋友。','点老城区分社。看看哪些朋友换了旗子。','咱俩没必要处处相同，来看点新东西！',2,3],
+ ['老城交接','小考','让人人有朋友，减轻负担，实现年自杀率的降低。','剪掉金圈的一条斜线，连起落单者。再分社，调到适中。','集体压力、群体压力与孤独',7,0],
+ ['新邻居来了','社区广场','工业区来了七位新人，帮每人交个朋友。','在工业区建广场。余下三人先连一对，再帮最后一人牵线。','七位新人都有了朋友',5,4],
+ ['工人的约定','工会','让两位离队工人重新结伴，缓解报酬争议。','在工业区建工会，再把两位落单者连起来。','工人有了伙伴，报酬争议也缓和了。',4,4],
+ ['严肃活泼','学校','保留老城区原社团的结构，让三位居民有圈外朋友。','在老城区建一所学校，看看谁和谁成了同学。','上学还有意外收获！',5,4],
+ ['第一张报纸','报社','','','报纸没过河，消息过河了！',4,4],
+ ['各司其职','小考','让招工消息过河，帮新人结伴，维持运转。','老城建报社，工业区建广场。最后一位落单者，试着让他认识一位还没有跨区联系的老城居民。','原来，我们如此依赖陌生人！',8,0],
+ ['冷暖两地','新市开张','','','挣多少钱才算够？',5,0],
+ ['风暴过后','紧急抢修','','','抢修队伍到位，其他居民也能自由选择。',5,0],
+ ['过河拆桥','模仿与传播','阻止消息扩散，同时维持城市运转。','','你赢了，但涂尔干却有话要说',4,0],
+ ['分分合合','联合订单','','','朋友没变，圈子变了',5,0],
+ ['多事之秋','小考','','','赶工结束了，上一季的安排还在。',7,0],
+ ['整齐的队伍','军营区','军营需要迅速集结，也要给居民留出选择。','先放宽严管。分社后可请工会协调，也能保留原社团，靠学校和更多金线拓宽选择。','队伍能集合，个人也有选择。',9,0],
+ ['多一条路','跨区协作','每区凑齐四对独立联络人，还要经得起断桥。','沿四区外圈牵线，每相邻两区凑两对。每个人只用一次。','任意一座桥停用，全城仍能往来。',7,0],
+ ['回声','混合世界','','','同一条新闻，激起了不同的回声。',9,0],
+ ['交棒之前','卸任预演','','军营分社、调适中。稳定奖金分配。找与检修桥方向不同的两座桥，各补两对联络。','交棒后，运力最弱的区也扛住了。',10,3],
+ ['全城大考','','第 4 至 6 年连续达标，解锁自由模式。','','交棒前后连续三年达标，自由模式已解锁。',5,0]
+];
+const buildOrder=[0,1,2,3];
+const avail=n=>buildOrder.slice(0,cap(n-5,0,4));
+const zones=n=>Math.ceil(n/5);
+const isTest=n=>n%5===0;
+const plainLinks=[[0,1],[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[8,9],[10,11],[11,12],[12,13],[13,14],[0,5],[5,10],[4,9],[9,14]];
+const entryLinks=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,10],[10,11],[11,12],[12,13],[13,14],[14,9],[9,4],[2,7],[7,12]];
+function wireSet(s,d,pairs){
+ s.e=s.e.filter(([a,b])=>area(a)!==d||area(b)!==d);
+ s.e.push(...pairs.map(([u,v])=>[u+15*d,v+15*d]))
+}
+function qStats(s){
+ const g=stats(s),r=g.rows[0];
+ if(s.lv<=2&&r.n)r.txt='落单 '+r.n;
+ else if(s.lv===2&&r.hub>4)r.txt='连线过多';
+ else if(s.lv<=2)r.txt='人人有伴';
+ return g
+}
+function lesson(l,seed){
+ const rand=rng(957*seed+l*25193),pick=a=>a[Math.floor(rand()*a.length)];
+ const s=fresh(seed,l===13?1:2);
+ s.lv=l;s.count=zones(l);s.phase=1;s.ap=course[l][5];s.allowance=s.ap;s.gold=l===10?175:140;
+ s.desc='';s.card='flag';s.focal=0;s.side=1;s.chosenSeed=seed;
+ for(let d=0;d<s.count;d++)wireSet(s,d,plainLinks);
+ if(s.count>=2)s.e.push([9,20]);if(s.count>=3)s.e.push([10,30]);if(s.count===4)s.e.push([29,49]);
+ const event=(d,title,card)=>{s.focal=d;s.desc=DN[d]+' · '+title;s.card=card};
+ if(l===1){wireSet(s,0,entryLinks.slice(0,12).concat([[3,8],[8,13]]));event(0,'两位新邻居','link')}
+ if(l===2){s.e.push([7,2],[7,12],[7,11]);event(0,'忙碌的联络人','cut')}
+ if(l===3||l===5){s.reg[0]=0;s.market[0]=1;event(0,'订单翻番','coin')}
+ if(l===4||l===5){s.split[0]=0;s.duty[0]=1;if(l===4)event(0,'统一动员','flag')}
+ if(l===5)wireSet(s,0,entryLinks.concat([[7,1],[7,3],[7,13]]));
+ if(l===6||l===10)wireSet(s,1,[[0,5],[2,3],[13,14],[1,6]]);
+ if(l===6)event(1,'新居民进城','case');
+ if(l===7){
+  s.e=s.e.filter(([i,j])=>![i,j].some(k=>k===21||k===22));
+  s.market[1]=-1;event(1,'订单锐减','factory')
+ }
+ if(l===8){s.split[0]=0;s.duty[0]=1;event(0,'唯一的行会','flag')}
+ if(l===9||l===10){
+  const d=l===10?0:pick([0,1]);event(d,'公开招聘','paper');s.jobs[d]=1;s.side=1-d;
+ }
+ if(l===11||l===12||l===14){
+  const d=pick(l===11?[1,2]:[0,1,2]),k=s.side=(d+pick([1,2]))%3;
+  if(l===11){
+   s.market[k]=-1;s.reg[k]=0;event(d,'新市开张','coin')
+  }else if(l===12){
+   s.reg[k]=2;s.tight[k]=2;s.alarm[d]=1;event(d,'紧急抢修','storm')
+  }else{
+   s.split[k]=0;s.duty[k]=1;s.alarm[d]=1;event(d,'联合订单','factory')
+  }
+ }
+ if(l===13){
+  const d=pick([1,2]);s.side=3-d;s.shock[d]=1;event(d,'头版新闻','paper')
+ }
+if(l===15){
+  s.scenario=0;s.side=1;s.reg[0]=0;s.market[0]=1;
+  s.e.push([4,15],[27,32],[29,34]);
+  s.desc='三地同时告急';s.card='factory';
+}
+
+
+
+
+
+
+ if(l===16||l===19){s.split[3]=0;s.reg[3]=2;s.duty[3]=1;s.tight[3]=2;event(3,'长期管制','lock')}
+ if(l===17){s.e=s.e.filter(([a,b])=>area(a)!==0||area(b)!==1);event(0,'联络人不足','link')}
+ if(l===12||l===14){
+  const d=s.focal;
+  if(d===1)s.e.push([4,15],[14,25]);
+  if(d===2)s.e.push([12,32],[14,34]);
+ }
+ if(l===18){
+  const d=pick([0,1,2,3]);
+  s.side=(d+pick([1,2,3]))%4;s.market[d]=1;s.reg[d]=0;s.duty[s.side]=1;s.split[s.side]=0;
+  s.shock[d]=.9;event(d,'热议蔓延','paper');
+ }
+ if(l===19){
+ const pairs=[[0,2],[1,3],[0,1],[2,3]],q=pick(four);
+ [s.roadFrom,s.side]=pairs[q];
+ s.desc='卸任后 · '+['老城南桥','工业区南桥','老城东桥','商业区东桥'][q]+'检修';s.card='gear';
+ s.e.push([39,50]);
+ }
+ if(l===16){s.duty[3]=.6}
+if(l===17){if(pick([0,1])){s.e=s.e.filter(([i,j])=>area(i)===area(j));s.e.push([9,20],[39,50])}}
+if(l===18){
+ 
+  s.shock[s.focal]=.8;
+ if(pick([0,1])){
+   s.reversed=true;s.reg[s.focal]=1;s.market[s.focal]=0;s.split[s.side]=1;s.duty[s.side]=0;
+   s.reg[s.side]=0;s.market[s.side]=1;s.split[s.focal]=0;s.duty[s.focal]=1;
+ }
+ for(let i=0;i<2;i++)s.e.push([s.focal*15+1+i,s.side*15+11+i]);
+}
+if(l===19){ const z=s.side===2||s.roadFrom===2?1:0;s.focal=z; s.market[z]=1;s.reg[z]=0;}
+s.lastReg=s.reg.slice();
+ return s
+}
+
+function phaseTwo(s){
+const g=qStats(s);s.seasonOne=digest(g);transition(s,g);
+s.phase=2;s.side=1;s.focal=0;s.shock[0]=.76;s.duty[1]=.95;s.market[2]=.78;
+s.desc='赶工结束 · '+DN[0]+'· 头版新闻';s.card='paper';s.ap=s.allowance=5;s.stamp++;s.seasonStart=digest(qStats(s))
+
+
+
+}
+function forecastCity(s){
+ const q=copy(s),d=s.side;
+ transition(q,qStats(q));
+ q.e=q.e.filter(([i,j])=>!(area(i)===d&&area(j)===s.roadFrom||area(j)===d&&area(i)===s.roadFrom));
+ return q
+}
+function future(s){return qStats(forecastCity(s))}
+function targets(s,g){
+ const l=s.lv,r=g.rows[0],f=s.focal,R=g.rows[f],k=s.side,z=g.rows[1];
+ const low=(str,v,b)=>[str,v,'≤',b,v<=b],high=(str,v,b)=>[str,v,'≥',b,v>=b],ck=(str,v)=>[str,v?'完成':'待办','','',!!v];
+ const nobody=(u,label='落单居民')=>[label,u.n,'＝',0,!u.n];
+ const limit=low('每人最多几条线',r.hub,4);
+ const offer=n=>high(DN[k]+'招工消息强度',Math.round(100*g.rows[k].offer),n);
+ const production=n=>high(DN[f]+'生产',Math.round(R.prod),n);
+ const income=()=>[production(105),high('次年收入',wage(s),105)];
+ const mobilize=(n)=>high(DN[f]+'协作',Math.round(R.coord),n);
+ const otherNews=()=>low('受波及的邻区',g.rows.filter(u=>u.d!==f&&u.wave>0).length,0);
+ const ops=n=>[...high('城市运转',g.ops,n),'%'],peak=n=>low('街区最高年自杀率',g.worst,n);
+ switch(l){
+  case 1:return [nobody(r)];
+  case 2:return [limit,nobody(r)];
+  case 3:return [low('老城年自杀率',r.value,11),ck('保留转岗机会',r.cage===0)];
+  case 4:return [high('有圈外朋友',r.outside,10),low('老城年自杀率',r.value,8)];
+  case 5:return [nobody(r),limit,low('老城年自杀率',r.value,13)];
+  case 6:return [nobody(z,'工业区落单')];
+  case 7:return [nobody(z,'工业区落单'),low('工业区年自杀率',z.value,10)];
+  case 8:return [ck('保留原社团',!s.split[0]),high('老城有圈外朋友',r.outside,3),low('老城年自杀率',r.value,11)];
+  case 9:return [offer(90)];
+  case 10:return [offer(70),nobody(z,'工业区落单'),ops(75)];
+  case 11:return [...income(),peak(11)];
+  case 12:return [mobilize(95),peak(10)];
+  case 13:return [otherNews(),ops(60)];
+  case 14:return [mobilize(75),production([90,95,90][f]),peak(12)];
+case 15: return s.phase===1?[low('老城区年自杀率',r.value,11),high('工业区协作',Math.round(z.coord),89),high('商业区生产',Math.round(g.rows[2].prod),105)]:[low('全市年自杀率',g.mean,11),peak(14),ops(75)];
+case 16:{const m=g.rows[3];return [low('军营区年自杀率',m.value,10),high('军营区协作',Math.round(m.coord),90),high('军营区独立联络',m.routes,3)]}
+case 17:{
+ const districts=[0,1,2,3],safe=districts.filter(d=>g.rows[d].routes>=4).length;
+ const bridges=[];for(let i of districts)for(let j of districts)if(i<j&&g.mat[i][j])bridges.push([i,j]);
+ const span=(p=-1,q=-1)=>{const reach=new Set([0]);for(let i of reach)for(let j of districts)if(g.mat[i][j]&&!(i===p&&j===q||i===q&&j===p))reach.add(j);return reach.size===4};
+ return [ck('全城连通',span()),high('独立联络达 4 对的区',safe,4),ck('任一桥断仍连通',span()&&bridges.every(([u,v])=>span(u,v)))]
+}
+case 18:return [low('全市年自杀率',g.mean,10),peak(15),ops(80)];
+case 19:return [peak(11),ops(78),[...high('最低街区运转',Math.min(...g.rows.map(u=>u.economy)),75),'%']];
+
+
+
+
+
+
+
+
+
+  default:return []
+ }
+}
+const cleared=(s,g)=>targets(s,g).every(a=>a[4]);
+function lessonFine(s,r){
+ const l=s.lv;
+ if(l<=2)return !r.n&&(l===1||r.hub<=4);
+ if(l===13)return r.d===s.focal||!r.wave;
+ if(l===8&&r.d===0)return r.outside>=3&&r.value<=11;
+if(l===15)return s.phase===2?r.value<=14:r.d===0?r.value<=11:r.d===1?Math.round(r.coord)>=89:Math.round(r.prod)>=105;
+if(l===16)return r.d!==3||r.value<=10&&Math.round(r.coord)>=90&&r.routes>=3;
+if(l===17)return r.routes>=4;
+if(l===18)return r.value<=15;
+if(l===19)return r.value<=11&&r.economy>=75;
+const max=[0,0,0,11,8,13,15,10,11,9,15,11,10,9,12][l];
+
+ return r.value<=(max||12)
+}
+function lessonTask(s){
+ const l=s.lv,f=DN[s.focal],k=DN[s.side];
+ if(l===9)return phrase('让{另一区}更多人听到{事发区}的招工消息。',s);
+ if(l===11)return phrase('{事发区}开市求增收，{另一区}却在为减薪争吵。',s);
+ if(l===12)return phrase('{事发区}急需抢修，{另一区}的临时管制已持续两周。',s);
+ if(l===14)return phrase('{事发区}赶工缺协调，{另一区}集体压力太大。',s);
+if(l===15)return s.phase===2?'老城区居民赚大钱的新闻传开了，工业区和商业区的居民有了新想法。':'老城分奖金吵起来了，工业区要抓紧赶工，商业区则需要更活跃的市场。';
+ if(l===18)return phrase(s.reversed?'{事发区}集体压力大，{另一区}争奖金，消息正在扩散。':'{事发区}争奖金，{另一区}集体压力大，消息正在扩散。',s);
+ if(l===19)return phrase('军营严管，{事发区}争奖金。还要防断桥。',s);
+ return course[l][2]
+}
+function lessonClue(s){
+ const l=s.lv,f=DN[s.focal],k=DN[s.side];
+ if(l===8&&has(s,0,2))return '挑一位没有金线的老城居民，连到工业区。';
+ if(l===9)return phrase('在{事发区}建报社，再从这里牵一条金线到{另一区}。',s);
+ if(l===11)return phrase('{事发区}调宽松，{另一区}调适中。',s);
+ if(l===12)return phrase('{事发区}调严苛，{另一区}解除严管。',s);
+ if(l===13)return phrase('剪断{事发区}的金线，在{另一区}和老城区之间补两条金线。',s);
+ if(l===14)return phrase('{事发区}合社，{另一区}分社。',s);
+if(l===15){
+ const g=qStats(s),t=targets(s,g);
+ if(s.phase===1)return !t[0][4]?'老城奖金分不清，先试试适中的规制。':!t[1][4]?'工业区各社难以配合，试试合社。':'商业区刚开市，给商户多一点接单自由。';
+ if(g.rows[1].value>14)return '检查工业区，赶工时的组织安排还合适吗？';
+ if(g.rows[2].value>14)return '商业区生意做大了，收入该怎么分？';
+ return !t[2][4]?'别让老城断了往来。试试先补一条金线，或撤回剪线。':g.rows[1].value>g.rows[2].value?'检查工业区，赶工时的组织安排还合适吗？':'商业区生意做大了，收入该怎么分？';
+}
+
+
+
+
+
+
+ if(l===18)return phrase(s.reversed?'{事发区}分社，{另一区}建工会、调适中。给运力不足的街区补金线。':'在{事发区}建工会、调适中，{另一区}分社。再给运力不足的街区补金线。',s);
+ return course[l][3]
+}
+function lessonEvent(s){
+ const l=s.lv,f=DN[s.focal],k=DN[s.side];
+ switch(l){
+  case 1:return '头顶「…」代表还没有朋友。给两人牵线，就能让他们彼此认识。';
+  case 2:return '联络工作全压在一个人身上。剪线前看看，线的另一头还有朋友吗？';
+  case 3:return '工厂订单翻番，之前大家没协商好怎么分奖金，是按工龄分，还是按产量分？不管怎么样，要先立个规矩！';
+  case 4:return '同区同旗属于同一个社团。换了社团，原来的关系仍在，一位朋友也可能成为圈外朋友。';
+  case 5:return '老城企业的订单翻番，多出来的奖金该怎么分？行会组织希望所有人都要加入并听从组织号令，有些人落单了，有些人又过于忙碌';
+  case 6:return '工业区迎来七位新居民。广场开幕能让最多四人结伴，聚集也会加快消息传播。';
+  case 7:return '工厂订单锐减，两位工人离队。工人和厂方对减薪幅度谈不拢，需要重新协商。';
+  case 8:return '老城区的居民世代在同一个行会中谋生。最近，一些年轻人希望学习新的手艺，听说工业区也有不少人想来上学。';
+  case 9:return phrase('{事发区}的工厂急需人手，{另一区}却有不少人正在找工作。两地仅隔一条河，彼此却都不知道对方的需求。',s);
+  case 10:return '老城区接到了一笔大订单，却缺少工人。工业区来了不少新居民，却苦于找不到工作。即便解决了招工问题，生产出来的货物又该如何送到客户手中？';
+  case 11:return phrase('{事发区}刚开市，商户想灵活接单。{另一区}订单锐减，原来的报酬标准已失效。',s);
+  case 12:return phrase('{事发区}必须在天黑前集结抢修队。{另一区}早已复工，两周前的告示却还贴着：“所有人员统一调配，暂停转岗，恢复时间另行通知。”',s);
+  case 13:return '{事发区}发生了一起自杀事件，报纸对此大肆报道。假如自杀行为会通过模仿扩散，你该怎么办？本关暂时假定自杀率的变化完全来自消息传播。';
+  case 14:return phrase('{事发区}三个社团各自为战，难以共同完成订单。{另一区}只有一个社团，居民的朋友几乎都来自同一个圈子。',s);
+case 15:return s.phase===2?'老城居民发家致富，工业区居民有新想法了，商业区的居民又争起了奖金。<br>第一季 · 街区最高年自杀率 '+s.seasonOne.worst+' → 第二季 · '+s.seasonStart.worst:'老城订单翻番，工人争着分奖金。工业区各社各忙各的，订单快到期了。商业区刚开市，商户想自己接单。';
+  case 16:return '军营长期严管，所有人都要听命于同一组织，军队需要协作，但居民也需要队伍以外的支持。';
+  case 17:return '金线两端都换人，才多算一对。两区间的金线共用一座桥。试想少了这座桥，还能从别区绕过去吗？';
+  case 18:return phrase('消息从{事发区}传开。点区名，看看奖金争议和集体压力怎样改变消息的影响。',s);
+  case 19:return phrase('卸任后，{检修区}和{另一区}之间的金线将全部中断。先满足当前目标，再测试断桥后的年自杀率和运转。',s);
+  default:return course[l][2]
+ }
+}
+
+function drawLand(c,frame){
+  c.save();
+  frame=frame&3;
+  let s=9523;
+  const ran=n=>Math.floor(((s=s*16807%2147483647)/2147483647)*n);
+  const box=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x|0,y|0,w,h)};
+  const p=(x,y,k)=>box(x,y,1,1,k);
+  const tile=(x,y,t,a)=>t.forEach((r,v)=>{for(let u=0;u<r.length;u++)if(a[r[u]])p(x+u,y+v,a[r[u]])});
+  const ellipse=(x,y,w,h,k)=>{for(let j=-h;j<=h;j++){let i=Math.round(w*Math.sqrt(1-j*j/(h+.2)**2));box(x-i,y+j,2*i+1,1,k)}};
+  // Slow current and scattered glints.
+  box(0,0,560,320,'#328eac');
+  for(let y=0;y<320;y+=3)for(let x=0;x<560;x+=14){
+    let u=x+ran(7)-2,v=y+ran(2),w=ran(11)+2;
+    box(u,v,w,2,['#2f8eaa','#3297b0','#399fba','#339ab7'][ran(4)]);
+    let q=(ran(4)+frame)%4,dx=q+u;
+    if(ran(3)==1)box(dx,v,w>>1,1,['#43b7ca','#68d5d8','#50bdce','#3dabc0'][q]);
+    if(!ran(8)&&q!==3)box(dx+2,v-1,q===1?3:1,1,q===1?'#d1ffff':'#88e6e4');
+  }
+  const palettes=[
+   ['#b6d879','#bddd80','#add478','#c5de7e','#a6cc6d','#c6dd85','#d7d98a','#e3d98e','#e5dc95','#d7cf81','#91c464','#6dad5b'],
+   ['#e8cc91','#efd097','#e5c58e','#efd298','#daba80','#edcf8f','#debf82','#eaca8d','#ebcb90','#d3b781','#b6c36d','#97ad62'],
+   ['#f2d9a7','#f5deb2','#eed3a2','#f5e0af','#e9cd98','#f1d6a1','#e4c893','#f2d49c','#f0d29a','#debf8c','#d1c176','#a6ac5e'],
+   ['#9fd69b','#a4d99a','#9ad092','#b0d99a','#91c88c','#b5db94','#bfd69b','#d3d89d','#d7db9f','#bfd395','#7ebc81','#509a6d']
+  ];
+  for(let d=0;d<4;d++){
+    c.save();c.translate((d%2)*280,Math.floor(d/2)*160);
+    let a=palettes[d],r=14,rock=d===1||d===2;
+    const xDrift=Array.from({length:56},()=>ran(3)-1),yDrift=Array.from({length:32},()=>ran(3)-1);
+    const xx=Array.from({length:280},(_,x)=>Math.max(0,Math.abs(x-139.5)-119));
+    const yy=Array.from({length:160},(_,y)=>Math.max(0,Math.abs(y-77)-59));
+    const dist=(x,y)=>{
+      const dx=xx[x],dy=yy[y],dd=dx&&dy?Math.sqrt(dx*dx+dy*dy):dx||dy;
+      return Math.floor(r-dd+(rock?0:(dx?yDrift[y/5|0]:xDrift[x/5|0]))*.57);
+    };
+    // Baked-in paths meet the bridges, but leave an open playing field.
+    for(let y=0;y<160;y++){
+      let k=null,j=0;
+      for(let x=0;x<280;x++){
+        const f=dist(x,y);let col=null;
+        if(f<0){
+          let lower=y>77?dist(x,y-4):f;
+          if(lower>=0){
+            let b=(x+Math.floor(y/3)*3)%9;
+            col=lower===0?'#30536a':(b===0)?'#56616d':b===1?'#a39a79':b===2?'#928978':'#827d71';
+          }else if(lower>=-2)col=(x+3*y+frame)%9<2?'#d5f8e2':'#6ddace';
+          else if(lower===-3&&(x+3*y)%6)col='#45b9c2';
+        }
+        else if(f===0)col='#52655b';
+        else if(f===1||f===2)col=(x+y*3)%9===0?'#a19074':f===2?'#fdedab':'#cdb87b';
+        else if(f===3)col=a[11];
+        else {
+          let dim=Math.imul(137+((x/6)|0),9283)+((y/4)|0)*331;
+          dim=(dim^(dim>>5))%23;
+          let coin=ran(200);
+          let dx=Math.abs(x-140),dy=Math.abs(y-80);
+          if(d===0){
+            dx=Math.abs(x-145+Math.round(Math.sin((y-36)/25)*7));
+            dy=Math.abs(y-79-Math.round(Math.cos((x-138)/24)*5*Math.max(0,Math.min(1,(262-x)/70))));
+          }
+          if(d===3)dy=Math.abs(y-80-Math.round(Math.sin(x/26)*2));
+          let width=Math.min(dx-7,dy-6);
+          if(y<30)width=4;
+          if(x<70&&d%2===0)width+=Math.max(0,Math.floor((70-x)/5));
+          if(x>228&&d%2===1)width+=Math.max(0,Math.floor((x-228)/4));
+          if(y>130&&d>1)width+=Math.floor((y-130)/3);
+          if(d===0 || d===3){
+            width+=Math.round(Math.sin((x+y)/6))+(dim<2?-2:0)+(coin<22?1:0);
+            col=dim<2?a[2]:dim<4?a[1]:coin===3?a[3]:a[0];
+          }else{
+            col=dim===1?a[2]:dim===2?a[1]:a[0];
+            if(d===2){
+              const u=(x+(Math.floor(y/7)%2)*7)%14;
+              col=(y%7===0||!u)?'#ebd2a1':(y%7===1||u===1)?'#f7deb0':(Math.floor(x/14)+Math.floor(y/7)*3)%5===1?'#efd5a2':'#f3d9a8';
+              if(dx===68||dx===70||dy===33||dy===35)col='#e1c091';
+            }else if(y%9===0&&dim<10)col='#e0c188';
+          }
+          if(width<0){
+            col=coin<2?a[6]:coin<10?a[8]:a[7];
+            if(d===2 && ((dx<9?y:x)%5===0))col='#e9c992';
+            if(d===1 && (dx===4||dy===4))col='#dabc80';
+          }else if(width===0)col=a[6];
+          else if(width===1&&coin<60)col=a[5];
+          const verge=(4+((x+y)>>2)%3)+(dim<7?2:0);
+          if(f<=verge&&width>1)col=f<5?a[11]:a[10];
+          if((d===1||d===2)&&width>1&&f>verge&&f<verge+3)col=a[5];
+        }
+        if(k!==col){if(k)box(j,y,x-j,1,k);j=x;k=col}
+      }
+      if(k)box(j,y,280-j,1,k);
+    }
+    for(let i=0;i<170;i++){
+      let x=13+ran(254),y=12+ran(129),f=dist(x,y);
+      if(f<7||Math.abs(x-140)<11||Math.abs(y-80)<9)continue;
+      if(d===0||d===3){
+        let u=ran(2)?a[4]:a[3];p(x,y,u);box(x+1,y+1,2,1,u);p(x+3,y-1,u);if(!ran(3))p(x+4,y,u);
+      }else if(d===1){
+        box(x,y,ran(2)+1,1,a[4]);p(x+3,y+1,a[3]);if(!ran(3))box(x+2,y-1,ran(3)+1,1,a[4]);
+      }
+    }
+    const tree=(x,y,variant=0)=>{
+     const leaves=[
+        [null,'#365b48','#347555','#559c50','#80be49','#b3d749','#ddef79','#845638','#cb8642'],
+        [null,'#385e48','#408258','#79a649','#b8c948','#e7cc54','#ffec8c','#845638','#cb8642'],
+        [null,'#315650','#258269','#4aa45a','#70c551','#99dc7c','#dbf492','#845638','#cb8642']
+     ][variant];
+     ellipse(x,y,7,2,'#3867344a');
+     tile(x-7,y-18,[
+      '000001111100000','000115565510000','001556655451100','001654555445100',
+      '015445544444410','015544444344510','154443444454441','155443344433431',
+      '154434434433431','134443334333331','013322343333210','012333233223210',
+      '001222233222100','000111222111000','000001717100000','000001871000000',
+      '000001871000000','000018871100000','000001111100000'
+     ],leaves)
+    };
+    const shrub=(x,y)=>{
+      ellipse(x,y,6,1,'#476a4438');
+      tile(x-5,y-6,['00001110000','00114451100','01454544410','14434443441','14334334331','13333233231','01222222210'],[null,'#426948','#428755','#6aad50','#9cce55','#d8ea7b']);
+    };
+    const blossom=(x,y)=>{
+      p(x,y-1,'#4d8550');box(x+1,y-2,1,4,'#719a4c');p(x+2,y,'#45824f');
+      let z=['#f29175','#faed95','#fef9e9','#ffd072'][ran(4)];
+      p(x+1,y-4,z);box(x,y-3,3,1,z);p(x+1,y-3,'#ffe358');p(x+1,y-2,'#ffc259');
+    };
+    const fence=(x,y,n)=>{
+      box(x,y+1,8*n+3,2,'#4d69384c');
+      box(x,y-4,8*n,4,'#7c523a');box(x,y-4,8*n,1,'#f4d47a');box(x,y-3,8*n,1,'#c7864c');
+      for(let i=0;i<=n;i++){
+        box(x+i*8-1,y-6,3,8,'#714739');box(x+i*8,y-6,1,7,'#b97943');box(x+i*8-1,y-6,3,2,'#f9d586');p(x+i*8-1,y-5,'#b67e49');
+      }
+    };
+    const crate=(x,y)=>tile(x-4,y-8,['111111111','155555551','153333341','114444411','143332341','143323341','143233341','142222241','111111111'],[null,'#74533e','#aa6f40','#cb8545','#f2b966','#f9d583']);
+    const lamp=(x,y)=>tile(x-2,y-13,['00100','01110','11111','13231','13231','01110','00100','00100','00100','00100','00100','01110','01110','11111'],[null,'#364c4d','#ffe782','#fff9c9']);
+    for(let u=0;u<12;u++){
+      let x=18+ran(244);if(Math.abs(x-140)>22&&Math.abs(x-144)>44)blossom(x,11+ran(18))
+    }
+    for(let x of [38,62,85,105,191,227]){
+      if(!ran(3))continue;
+      box(x-3,148,8,1,'#527449');box(x-1,145,1,4,'#91b757');box(x-2,144,1,2,'#c1e36d');
+      box(x+1,142,1,6,'#74a454');box(x+2,144,1,2,'#a7cd5a');
+      box(x+3,141,1,6,'#749748');box(x+3,141,1,3,'#debd63');
+    }
+    let variant=[0,1,1,2][d];
+    for(let x of [23,68,105,183,214,248]){tree(x,19+ran(6),variant);if(ran(2))shrub(x-7,28)}
+    if(d%2===0){
+      for(let y of [38,54,67,94,114,133])tree(15+ran(3),y,ran(3)?variant:2);
+      for(let y of [51,73,101,123])shrub(11,y);
+      for(let y of [37,62,107,134])tree(264+ran(2),y,variant);
+      for(let y of [47,69,93,118,139])shrub(265,y);
+    }else{
+      for(let y of [33,65,101,131])tree(14,y,variant);
+      for(let y of [48,72,115,138])shrub(15,y);
+      for(let y of [39,58,74,100,120,133])tree(264,y,variant);
+      for(let y of [48,68,94,111,139])shrub(267,y);
+    }
+    for(let x of [19,258])for(let y of [42,55,68,98,113,135])blossom(x,y+ran(4));
+    for(let x of [27,49,80,99,120,162,184,213,250])if(ran(4))shrub(x,148);
+    for(let n=0;n<18;n++){
+      let x=20+ran(235);
+      if(Math.abs(x-140)>16)blossom(x,145+ran(4));
+    }
+    switch(d){
+      case 0:fence(26,148,6);fence(191,148,4);break;
+      case 1:crate(18,133);crate(14,126);crate(37,147);crate(46,148);fence(182,148,8);break;
+      case 2:lamp(18,91);lamp(263,93);lamp(124,149);lamp(155,149);break;
+      case 3:fence(32,148,8);fence(162,148,5);crate(245,148);crate(254,147);
+    }
+    c.restore();
+  }
+  const lily=(x,y,flower)=>{
+    y+=frame===1?1:0;
+    box(x-2,y+1,6,2,'#2e7681');box(x-3,y,7,2,'#489265');box(x-2,y-1,4,2,'#a2dd67');p(x+2,y-1,'#81c86a');
+    if(flower){box(x-2,y-2,3,2,'#ec7c88');p(x-1,y-3,'#fdd29d');p(x,y-2,'#fff2da')}
+  };
+  const reed=(x,y)=>{
+    box(x-4,y,10,1,'#296e70');box(x-2,y-4,1,4,'#477f4a');box(x-3,y-6,1,4,'#72b25a');
+    box(x-1,y-5,2,5,'#549345');box(x,y-8,1,6,'#95c441');box(x,y-9,1,3,'#b67e37');
+    box(x+2,y-2,1,3,'#3c8951');box(x+3,y-5,1,4,'#659e43');box(x+4,y-7,1,3,'#84be44');
+    p(x+3,y+1,'#75c5bb');box(x-3,y+1,3,1,'#99e1c5');
+  };
+  for(const [x,y] of [[10,157],[264,158],[287,170],[552,156],[278,26],[281,211],[275,295]])reed(x,y);
+  for(const [x,y] of [[41,159],[226,160],[274,168],[301,160],[465,160],[278,61],[281,119],[280,225],[282,275]]){lily(x,y,true);lily(x+3,y+4,false)}
+  // Hand-hewn timber footbridges.
+  const bridge=(x,y,vert)=>{
+    const b=(u,v,w,h,k)=>vert?box(x+v,y+u,h,w,k):box(x+u,y+v,w,h,k);
+    b(-11,-6,24,16,'#27425590');b(-12,-8,24,16,'#684235');
+    for(let i=0;i<8;i++){
+      let u=i*3-12;
+      b(u,-7,2,14,'#d78c4c');b(u,-7,1,14,'#fac56a');b(u+1,-4+ran(6),1,3,'#b16b45');
+    }
+    for(let j of [-8,6]){
+      b(-12,j,24,3,'#613b33');b(-12,j,24,1,'#f3b259');
+      for(let i of [-11,-1,9]){
+        b(i-1,j-1,4,5,'#673e31');b(i,j,2,2,'#fbd482');b(i,j+2,2,1,'#a06437');
+      }
+    }
+  }
+  bridge(280,80,0);bridge(280,240,0);bridge(140,160,1);bridge(420,160,1);
+  c.restore();
+}
+
+/* Pixel sprites for the four neighbourhoods. Coordinates are anchored at the feet. */
+const _cedarArt=(()=>{
+  const cache=new Map();
+  function sprite(c,x,y,w,h,key,dir,paint){
+    const left=-(w>>1),top=1-h; x=Math.round(x);y=Math.round(y);
+    let sheet=cache.get(key);
+    if(!sheet){
+      const doc=c.canvas&&c.canvas.ownerDocument;
+      if(doc&&doc.createElement && typeof c.drawImage==='function'){
+        sheet=doc.createElement('canvas');sheet.width=w;sheet.height=h;
+        paint(sheet.getContext('2d'));cache.set(key,sheet)
+      }
+    }
+    c.save();c.translate(x,y);
+    if(dir<0){c.translate(1,0);c.scale(-1,1)}
+    if(sheet)c.drawImage(sheet,left,top);
+    else{c.translate(left,top);paint(c)}
+    c.restore()
+  }
+  const coats=[
+  ['#df4e3f','#ff8663','#9a3340'],['#3e78c1','#76baff','#254575'],
+  ['#438560','#83d181','#245959'],['#e89c28','#ffdc5e','#af5825'],
+  ['#9568ba','#dca7fc','#5c4589'],['#197e8d','#51dad6','#1b536b'],
+  ['#d55c89','#ffa6ae','#924267'],['#6c73ae','#b5c7ed','#3e426c'],
+  ['#94533a','#eba35b','#622f35'],['#f4e8c2','#ffffed','#aa856d']];
+  const skins=[['#ffcb95','#de8557'],['#ffe0b8','#e9986e'],['#c27b51','#975032'],['#f4b982','#c36b4c'],['#965337','#653333']];
+  const hairs=[['#68403b','#b97249'],['#47334d','#946372'],['#da8c38','#ffcd6c'],['#a94f37','#eb9356'],['#35435c','#647a93'],['#a8a1a0','#fff1d2']];
+  const heads=[
+    ['...@@@@@...','..@hjjjhh@.','.@hjjhhhh@.','.@jhhhhsss@','.@hhshsfss@','.@hhffffff@','.@hs@ff@ff@','..@s@ff@fs@','...@sffff@.','....@@@@@..'],
+    ['....@@@....','..@@jjj@@..','.@jjhhhhj@.','.@jhhhjhh@.','@hhjhhshfs@','@hhshfffff@','@hhs@ff@ff@','@hhs@ff@fs@','@hhhsffff@.','.@hh@@@@@h@'],
+    ['...@@@@@...','..@BBBBBA@.','.@BBAAAAA@.','.@AAAcccc@@','.@cc@@@@@@@','.@hhffffff@','.@hs@ff@ff@','..@s@ff@fs@','...@sffff@.','....@@@@@..'],
+    ['..@@@.@@...','.@hjh@jj@@.','@hjjjhjjjh@','@jhhhhhhjh@','@hhjhhsfsh@','.@hhffffff@','.@hs@ff@ff@','..@s@ff@fs@','...@sffff@.','....@@@@@..'],
+    ['..@@@.@@@..','.@ABc@jhj@.','.@cAChhjj@.','.@jjhhhhhh@','.@jhhssfsh@','@hhhffffff@','@hhs@ff@ff@','@hhs@ff@fs@','.@hhsffff@.','..@h@@@@@..'],
+    ['...@@@@@...','..@BBBBBA@.','..@BAAAAc@.','..@Accccc@.','@@BBBBBBA@@','.@hhffffff@','.@hs@ff@ff@','..@s@ff@fs@','...@sffff@.','....@@@@@..'],
+    ['...@@@@@...','..@BBBAAA@.','.@BAAAYAA@.','.@AAAcccc@@','.@YYY@@@@@@','.@hhffffff@','.@hs@ff@ff@','..@s@ff@fs@','...@sffff@.','....@@@@@..']
+  ];
+  const bodies=[
+    ['...@BBYc@..','..@ABBcAA@.','..@sAYcAs@.','..@@Acc@@..','...@pppp@..','...@@.@@...'],
+    ['...@BBYc@..','..@ABBcA@@.','.@s@AYc@s@.','..@@Acc@@..','..@pp@pp@..','..@@@.@@...'],
+    ['...@BBYc@..','..@@BBcAA@.','..@sAYc@fs@','...@Acc@@@.','...@pp@pp@.','...@@.@@@..']
+  ];
+  function person(c,id,step,uniform){
+    const [f,s]=skins[[0,1,0,3,1,2,0,1,3,0,4,2,1,0,3][(id*7+Math.floor(id/15))%15]];
+    const [h,j]=hairs[(id*5+Math.floor(id/6)*3)%6];
+    const [A,B,a]=uniform?['#30517c','#6e96ca','#1d3352']:coats[(id*7+Math.floor(id/10)*3)%coats.length];
+    const style=uniform?6:[0,4,2,3,0,1,5,4,1,2,3,0,4,2,1][(id+3*Math.floor(id/15))%15];
+    const pal={'@':'#252037',f,s,h,j,A,B,c:a,C:'#fff8cd',Y:'#ffde74',p:'#464564'};
+    c.fillStyle='#25203944';c.fillRect(1,14,9,1);c.fillRect(2,15,7,1);
+    function rows(src,dy){src.forEach((row,ri)=>{
+      for(let i=0;i<row.length;){const ch=row[i],k=i++;while(row[i]===ch)i++;if(ch!=='.'){c.fillStyle=pal[ch];c.fillRect(k,dy+ri,i-k,1)}}
+    })}
+    rows(bodies[step],10);rows(heads[style],step?0:1);
+  }
+  const ink='#31314a',edge='#573947',copper='#c26846',honey='#ffdf88',white='#fff5ce',slate='#53617b',iron='#8496ac',blue='#80d7e0',clay='#ad4440',brick='#d36944';
+  function kit(c){
+    function p(x,y,w,h,col=ink){if(w<=0||h<=0)return;c.fillStyle=col;c.fillRect(x,y,w,h)}
+    function box(x,y,w,h,col,rim=ink){p(x,y,w,h,rim);p(x+1,y+1,w-2,h-2,col)}
+    function strip(x,y,str,cols){str.forEach((s,i)=>{for(let j=0;j<s.length;j++)if(cols[s[j]])p(x+j,y+i,1,1,cols[s[j]])})}
+    function shadow(w,h){p(3,h-4,w-6,4,'#28254430');p(0,h-3,w,2,'#30224030')}
+    function wall(x,y,w,h,col='#f5cca0',shade='#ca8562'){
+      box(x,y,w,h,col);p(x+w-5,y+1,4,h-2,shade);p(x+1,y+1,w-6,2,shade);p(x+1,y+h-3,w-2,2,shade);p(x+1,y+h-3,w-2,1,edge);p(x+1,y+3,1,h-6,white)
+    }
+    function win(x,y,w=4,h=5,lit=false){
+      box(x,y,w,h,lit?'#ffbc54':'#437191');p(x+1,y+1,w-2,1,lit?white:blue);
+      if(w>=5)p(x+2,y+2,1,h-3,ink);
+      p(x-1,y+h,w+2,1,edge)
+    }
+    function door(x,y,w=5,h=7,glass=false){
+      box(x,y,w,h,glass?'#386280':'#a55534');p(x+1,y+1,1,h-2,glass?blue:'#ef9d4f');p(x+w-2,y+h-3,1,1,honey);p(x-1,y+h,w+2,1,'#9d7760')
+    }
+    function roof(x,y,w,h,cols=['#fc9c58','#df583c','#9d3739']){
+      const [hi,mid,lo]=cols;
+      for(let i=0;i<h;i++){
+        const dx=Math.round((h-i-1)*.68);
+        p(x+dx,y+i,w-2*dx,1);
+        if(i===0)continue;
+        p(x+dx+1,y+i,w-2*dx-2,1,i===1?hi:i%3===0?lo:mid);
+        p(x+dx+1,y+i,1,1,hi);
+        p(x+w-dx-i-1,y+i,i,1,lo);
+        if(i>1&&i%3!==0)for(let j=2+((i/3|0)%2)*2;j<w-2*dx-i-2;j+=5)p(x+dx+j,y+i,1,1,i%3===1?hi:lo)
+      }
+      p(x,y+h,w,1);p(x+1,y+h+1,w-2,1,edge)
+    }
+    function flag(x,y,frame,color='#d7494d'){
+      p(x,y+1,1,10);p(x-1,y,3,2);p(x,y,1,1,honey);
+      for(let i=0;i<9;i++){let a=(i+frame*2)%8,ty=y+1+(a>=2&&a<=5?1:0);
+      p(x+1+i,ty,1,5);if(i!==8){p(x+i+1,ty+1,1,3,color);p(x+i+1,ty+1,1,1,i<4?'#ff9b71':color)}}
+    }
+    function chimney(x,y,w,h,frame){
+      box(x,y,w,h,'#c75d43');p(x+1,y+1,1,h-2,'#eb9852');p(x+w-2,y+1,1,h-2,'#8f3b37');
+      for(let i=3;i<h-1;i+=5){p(x+1,y+i,w-2,1,white);p(x+w-2,y+i,1,1,'#c3a39c')}
+      box(x-1,y,w+2,3,slate);p(x,y+1,2,1,iron)
+      for(let i=0;i<3;i++){
+        const t=(i*3+frame)%9,b=x+(w>>1)-1+(t>>1),a=y-t-1;if(a<0)continue;
+        p(b,a,2+(t>>2),2,t>6?'#fffbe28d':'#fff9e4d0');p(b+1,a+1,2,1,t>5?'#aebac883':'#b6b6bcda')
+      }
+    }
+    function tree(x,y){
+      p(x,y-3,1,4,edge);p(x-2,y-6,5,4,'#245850');p(x-3,y-5,7,2,'#245850');p(x-1,y-7,3,1,'#245850');p(x-1,y-6,3,3,'#599944');p(x-2,y-5,3,1,'#97cb53');p(x-1,y-6,1,1,'#c4dd68');
+    }
+    function awning(x,y,w,n,colors){
+      for(let i=0;i<n;i++){
+        const xx=x+i*w,col=colors[i%colors.length];
+        p(xx,y,w,7);p(xx+1,y+7,w-2,1);p(xx,y+1,w,5,col[0]);p(xx,y+4,w,2,col[1]);p(xx+1,y+6,w-2,1,col[1]);p(xx,y+2,w,1,col[2])
+      }
+      p(x-1,y+1,1,6);p(x+w*n,y+1,1,6);
+    }
+    return {p,box,shadow,strip,wall,win,door,roof,flag,chimney,tree,awning}
+  }
+  const coolRoof=['#95d9cd','#478995','#405676'],nightRoof=['#a5bad7','#536c99','#313959'],goldRoof=['#ffdb6b','#f39837','#ad5135'],redRoof=['#fc9c58','#df583c','#9d3739'];
+  const cream=[white,'#ecc58a','#fffbe8'],red=['#ee5652','#aa3343','#ff8f6b'],jade=['#38ad89','#266475','#8fe5ac'];
+  function landmark(c,d,frame){
+    const {p,box,shadow,strip,wall,win,door,roof,flag,chimney,tree,awning}=kit(c);
+    shadow(62,36);
+    if(d===0){
+      function house(x,y,w,r){
+        wall(x,y,w,34-y);
+        box(x+w-8,y-9,4,6,'#af5c44');p(x+w-8,y-9,4,1);
+        roof(x-2,y-7,w+4,7,r);
+        for(let i=2;i<w-6;i+=6)win(x+i,y+3,4,4,true);
+        win(x+2,28,4,4);door(x+8,27,5,7);
+        p(x+1,26,w-2,1,edge);
+        box(x+6,y-6,5,5,white);p(x+7,y-5,3,3,slate);p(x+8,y-7,1,1)
+      }
+      house(4,18,21,redRoof);house(38,17,19,redRoof);
+      wall(23,11,16,23,'#ffe0ad','#c7835f');p(24,13,1,19,white);
+      p(25,13,10,10,edge);p(26,12,8,12,edge);p(26,14,8,8,'#fff6ce');p(27,13,6,10,'#fff6ce');
+      p(29,14,1,5);p(29,18,3,1);p(30,17,1,1,'#80473e');p(33,17,1,1,copper);p(27,17,1,1,copper);p(30,21,1,1,copper);
+      p(22,24,18,2,ink);p(23,24,16,1,honey);door(27,27,6,7);p(28,26,4,1);
+      roof(21,3,20,8,coolRoof);p(30,0,1,4);p(29,0,3,2);p(30,0,1,1,honey);
+      tree(3,34);tree(58,34);tree(45,35)
+    }else if(d===1){
+      chimney(7,8,7,21,frame);chimney(18,12,6,18,(frame+2)%4);chimney(46,10,7,18,(frame+1)%4);
+      wall(3,20,55,14,'#e28652','#a35442');
+      for(let x=4;x<=54;x+=6){p(x,25,3,1,'#bc5c43');p(x+1,31,2,1,'#ea995b')}
+      for(let x of [2,20,38]){
+        for(let i=0;i<18;i++){
+          const h=1+Math.floor(i*.48);p(x+i,21-h,1,h+1);p(x+i,23-h,1,h-1,slate);
+          if(i>4&&i<16)p(x+i,23-h,1,h-2,i%4===0?ink:blue);
+          p(x+i,22-h,1,1,iron)
+        }
+        p(x,21,18,2,ink);p(x+1,21,16,1,'#e2b779');
+      }
+      for(let x of [5,11,17,38,44,50])win(x,24,5,6,(x+frame)%5===1);
+      box(24,24,12,10,slate);for(let i=0;i<4;i++)p(25,25+i*2,10,1,iron);
+      p(23,23,14,2);for(let i=0;i<4;i++)p(24+i*3,23,2,1,'#ffd561');
+      for(let x of [1,55,50]){box(x,30,6,5,'#ad6444');p(x+1,31,4,1,honey);p(x+2,32,2,1,copper)}
+      p(58,22,1,8);p(56,21,5,2);p(57,22,2,1,frame%2?honey:'#f78953')
+    }else if(d===2){
+      wall(4,17,54,17,'#ffdea0','#d28660');roof(2,9,58,9,coolRoof);
+      for(let x of [5,20,36,49])win(x,23,7,8,true);
+      door(28,24,6,10,true);
+      awning(3,18,4,14,[red,cream]);
+      p(30,8,2,11);
+      strip(23,1,['....ooooooo....','...oyyyyyyyo...','..oyfffffyyyo..','.oyffyyyyyyyao.','.ofyyaaaaayyyao','ofyyayyfyayyyao','ofyyaffyyayyybo','ofyyayyyyayyybo','oyyyayyyyayyybo','oyyyyaaaaayyabo','.oyyyyyyyyaabo.','.oayyyyyyaabbo.','..oaaaaaabbbo..','...obbbbbbbo...','....ooooooo....'],{o:ink,a:'#df7e36',b:'#a94d38',y:'#ffc638',f:'#fff8aa'});
+      p(15,28,1,5);p(40,27,1,6);
+      for(let x of [7,43]){box(x,30,11,5,copper);p(x+1,32,9,1,'#feb65a');for(let i=0;i<3;i++){p(x+1+i*3,29-(i%2),3,2,['#ec5355','#a8ce49','#ffbf31'][i]);p(x+1+3*i,29-(i%2),1,1,white)}}
+      let tx=[22,37,35,24][frame],ty=[4,2,12,13][frame];p(tx-1,ty,3,1,white);p(tx,ty-1,1,3,white);
+      tree(3,34);tree(58,35)
+    }else{
+      wall(5,20,52,14,'#a7acb2','#75798e');
+      for(let j=0;j<4;j++)for(let i=0;i<8;i++)p(9+i*6+(j%2)*2,23+j*3,4,1,'#77768c');
+      for(let i=0;i<8;i++){box(7+i*6,17,5,5,iron);p(8+i*6,18,3,1,'#dfdfd4')}
+      function tower(x,y,w){
+        wall(x,y,w,34-y,'#bcbdb8','#858899');p(x+1,y+5,w-2,1,slate);p(x+1,y+12,w-2,1,slate);
+        p(x+1,y+8,2,1,'#9196a2');p(x+w-4,y+3,2,1,'#737c89');
+        for(let i=3;i<w-3;i+=5)p(x+i,y+3,2,5);
+        box(x-1,y-3,w+2,4,slate);p(x,y-2,w,1,'#d1d2c6');
+        for(let i=0;i<w;i+=5){box(x-1+i,y-6,5,5,iron);p(x+i,y-5,3,1,'#f2ecd1');p(x+i,y-4,3,1,'#b8bbc3')}
+      }
+      tower(2,17,13);tower(47,17,13);tower(21,15,18);
+      flag(30,0,frame);door(25,24,10,10);p(26,23,8,2);p(27,22,6,3);p(28,23,4,1,'#d68f49');
+      for(let i=0;i<3;i++)p(27+i*3,25,1,9,edge);p(26,29,8,1);p(28,29,1,1,honey);
+      for(let x of [5,49]){p(x,23,7,8);p(x+1,24,5,6,'#a93c4b');p(x+3,24,1,6,honey);p(x+2,31,3,1)}
+    }
+  }
+  function facility(c,k,frame){
+    const {p,box,shadow,strip,wall,win,door,roof,flag,chimney,tree,awning}=kit(c);
+    shadow(30,23);
+    if(k===0){
+      p(4,14,22,8);p(1,16,28,4);p(2,16,26,3,'#6a8791');p(5,15,20,6,'#b7b6ae');p(3,16,24,2,white);p(6,15,18,4,'#3787b6');p(8,15,14,3,'#52cddd');
+      p(6,18,18,1,white);p(12,8,6,9);p(13,10,4,7,'#d1b299');p(13,11,1,5,white);box(9,7,12,4,'#a8988b');p(11,11,8,1);p(10,8,10,1,blue);p(12,9,5,1,white);
+      for(let dir of [-1,1]){
+        for(let i=0;i<8;i++){let x=14+(dir>0?1:0)+dir*i,y=1+Math.round((i-3)**2*.43);p(x,y,1,2,'#2f99cd');p(x,y,1,1,(i+frame)%3?white:blue)}
+        const z=dir>0?19:10;
+        for(let i=0;i<6;i++)p(z+dir*(i>2?2:1),10+i,1,1,(i+frame)%4===0?white:blue);
+        p(z+dir*2+frame%2,16,2,1,white)
+      }
+      p(14,4,2,4,blue);p(14,4,1,4,white);p(14,frame>2?0:1,2,2,white);
+      tree(3,16);tree(26,16)
+    }else if(k===1){
+      wall(3,10,24,11,'#e9ad74','#bc7954');roof(1,5,28,6,redRoof);
+      win(5,13,5,5);win(20,13,5,5);door(12,13,6,8);
+      box(10,1,10,11,'#286982');p(9,2,12,9);p(10,2,10,8,'#286982');
+      strip(11,2,['...yy...','.yyyyyy.','.yy..yy.','yy....yy','yy....yy','.yy..yy.','.yyyyyy.','...yy...'],{y:honey})
+    }else if(k===2){
+      wall(2,11,26,10);roof(0,6,30,6,coolRoof);
+      for(let x of [4,8,19,23])win(x,14,3,4,true);
+      wall(10,5,10,16,'#ffdfa9');roof(8,0,14,6,redRoof);door(12,15,6,6);
+      box(12,8,6,6,'#ffedba');p(14,9,1,3);p(15,11,2,1)
+    }else if(k===3){
+      wall(3,10,24,11,'#8dcaad','#448896');roof(1,6,28,6,nightRoof);win(5,14,5,4,true);win(20,14,5,4);door(12,14,6,7,true);
+      box(8,1,14,11,white);p(9,2,12,1,clay);p(10,4,4,4,slate);p(15,4,5,1);p(15,6,4,1);p(15,8,5,1);p(10,9,4,1,iron)
+    }else if(k===4){
+      wall(3,8,24,13,'#fff3d0','#d99572');p(2,7,26,3);p(3,8,24,1,clay);
+      for(let x of [5,20])win(x,13,5,5);
+      door(12,14,6,7,true);box(9,1,12,12,'#d04748');p(13,3,4,8,white);p(11,5,8,4,white)
+    }else if(k===5){
+      chimney(5,5,5,13,frame);chimney(21,8,5,10,(frame+2)%4);wall(2,13,26,8,'#d67750','#ad4537');
+      for(let x of [2,15])for(let i=0;i<13;i++){let h=1+(i>>1);p(x+i,13-h,1,h+1);p(x+i,15-h,1,h-1,slate);if(i>4&&i<12&&i%4)p(x+i,15-h,1,h-2,blue)}
+      win(4,15,6,4,true);win(20,15,6,4,true);box(11,15,8,6,slate);p(12,16,6,1,iron);p(12,18,6,1,iron)
+    }
+  }
+  return {sprite,person,landmark,facility}
+})();
+function drawBlock(c,d,x,y,frame=0){
+  frame&=3;_cedarArt.sprite(c,x,y,62,36,'b'+d+frame,1,z=>_cedarArt.landmark(z,d,frame))
+}
+function drawCitizen(c,id,x,y,step=0,dir=1,uniform=false){
+  step=(step|0)%3;_cedarArt.sprite(c,x,y,11,16,'p'+id+'-'+step+Number(!!uniform),dir,z=>_cedarArt.person(z,id,step,uniform))
+}
+function drawFacility(c,k,x,y,frame=0){
+  frame&=3;_cedarArt.sprite(c,x,y,30,23,'f'+k+frame,1,z=>_cedarArt.facility(z,k,frame))
+}
+
+function drawVoyage(c,n,frame,land) {
+  c.save(); c.imageSmoothingEnabled=false;
+  const f=frame&3, bob=[0,-1,0,1][f];
+  let seed=71291;
+  const r=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n);
+  const B=(x,y,w,h,C)=>{c.fillStyle=C;c.fillRect(x|0,y|0,w|0,h|0)};
+  const P=(x,y,C)=>B(x,y,1,1,C);
+  function oval(x,y,w,h,C){
+    for(let i=-h;i<=h;i++){
+      let t=Math.round(w*Math.sqrt(1-(i/(h+.16))**2));
+      B(x-t,y+i,t*2+1,1,C);
+    }
+  }
+  function wave(x,y,b,l){
+    B(x,y,l,1,b?'#dbfaf1':'#6fd9de');
+    B(x-2,y+1,2,1,'#53bfd2'); P(x+l+1,y-1,'#98e5d2');
+  }
+  function sparkle(x,y,b){
+    if(b===3)return;
+    if(!b){B(x-2,y,5,1,'#c0fff5');B(x,y-2,1,5,'#b1f4ea');P(x,y,'#ffffea')}
+    else{B(x-1,y,3,1,'#93ebf1');P(x,y,'#cafef2')}
+  }
+  function water(x0,y0,w,h){
+    B(x0,y0,w,h,'#328eac');
+    for(let y=y0;y<y0+h;y+=3){
+      for(let x=x0-13;x<x0+w;x+=14){
+        let u=x+r(7),v=y+r(2),l=3+r(11);
+        B(u,v,l,2,['#2f8eaa','#3297b0','#399fba','#339ab7'][r(4)]);
+        let q=(r(4)+f)%4;
+        if(!r(3))B(u+q,v,l>>1,1,['#43b7ca','#68d5d8','#50bdce','#3dabc0'][q]);
+        if(!r(36))sparkle(u,v,q);
+      }
+    }
+  }
+  function pine(x,y,h,C){
+    B(x-1,y-h+3,3,h-2,C[0]);
+    for(let j=0;j<h-2;j++){
+      let a=Math.floor((j+2)/3), w=1+(j>=h*.4?a-1:a);
+      if(j===Math.floor(h*.45)||j===Math.floor(h*.75))w+=1;
+      B(x-w,y-h+j,w*2+1,1,C[0]);B(x-w,y-h+j,w,1,C[1]);if(j%4===2)P(x-w,y-h+j,C[2]);
+    }
+    P(x,y-h-1,C[2])
+  }
+  function house(x,y,w,coral){
+    let e=coral?'#ce8059':'#5d87a0', t=coral?'#995e4a':'#416c87';
+    B(x,y-7,w,7,'#dee7b8');B(x+w-3,y-7,3,7,'#87b6a0');
+    B(x+1,y-4,2,4,'#61938c');B(x+4,y-5,2,2,'#7eaba3');B(x+w-3,y-12,2,6,'#668b86');
+    for(let i=0;i<5;i++){
+      B(x+3-i,y-11+i,w-6+2*i,1,e);B(x+w-4+i,y-11+i,2,1,t)
+    }
+    B(x-1,y-7,w+2,1,t);B(x+3,y-11,w-6,1,coral?'#ffc084':'#93c8bd');
+  }
+  function ridge(){
+    for(let i=0;i<7;i++)B(0,i*6,560,6,['#74bddc','#82cbe6','#92d6e8','#a4e0ea','#b7e7ed','#c8eff0','#dbf6ef'][i]);
+    for(const [x,y,w] of [[5,15,36],[39,13,18],[95,11,16],[167,19,35],[194,14,17],[288,10,27],[346,20,12],[399,16,42],[480,12,13],[530,17,35]]){
+      oval(x,y,w,2,'#d5f3ed');oval(x-4,y-2,w*.55,3,'#edfaf0');oval(x+.28*w,y-2,w*.32,2,'#e6faf2');oval(x-w*.2,y-4,w*.18,4,'#fffaee');
+      B(x-w-4,y+2,w*1.5,1,'#e0f6ee')
+    }
+    for(let x=0;x<560;x++){
+      let y=Math.round(27+Math.sin(.052*x)*4+Math.cos(.104*x)*3+Math.cos(x/27)*3);
+      B(x,y,1,41-y,'#89bcc2'); B(x,y,1,2,'#a1d2ce');
+      if(x%7===2)B(x,y+4,2,1,'#9ccac8');
+    }
+    for(let x=0;x<560;x++){
+      let y=Math.round(36+Math.sin(.03*x)*5+Math.cos(.068*x)*4);
+      B(x,y,1,55-y,'#5ca0a1');B(x,y,1,3,'#6ab2a7');
+      if(x%4===1)B(x,y-1-r(3),2,5,'#65aba5');
+    }
+    for(let x=0;x<560;x++){
+      let y=Math.round(42+Math.sin(.032*x)*5+Math.cos(.044*x)*4);
+      B(x,y,1,59-y,'#8cc675');B(x,y,1,4,'#b6d87e');if(!r(4))B(x,y+1+r(5),2+r(7),1,'#aada80');
+    }
+    const back=['#438881','#559e85','#7abe8a'],front=['#366c65','#478b64','#86bd69'];
+    for(let x=-5;x<560;x+=2+r(5))pine(x,52+r(3),6+r(9),back);
+    for(let [x,w] of [[8,12],[22,11],[35,14],[131,12],[147,10],[161,12],[240,13],[255,9],[302,11],[316,15],[416,10],[430,14],[448,12],[460,9],[531,11]])house(x,53-r(3),w,r(2));
+    for(let x=0;x<560;x+=4+r(7))pine(x,57,5+r(7),front);
+    // A small windmill on a grassy rise, with quarter-turn sails.
+    const mx=373,my=32;
+    oval(mx,56,51,5,'#92be64');oval(mx-11,54,36,3,'#bcd779');
+    B(mx-5,my-1,10,21,'#fff2cb');B(mx-6,my+10,12,11,'#fbebbd');B(mx+3,my+1,3,20,'#c9bc91');
+    for(let u=0;u<=7;u++)B(mx-u,my-5+u,2*u+1,1,u>5?'#784e43':'#cb6948');
+    B(mx-1,my+16,3,5,'#6b5641');B(mx-2,my+7,2,3,'#597985');
+    for(let k=0;k<4;k++){
+      const a=(f*.25+.25+k)*Math.PI/2,s=Math.sin(a),t=Math.cos(a);
+      for(let j=0;j<16;j++)for(let v=0;v<=(j>5?3:0);v++){
+        let x=mx+Math.round(j*t+v*s),y=my+3+Math.round(j*s-v*t);
+        B(x,y,2,2,v===0?'#835438':v===3?'#ecd598':'#fff4cf');
+      }
+    }
+    oval(mx,my+3,2,2,'#6e4e38');P(mx,my+3,'#fadba1');
+    for(let x=0;x<560;x++){
+      let h=58+Math.round(Math.sin(.056*x)+Math.cos(.083*x));
+      B(x,56,1,h-55,'#90bc5f');B(x,h-1,1,1,'#cde284');B(x,h,1,2,'#9c855b');B(x,h+1,1,1,'#5a7457');
+      if(!r(3))B(x,h+2+r(2),2+r(5),1,'#8ae0d4');
+      if(!r(2))B(x,h+4+r(4),2+r(7),1,['#358f9a','#389da9','#55bac2'][r(3)]);
+    }
+    for(let [x,y] of [[70,14],[80,10],[87,16],[238,23],[247,20],[503,24],[510,18]]){
+      B(x-2,y+(f%2),2,1,'#54899d');P(x,y+1,'#54899d');B(x+1,y+(f%2),2,1,'#54899d')
+    }
+    for(let x=-2;x<560;x+=7+r(9)){if(!r(3))wave(x,68+r(8),false,4+r(10))}
+  }
+  function pier(x,y,side){
+    const plank=(a,b,w,h,k)=>side?B(x+b,y+a,h,w,k):B(x+a,y+b,w,h,k);
+    plank(-9,1,19,10,'#22546a');plank(-8,0,16,9,'#6e4239');
+    for(let i=0;i<3;i++){plank(-7,i*3,15,2,'#d88a49');plank(-7,i*3,15,1,'#f7bf62')}
+    for(let u of [-8,6]){plank(u,0,3,9,'#684335');plank(u,0,1,9,'#efb058')}
+    plank(-8,8,17,1,'#f7c573');plank(-8,9,17,1,'#a15736');
+    for(let a of [-8,6]){
+      plank(a-1,6,5,6,'#623d35');plank(a,7,3,3,'#ffd37c');plank(a,9,3,1,'#c58345')
+    }
+  }
+  function sail(x,y,blue,size=1){
+    c.save();c.translate(x,y+bob);c.scale(size,size);
+    oval(1,1,14,2,'#277994');
+    for(let j=0;j<7;j++)B(-6+r(5),3+j,4+r(7),1,j%2?'#52aabd':'#6fc3cb');
+    B(-15,-4,31,1,'#4a4f4a');B(-14,-3,29,1,'#fddf9b');B(-13,-2,27,2,'#b15e42');B(-10,-1,20,2,'#654b45');
+    B(0,-28,1,24,'#765242');B(1,-28,6,2,'#ef6949');B(1,-26,3,1,'#b8523c');
+    for(let j=0;j<19;j++){
+      let w=Math.floor(j*.62);
+      B(-w-1,-24+j,w+1,1,j===18?'#a9b5a5':'#faf7df');P(-w-1,-24+j,'#99c8c5');
+      if(j>6)B(2,-24+j,Math.floor(j*.59)-2,1,j>12&&j<16?(blue?'#57adbb':'#ed8260'):'#f6e0b6');
+    }
+    B(-8,-8,7,1,'#f3d6a3');B(-3,-6,3,1,'#e5ce98');
+    wave(-20,1,true,9);wave(6,2,true,7);wave(11,0,false,7);
+    c.restore();
+  }
+  function coastal(x,y,w,h){
+    oval(x,y+5,w+6,h+1,'#52c0c1');oval(x,y+3,w+4,h+1,'#86dcc3');oval(x,y+2,w+3,h+1,'#3b6f66');
+    oval(x,y+1,w+2,h+1,'#b18b61');oval(x,y,w+2,h,'#f2d689');oval(x,y-1,w,h,'#50854d');oval(x,y-2,w-2,h-1,'#89bd52');oval(x-3,y-3,w-6,h-2,'#bbe272');
+    for(let i=0;i<w;i++){let u=x-w+4+r(2*w-9),v=y-4+r(h);
+      if(r(2))B(u,v,1+r(2),1,r(3)?'#84b946':'#f5e77b');
+    }
+  }
+  function shallows(){
+    for(const [x,y,w,h] of [[-6,302,68,18],[68,318,58,18],[137,333,50,29],[202,333,57,20],[309,334,82,17],[453,328,71,18],[549,313,91,22],[559,290,47,18]])coastal(x,y,w,h);
+    const fern=['#234f4d','#378564','#7bbb64'],lime=['#275e51','#609e51','#acd856'];
+    for(let x=0;x<560;x+=6+r(6)){
+      let y=x<63?307:x<116?319:x<152?325:x>526?310:x>465?324:343;
+      if(y>338)continue;
+      y+=r(6)-3;let h=10+r(15);if(x<40||x>530)h+=9;
+      pine(x,y,h,r(3)?fern:lime);
+      if(r(3))pine(x+3,y+9,h-2,lime);
+    }
+  }
+  function lily(x,y,j){
+    oval(x,y+2,4,1,'#277484');oval(x,y,4,2,'#3c925f');oval(x-1,y-1,3,1,'#9dd963');
+    if(j){B(x-2,y-3,4,2,'#ff8e8d');B(x-1,y-4,2,2,'#fff4d4')}
+  }
+  function tower(x,y){
+    // Light on the breakwater.
+    coastal(x,y,42,9);
+    pine(x-25,y-1,21,['#34634e','#549144','#a6ce5a']);
+    pine(x-31,y+1,12,['#345658','#3e8a69','#85bb54']);
+    pine(x+31,y,17,['#345658','#3e8a69','#85bb54']);
+    house(x+10,y-1,15,true);
+    for(let j=0;j<32;j++){
+      let w=7+Math.floor(j/9),v=y-34+j,col=(j>=7&&j<=13)||(j>=22&&j<=27);
+      B(x-w,v,2*w+1,1,'#4d545c');B(x-w+1,v,2*w-1,1,col?'#d45e47':'#f9efd3');
+      B(x+w-4,v,4,1,col?'#a54638':'#aec4c5');B(x-w+1,v,2,1,col?'#f39262':'#fff7e4');
+    }
+    B(x-11,y-4,23,3,'#5c6265');B(x-11,y-4,23,1,'#a1a58e');
+    B(x-1,y-10,4,6,'#714d3c');B(x-3,y-25,3,4,'#435873');
+    B(x-10,y-36,21,3,'#455868');B(x-11,y-37,23,1,'#d5b885');B(x-6,y-46,13,9,'#33465c');
+    B(x-4,y-45,9,7,'#eab64f');B(x-3,y-44,6,5,f===1?'#fffcc3':'#ffeb8f');
+    B(x-2,y-44,1,6,'#b67747');B(x+2,y-44,1,6,'#b67747');
+    for(let i=0;i<7;i++){B(x-i-1,y-53+i,2*i+3,1,i===6?'#303e5a':'#884537');if(i<6)B(x-i,y-53+i,i+1,1,'#e76e45')}
+    B(x,y-58,1,6,'#354758');B(x+1,y-58,7,3,'#f1a44b');B(x+6,y-58+bob,4,3,'#e4624d');
+    if(f===1||f===2)for(let side of [-1,1])for(let j=0;j<23;j++){let w=Math.round(j/6); B(x+side*(j+6),y-42-w,1,2*w+1,j<8?'#fff7a686':'#fff6ad48')}
+    for(let j=0;j<10;j++){let u=x-45+r(90);wave(u,y+14+r(5),false,3+r(4))}
+  }
+  if(n===2){
+    water(0,0,560,320);ridge();
+    c.drawImage(land,0,0,560,160,0,80,560,160);
+    pier(140,240,false);pier(420,240,false);
+    for(const [x,y] of [[37,252],[58,266],[234,292],[306,300],[514,259],[501,271]]){
+      lily(x,y,true);lily(x+7,y+5,false)
+    }
+    sail(176,284,false);sail(433,283,true);
+    for(let i=0;i<8;i++)wave(50+r(460),263+r(39),true,2+r(3));
+    shallows();
+  }else{
+    c.drawImage(land,0,0);c.beginPath();c.rect(280,160,280,160);c.clip();
+    water(280,160,280,160);pier(420,160,false);pier(280,240,true);
+    tower(420,238);sail(508,280,true);sail(339,223,false);
+    for(const [x,y] of [[297,179],[304,264],[328,294],[382,286],[492,195],[537,238],[465,298],[524,308]]){lily(x,y,true);lily(x+6,y+5,false)}
+    coastal(283,318,40,15);coastal(559,165,36,14);coastal(536,332,54,18);
+    for(let x of [284,295,301,316,548,554])pine(x,319,9+r(16),['#355855','#42825d','#86bd69']);
+  }
+  c.restore();
+}
+
+const $=id=>document.getElementById(id), board=$('field'), pen=board.getContext('2d',{alpha:false});
+const tiles=four.map(n=>{let a=document.createElement('canvas');a.width=560;a.height=320;drawLand(a.getContext('2d'),n);return a});
+const TAU=Math.PI*2,unit=(x,y)=>Math.hypot(x,y),dist=(p,q)=>unit(p.x-q.x,p.y-q.y),mix=(a,b,f)=>a+(b-a)*f;
+const ox=d=>(d%2)*280,oy=d=>(d>>1)*160,dxy=p=>(p.x>=280?1:0)+(p.y>=160?2:0);
+const ink='#17323d', ivory='#fff4cc', gold='#ffcb56',sea='#6ef3be';
+const people=nodes.map(i=>{let r=rng((i*3661)^98371);return{dx:(r()-.5)*21,dy:(r()-.5)*12,p:r()*TAU,q:r()*TAU}});
+function place(i,s,g,t){
+ if(area(i)>=s.count)return {x:900+i*25,y:900};
+ const d=area(i),j=i%15,F=people[i],x=j%5,y=(j/5)|0,reg=s.reg[d],party=(g.rows[d].bound??0)>.57&&!s.split[d];
+ let rig=reg===2,extra=s.built[d].length,span=extra?43:48;
+ const left=extra?33:44;
+ let cx=left+x*span,cy=59+35*y;
+ const march=party?0:F.p,phase=t*(party?3.6:1.3)+march;
+ let travel=party?2.8:rig?3:reg===0?8:5,move=party?1:Math.max(0,Math.sin(t*.79+F.q)*1.4+.18);
+ if(s.lv===1&&(i===6||i===7))travel=1;
+ let walk=Math.sin(phase)*travel,wx=party?0:F.dx,wy=party?0:F.dy;
+ cx+=wx+walk;cy+=wy+Math.cos(phase*.74)*travel*.44+(party?Math.sin(t*2.5)*2:0);
+ if(rig){cx=130+(cx-130)*.81}
+ return{x:ox(d)+cx,y:oy(d)+cy-7,step:move>.25?(Math.sin(t*(party?10:7)+march)>0?1:2):0,dir:Math.cos(phase)>0?1:-1,party};
+}
+function posture(s,g,t){
+ const ps=nodes.map(i=>place(i,s,g,t));
+ for(const [a,b] of s.e){
+  let p=ps[a],q=ps[b],len=dist(p,q);
+  if(len<50||area(a)!==area(b))continue;
+  const k=Math.min(2.9,(len-48)*.06)/len,dx=k*(q.x-p.x),dy=k*(q.y-p.y);
+  p.x+=dx;p.y+=dy;q.x-=dx;q.y-=dy;
+ }
+ for(let k=0;k<2;k++)for(const p of ps)for(let u=0;u<ps.length;u++){
+  let q=ps[u];if(p===q||Math.abs(p.x-q.x)>20||Math.abs(p.y-q.y)>20)continue;
+  let d=dist(p,q);if(d>0&&d<19){let f=(19-d)*.52/d,dx=(q.x-p.x)*f,dy=(q.y-p.y)*f;p.x-=dx;p.y-=dy;q.x+=dx;q.y+=dy}
+ }
+ return ps;
+}
+const fill=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+function circle(c,x,y,r,col,w){
+ c.beginPath();c.arc(x,y,r,0,TAU);
+ if(w){c.strokeStyle=col;c.lineWidth=w;c.stroke()}else{c.fillStyle=col;c.fill()}
+}
+function panel(c,x,y,w,h,bg,border=ink){
+ fill(c,x+2,y+2,w-4,h,border);fill(c,x,y+2,w,h-4,border);fill(c,x+2,y,w-4,h-2,border);
+ fill(c,x+2,y+1,w-4,h-2,bg);fill(c,x+1,y+2,w-2,h-4,bg);
+}
+function caption(c,t,x,y,col=ivory,size=8,align='center'){
+ c.font='bold '+size+'px "Microsoft YaHei", "PingFang SC", sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(unText(t),x,y)
+}
+function yarn(p,q,t,k,pull=0){
+ const x=dist(p,q);
+ return {x:(p.x+q.x)/2,y:(p.y+q.y)/2+Math.min(9,x*.13)+1.8*Math.sin(t*2.5+k)+pull};
+}
+function atLine(p,q,k,a){
+ let b=1-a; return{x:b*b*p.x+2*b*a*k.x+a*a*q.x,y:b*b*p.y+2*b*a*k.y+a*a*q.y};
+}
+function wire(c,a,b,v,back,color,w=1.45,dash=false){
+ c.save();c.lineCap='round';if(dash)c.setLineDash([3,2]);
+ c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(v.x,v.y,b.x,b.y);
+ c.lineWidth=w+1.1;c.strokeStyle=back;c.stroke();
+ c.lineWidth=w;c.strokeStyle=color;c.stroke();c.restore();
+}
+function twinkle(c,x,y,size,col){fill(c,x-size,y,2*size+1,1,col);fill(c,x,y-size,1,2*size+1,col);fill(c,x,y,1,1,'#ffffec')}
+function smallCoin(c,x,y){
+ fill(c,x-2,y-3,5,7,'#99482d');fill(c,x-3,y-2,7,5,'#99482d');
+ fill(c,x-1,y-2,3,5,'#ffe15e');fill(c,x-2,y-1,5,3,'#ffdb4a');fill(c,x,y-1,1,3,'#ed8733');fill(c,x-1,y-2,2,1,'#fff3be')
+}
+function cursorHand(c,x,y){
+ const grid=['  kk       ',' kwyk      ',' kwyk      ',' kwykkkk   ',' kwykywykk ',' kwykywywyk','kkwwwwwwyyk','kywwwwwwwyk',' krywwwwyyk','  krywwyyk ','   kkkkkk  '];
+ let pal={k:'#192e37',w:'#fffee3',y:'#ffd698',r:'#e39867'};
+ grid.forEach((r,j)=>{for(let i=0;i<r.length;i++){if(pal[r[i]])fill(c,x+(i-2)*1.3,y+j*1.3,1.55,1.55,pal[r[i]])}})
+}
+const barx=(d,v)=>ox(d)+51+v*89;
+function drawRules(c,x,y,val){
+ const ys=y+129;
+ panel(c,x+14,y+103,252,40,'#163745f5');
+ fill(c,x+51,ys,179,2,'#96b6ae');
+ for(let i=0;i<3;i++){
+  const cx=x+51+89*i,active=i===val;
+  if(active){
+   panel(c,cx-34,y+107,68,15,'#ffdc83','#815832');
+   fill(c,cx-1,y+121,3,3,'#ffdc83')
+  }
+  caption(c,['宽松 · 增收','适中 · 稳定','严苛 · 动员'][i],cx,y+115,active?ink:ivory,9);
+  circle(c,cx,ys+1,active?6.6:4.6,'#0f2933');
+  circle(c,cx,ys+1,active?5.4:3.1,active?gold:'#c9e3d9');
+  if(active)circle(c,cx,ys+1,2.2,'#915322')
+ }
+}
+const groupHues=['#32b9f0','#f56339','#be79f1','#ffcf47'];
+const groupShine=['#a0f5ff','#ffcd6b','#f9caff','#fff5bb'];
+function clubPennant(c,x,y,group){
+ const k=group%3,color=(k+4-Math.floor(group/3))%4,hue=groupHues[color];
+ fill(c,x,y,1,9,ink);
+ if(k===0){
+  fill(c,x+1,y,6,5,ink);fill(c,x+1,y+1,5,3,hue);
+  fill(c,x+1,y+1,4,1,groupShine[color])
+ }else if(k===1){
+  fill(c,x+1,y,3,7,ink);fill(c,x+4,y+1,2,5,ink);fill(c,x+6,y+2,2,3,ink);
+  fill(c,x+1,y+1,2,5,hue);fill(c,x+3,y+2,2,3,hue);fill(c,x+5,y+3,2,1,hue);
+  fill(c,x+1,y+1,2,1,groupShine[color])
+ }else{
+  fill(c,x+1,y,6,3,ink);fill(c,x+1,y+3,4,1,ink);fill(c,x+1,y+4,6,3,ink);
+  fill(c,x+1,y+1,3,5,hue);fill(c,x+4,y+1,2,1,hue);fill(c,x+4,y+5,2,1,hue);
+  fill(c,x+1,y+1,3,1,groupShine[color])
+ }
+}
+function drawParcel(c,x,y){
+ fill(c,x-3,y-3,7,6,'#67412e');fill(c,x-2,y-2,5,4,'#cf8139');
+ fill(c,x-2,y-2,5,1,'#ffe183');fill(c,x,y-2,1,4,ivory);
+ fill(c,x-1,y-4,3,1,'#724436')
+}
+function drawSource(c,x,y,jobs){
+ const hue=jobs?'#147660':'#ac314b';
+ panel(c,x-7,y-7,15,13,hue);
+ fill(c,x-1,y+5,3,2,ink);fill(c,x,y+6,1,2,ink);
+ if(jobs){
+  fill(c,x-2,y-5,5,3,ivory);fill(c,x-1,y-4,3,1,hue);
+  fill(c,x-4,y-3,9,6,ivory);fill(c,x-4,y-1,9,1,hue);fill(c,x,y-1,1,2,ivory)
+ }else{
+  fill(c,x-1,y-5,3,5,ivory);fill(c,x,y-1,1,2,ivory);fill(c,x-1,y+2,3,2,ivory)
+ }
+}
+function underlay(c,s,g,t,frame,preview){
+ for(let d of four){if(d>=s.count)continue;
+  let x=ox(d),y=oy(d),r=g.rows[d];
+  if(s.reg[d]===2){
+   const w=25;
+   for(let z of [x+w,x+280-w]){
+    fill(c,z-2,y+42,5,97,'#5248521f');
+    for(let v=0;v<95;v+=8){
+     fill(c,z-1,y+42+v,2,5,'#66384394');fill(c,z,y+42+v,1,5,'#ffde9f')
+    }
+   }
+  }
+  const report=Math.max(r.surge||0,r.echo||0,s.shock[d]*4),hire=r.offer*6;
+  if(Math.max(report,hire)>1.2){
+   const u=(t*.55+d*.11)%1;
+   c.save();c.beginPath();c.rect(x+15,y+7,250,142);c.clip();c.translate(x+143,y+43);c.scale(1,.65);
+   for(let j=0;j<3;j++){
+    const v=(u+j/3)%1,green=hire>1.2&&(report<=1.2||j===1);
+    c.globalAlpha=(1-v)*cap(.13+(green?hire:report)/17,.18,.76);
+    circle(c,0,0,v*160,green?'#008363':'#cc4475',1.8)
+   }
+   c.restore();
+  }
+ }
+}
+function paint(c,s,g,t,ps,mini=false){
+ c.save();c.setTransform(c.canvas.width/560,0,0,c.canvas.height/320,0,0);c.imageSmoothingEnabled=false;
+ const frame=Math.floor(t*3)%4;
+ if(s.count===1){c.scale(2,2);c.drawImage(tiles[frame],0,0)}
+ else if(s.count===2){c.drawImage(scenery[2][frame],0,0);c.translate(0,80)}
+ else c.drawImage(s.count===3?scenery[3][frame]:tiles[frame],0,0);
+ underlay(c,s,g,t,frame,mini);
+ const sel=mini?-1:(drag?.mode===0?drag.start:chosen),hi=mini?-1:focus;
+ const flags=!!g.group&&(!s.lv||s.lv>=4), inspect=flags&&tool===0&&!mini?(sel>=0?sel:hi):-1;
+ const peers=new Set();
+ if(inspect>=0){
+  for(const [a,b] of s.e){
+   const other=a===inspect?b:b===inspect?a:-1;
+   if(other<0)continue;
+   if(g.group[other]!==g.group[inspect])peers.add(other)
+  }
+ }
+ const order=s.e.map((_,k)=>k);
+ if(inspect>=0)order.sort((a,b)=>Number(s.e[a].includes(inspect))-Number(s.e[b].includes(inspect)));
+ for(const k of order){
+  let [a,b]=s.e[k],p=ps[a],q=ps[b],connect=area(a)!==area(b),army=ps[a].party&&ps[b].party;
+  let strong=sel===a||sel===b||hi===a||hi===b,cut=!mini&&tool===1&&(swipe.has(k)||pickEdge===k);
+  let impulse=!mini&&bounce&&bounce.i===a&&bounce.j===b?t-bounce.t:10;
+  let v=yarn(p,q,t,k,impulse<1?Math.sin(impulse*21)*17*Math.exp(-impulse*4):0);
+  if(s.lv===5&&Math.min(a,b)===6&&Math.max(a,b)===8)v.y-=32;
+  const connected=inspect>=0&&(a===inspect||b===inspect),external=connected&&g.group[a]!==g.group[b];
+  const sameGroup=inspect>=0&&g.group[a]===g.group[inspect]&&g.group[b]===g.group[inspect];
+  if(inspect>=0){
+   strong=external;
+   c.globalAlpha=external?1:connected?.54:sameGroup?.22:.36
+  }
+  const col=cut?'#f33d36':strong?'#fff599':connect?'#f9ba40':army?'#cb6d45':'#36a293';
+  wire(c,p,q,v,cut?'#fff4d9':strong?'#a95320':connect?'#815234':army?'#714333':'#255353',col,cut?2.8:strong?2.2:connect?1.8:1.35);
+  const ra=g.rows[area(a)],rb=g.rows[area(b)],wa=ra.wave,wb=rb.wave;
+  if(inspect>=0)c.globalAlpha=1;
+  if(cut||mini||inspect>=0&&!external)continue;
+  if(strong){
+   const pt=atLine(p,q,v,(t*.6+k*.29)%1);twinkle(c,pt.x,pt.y,1,ivory);
+  }else{
+   const report=Math.max(wa,wb)>.16&&Math.max(ra.surge,rb.surge)>1.2,hire=Math.max(ra.offer,rb.offer)>.2;
+   if(connect){
+    const congested=(!s.lv||s.lv>=10)&&((ra.bottleId===2&&ra.economy<72)||(rb.bottleId===2&&rb.economy<72));
+    const f=(t*(congested?.18:.51)+k*.273)%1,pt=atLine(p,q,v,f);
+    if(f>.07&&f<.93){
+     drawParcel(c,pt.x,pt.y);
+     if(congested){
+      fill(c,pt.x-5,pt.y-1,1,3,'#a83d2c');fill(c,pt.x-7,pt.y-1,1,3,'#a83d2c')
+     }
+    }
+   }
+   if((report||hire)&&(connect||k%2===0)){
+    const green=hire&&(!report||k%4<2),forward=green?ra.offer>=rb.offer:wa>=wb;
+    const f=(t*.68+k*.39)%1,pt=atLine(p,q,v,forward?f:1-f);
+    circle(c,pt.x,pt.y,2.3,green?'#12634d':'#94335c');circle(c,pt.x,pt.y,1.4,green?'#94ffd2':'#ffd7e8')
+   }
+  }
+ }
+ for(let d of four){if(d>=s.count)continue;
+  let x=ox(d),y=oy(d);
+  if(s.lv&&s.card==='coin'&&s.focal===d&&s.reg[d]===0){
+   for(let j=0;j<8;j++){let u=(t*.44+j*.379)%1;smallCoin(c,x+27+j*31,y+42+u*74)}
+  }
+  drawBlock(c,d,x+145,y+40,frame);
+  s.built[d].forEach((k,j)=>drawFacility(c,k,x+242,y+71+j*54,frame));
+  if(s.shock[d])drawSource(c,x+184,y+31+Math.sin(t*4)*2,false);
+  if(s.jobs?.[d])drawSource(c,x+106,y+31+Math.sin(t*4)*2,true)
+ }
+ if(!mini&&drag?.mode===0){
+  let p=ps[sel],q=focus>=0?ps[focus]:drag.p;
+  wire(c,p,q,yarn(p,q,t,0),ink,'#ffe077',2,true)
+ }
+ const iter=nodes.slice().sort((a,b)=>ps[a].y-ps[b].y);
+ for(let i of iter){if(area(i)>=s.count)continue;
+  let p=ps[i],d=area(i),r=g.rows[d],x=p.x,y=p.y;
+  let iso=!g.degree[i],marked=i===sel||i===hi;
+  if(marked||iso&&!mini&&tool===0||peers.has(i)){
+   c.save();c.translate(x,y+6);c.scale(1,.46);
+   circle(c,0,0,marked?10:8,marked?'#ffe27b':'#ffde9577');
+   circle(c,0,0,marked?10:8,marked?'#773f25':'#c07745',marked?1.4:1);c.restore()
+  }
+  drawCitizen(c,i,x,y+7,p.step,p.dir,p.party);
+  const hubRing=(s.lv===2||s.lv===5)&&g.degree[i]>4;
+  if(hubRing){circle(c,x,y,11+Math.sin(t*4),ink,2);circle(c,x,y,10+Math.sin(t*4),gold,1.5)}
+  if(marked||peers.has(i)){circle(c,x,y,11,ink,1.4);circle(c,x,y,10,marked?ivory:gold,1.65)}
+  if(mini)continue;
+  if(flags)clubPennant(c,x+(marked||peers.has(i)||hubRing?10:6),y-11,g.group[i]);
+  let z=y-(s.lv===1?17:12)+Math.round(Math.sin(t*3+i)*1);
+  if(!marked&&iso&&tool===0){
+   panel(c,x-4,z-5,9,6,'#fff5d6','#a45b34');fill(c,x,z,1,2,'#a45b34');for(let k=-2;k<=2;k+=2)fill(c,x+k,z-2,1,1,'#8e4931')
+  }else if(s.reg[d]===0&&i%5===1&&!marked&&!peers.has(i)){smallCoin(c,x-7+Math.cos(t+i)*2,z-1)}
+ }
+ if(!mini){
+  for(let obj of sparks){
+   const q=(t-obj.t)/obj.life;if(q<0||q>1)continue;
+   c.save();c.globalAlpha=1-q*q;
+   if(obj.kind==='snap'){
+    let u=ps[obj.i],v=ps[obj.j],p=obj.p;
+    for(let a of [u,v]){
+     const b={x:mix(p.x,a.x,q),y:mix(p.y,a.y,q)};
+     wire(c,a,b,yarn(a,b,t,1,Math.sin(8*q)*12),ink,'#ffbb68',1.3)
+    }
+   }else if(obj.kind==='pop'){
+    let p=obj.p;
+    for(let i=0;i<8;i++){let a=TAU*i/8;twinkle(c,p.x+Math.cos(a)*q*23,p.y+Math.sin(a)*q*20,1,ivory)}
+    if(obj.text){panel(c,p.x-13,p.y-16-q*12,26,11,obj.good?'#17624e':'#9b463a');caption(c,obj.text,p.x,p.y-10-q*12)}
+   }
+   c.restore()
+  }
+  if(tool===1&&drag?.mode===1){
+   c.beginPath();for(let p of drag.path)c.lineTo(p.x,p.y);c.strokeStyle='#fff3d8';c.lineWidth=3;c.stroke();c.strokeStyle='#c9483d';c.lineWidth=1.5;c.stroke();
+  }
+  if(tool>=2&&s.y<5&&!previewCity){
+   for(let d of four){if(d>=s.count)continue;
+    let x=ox(d),y=oy(d),hovered=onDistrict===d;
+    if(hovered){c.strokeStyle='#fffbce';c.lineWidth=2;c.setLineDash([5,3]);c.strokeRect(x+13,y+11,254,137);c.setLineDash([])}
+    if(tool===2){
+     const val=drag?.mode===2&&drag.d===d?drag.v:s.reg[d];
+     drawRules(c,x,y,val);
+    }else{
+     let lab=tool===3?(s.split[d]?'多社团  →  合社':'单一组织  →  分社'):'＋  建造   '+s.built[d].length+' / 2';
+     panel(c,x+82,y+111,116,20,hovered?'#ffda83':'#153844f5');caption(c,lab,x+140,y+121,hovered?ink:ivory,9);
+    }
+   }
+  }
+  if(inspect>=0&&!drag){
+   const d=area(inspect),x=ox(d)+140,y=oy(d)+148;
+   panel(c,x-67,y-9,134,16,'#163540f8');
+   caption(c,'联系 '+g.degree[inspect]+'  ·  来自 '+g.diversity[inspect]+' 社  ·  圈外 '+peers.size,x,y,ivory,8.5)
+  }
+  if(s.lv===1&&g.rows[0].n===2&&!begun&&tool===0&&sel<0&&!drag&&s.y===1){
+   let a=ps[6],b=ps[7],q=cap(((t*.43)%1)*1.7-.15,0,1),p=atLine(a,b,yarn(a,b,t,0,-22),q);
+   for(let e of [a,b]){circle(c,e.x,e.y,12+Math.sin(t*4),ivory,2);circle(c,e.x,e.y,13+Math.sin(t*4),'#8e5828',.8)}
+   if(q>0)wire(c,a,p,yarn(a,p,t,0,-10),ink,gold,1.7,true);
+   cursorHand(c,p.x,p.y);
+  }
+ }else{
+  for(let d of four){if(d>=s.count)continue;let x=ox(d),y=oy(d);panel(c,x+13,y+11,98,24,ink);caption(c,DN[d]+' '+g.rows[d].value,x+62,y+24,g.rows[d].value>18?'#ffb392':sea,15)}
+ }
+ c.restore()
+}
+
+const paths={
+ link:'<path d="m10 13 4-4m-7 2-3 3a4 4 0 0 0 6 6l4-4m3-3 3-3a4 4 0 0 0-6-6l-4 4M8 15l8-8"/>',
+ cut:'<circle cx="5.5" cy="6" r="3.2"/><circle cx="5.5" cy="18" r="3.2"/><path d="M8 8l13 12M8 16 21 4M13 11l-2 2"/>',
+ reg:'<path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+ club:'<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1q0-5 7-5t7 5v1M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/>',
+ build:'<path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-7h4v7M16 6V4h2v4"/>',
+ star:'<path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
+ spark:'<path d="m13 2-9 12h7l-1 8 10-13h-8z" fill="currentColor" stroke-width="1"/>',
+ undo:'<path d="M4 11h10a6 6 0 0 1 0 12h-4M9 5l-6 6 6 6" transform="translate(0,-2)"/>',
+ full:'<path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2l-2 1.5v1M12 17h.01"/>',
+ refresh:'<path d="M3 4v6h6m12 10v-6h-6M3 10a9 9 0 0 1 16-4m2 8a9 9 0 0 1-16 4"/>',
+ play:'<path d="M6 4v16l14-8z" fill="currentColor"/>',pause:'<path d="M7 5v14m10-14v14" stroke-width="4.5"/>',
+ next:'<path d="m6 5 7 7-7 7m8-14 7 7-7 7"/>',ok:'<path d="m4 13 5 5L21 6"/>',
+ trend:'<path d="M2 13h5l3-9 4 16 3-9 2 2h3"/>',max:'<path d="M3 20V9h5v11m2 0V4h5v16m2 0v-7h4v7M1 20h22"/>',
+ gear:'<path d="m10 2-.7 2.6-2 .9L5 4.4 2.5 8l1.7 2-.2 3-1.8 2L5 19l2.2-.7 2.3 1 .5 2.7h4l.5-2.7 2.5-1 2 .7 2.8-4-1.8-2-.2-3 1.7-2L19 4.4l-2.3 1.1-2-.9L14 2Z"/><circle cx="12" cy="12" r="3"/>',
+ coin:'<circle cx="12" cy="12" r="9" fill="#e19730" stroke="#70482a"/><circle cx="12" cy="11" r="7.5" stroke="#ffed9a" fill="#ffca42"/><path d="M12 8v6" stroke="#ac691d" stroke-width="3"/>',
+ case:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M9 7V4h6v3M7 7v14M17 7v14M3 13h18"/>',
+ storm:'<path d="M3 5v15h18M6 7l5 5 3-3 7 7m-6 0h6v-6"/>',
+ factory:'<path d="M2 21v-9l6-4v4l6-4v4h2V3h4l1 18ZM6 16h2m4 0h2"/>',
+ paper:'<path d="M3 20V4h15v14a2 2 0 1 0 4 0V8M4 20h16M7 8h7m-7 4h7m-7 4h3"/>',
+ flag:'<path d="M5 22V3M5 5q4-4 8-1t7 0v10q-4 2-8-1t-7 1"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+ hint:'<path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zm0 4h6"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>',alert:'<circle cx="12" cy="12" r="10"/><path d="M12 6v7m0 4h.1"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/>'
+};
+function ic(n,z=17){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">'+paths[n]+'</svg>'}
+const names=['牵线','剪线','规制','社团','建造'],keys=Object.keys(fee);
+const how=['从一人拖到另一人，或依次点选两人。','点线或划过多根线。每根消耗 1 点。','宽松增收，适中稳分配，严苛利抢修。','点街区切换。合社便于协作，分社增加圈外选择。','点街区看建筑的利弊。每区最多两座。'];
+let game,measure,poses=[],tool=0,chosen=-1,focus=-1,pickEdge=-1,onDistrict=-1,drag=null,swipe=new Set(),sparks=[],bounce=null;
+let begun=false,paused=true,speed=1,elapsed=0,motion=0,stack=[],yearFour=null,freeze=false,view='',timer=null,anim=null,visibleHint=0,boot=0;
+const seconds=()=>game.y<=4?45:game.y<=6?6:0;
+const msg=$('feedback');
+function say(t,d=1800){clearTimeout(timer);msg.textContent=unText(t);msg.classList.add('on');timer=setTimeout(()=>msg.classList.remove('on'),d)}
+function clearInput(){
+ drag=null;swipe.clear();chosen=-1;focus=-1;pickEdge=-1;onDistrict=-1;board.style.cursor=tool===0?'crosshair':'pointer';
+}
+let previewCity=null,previewMeasure=null;
+function calc(){
+ previewCity=game.lv===19&&forecast?forecastCity(game):null;
+ measure=game.lv?qStats(game):stats(game);
+ previewMeasure=previewCity?qStats(previewCity):null;poses=posture(previewCity||game,previewMeasure||measure,motion)
+}
+const timeTag=n=>String(Math.max(0,Math.ceil(n))).padStart(2,'0');
+function clock(){
+ const t=seconds()-elapsed;
+ $('time').textContent=unText(game.y===7?'结束':'0:'+timeTag(t));$('time').style.color=t<=8&&game.y<=4?'#ffbb83':'';
+}
+function setPause(r){
+ if(game.y===7)return;paused=r;
+ $('pause').innerHTML=ic(paused?'play':'pause',13)+(paused?(begun?'继续':'开钟'):'暂停');$('pause').setAttribute('aria-pressed',paused?'true':'false');
+}
+function choose(k){
+ if(k<0||k>=toolCount())return; clearInput();tool=k;
+ for(let n of nodes.slice(0,5)){
+  let b=$('tool'+n);b.classList.toggle('chosen',n===k&&game.y<=4);b.setAttribute('aria-pressed',k===n&&game.y<=4?'true':'false');b.hidden=n>=toolCount();b.disabled=b.hidden||game.y>4;
+ }
+ board.style.cursor=k===0?'crosshair':'pointer';
+ tip()
+}
+function tip(){
+ if(game.lv){courseTip();return}
+ let a=game.y>4?'你已卸任，观察城市能否连续两年守住三项指标。':!game.ap?'本年行动用完。可撤回或进入下一年。':chosen>=0?'再点一位居民，或按 Esc 取消。':!begun&&tool===0?'点区名看短板，点事件看后续。首次操作开始计时。':how[tool];
+ if(game.y===7)a='本局已结束。可回到第四年，试试另一种选择。';
+ const low=measure.rows.slice().sort((a,b)=>b.value-a.value)[0];
+ const tail=game.y<=4&&low.value>18&&begun?DN[low.d]+' · 试试'+low.hint:'';
+ $('tip').innerHTML=ic('hint',17)+'<span>'+a+'</span><span class="trail">'+tail+'</span>'
+}
+function metric(i,n,label,v,goal,max){
+ let pc=v/max*100,met=i===2?v>=goal:v<=goal;
+ $('m'+i).innerHTML='<div class="metrics"><label>'+ic(n,15)+label+'</label><small>'+(i===2?'≥':'≤')+' '+goal+(i===2?'%':'')+'</small><b class="'+(met?'met':'')+'">'+v+(i===2?'%':'')+'</b></div><div class="bar"><span class="'+(met?'met':'')+'" style="width:'+Math.min(100,pc)+'%"></span><i style="left:'+100*goal/max+'%"></i></div>'
+}
+function refresh(){
+ calc();
+ const s=game,g=measure,age=Math.min(6,s.y),obs=s.y>4;
+ $('seed').innerHTML='<span>局号 </span>'+s.seed;
+ $('year').textContent=unText('第 '+age+' 年');
+ $('term').textContent=unText(s.y===7?'已结算':obs?'卸任观察':'任期 '+age+' / 4');
+ $('yearline').innerHTML=Array.from({length:6},(_,k)=>'<i class="'+(k+1<s.y?'past':k+1===s.y?'now':k>3?'off':'')+'"></i>').join('');
+ $('speed').textContent=unText(speed+'×');
+ if(s.y<7){setPause(paused);$('pause').disabled=$('speed').disabled=false}
+ else{$('pause').innerHTML='已结束';$('speed').disabled=$('pause').disabled=true}
+ clock();metric(0,'trend','全市',g.mean,12,36);metric(1,'max','最高街区',g.worst,18,48);metric(2,'gear','城市运转',g.ops,70,100);
+ $('goal').innerHTML=(!s.diff&&s.y>=5&&s.y<=6&&!s.history[3].pass)?'第 4 年未达标 · 可重玩第四年':s.y===4&&!s.diff?'交棒时也要达标':s.y<=4?(s.diff?'卸任两年达标 · 查看百年考验':'第 4–6 年连续达标 · 点击看考验'):s.y===5?'卸任考验 · 第一年':s.y===6?'第 5 年'+(s.history[4].pass?'已达标':'未达标')+' · 最后一年':ending(s);
+ if(!s.lv&&s.y<=6){const gate=g.local;if(gate)$('goal').innerHTML+='<br><strong class="'+(gate.pass?'good':'bad')+'">'+localLine(gate)+'</strong>';else if(s.diff&&s.y<=4&&repairFloor(s))$('goal').innerHTML+='<br>第 5 年 · '+DN[s.plan[4].d]+' ≥ '+repairFloor(s)+'%'}
+ $('zones').innerHTML=zoneLabels(s,previewMeasure||g);
+ $('wallet').innerHTML=obs?'<span class="row">'+ic('flag')+' 已卸任</span>':'<div class="row" title="行动力">'+ic('spark',14)+'<b style="color:#b8f8d9">'+s.ap+'</b><div class="dots">'+Array.from({length:s.lv?s.allowance:yearAP(s.diff)+2},(_,k)=>'<i class="'+(k<s.ap?'on':'')+'"></i>').join('')+'</div></div><div class="row" title="明年收入 '+wage(s)+' 金">'+ic('coin',18)+'<small>'+s.gold+'</small></div>';
+ if(s.lv&&s.lv<=4)$('wallet').innerHTML='<div class="row apLabel">'+ic('spark',17)+'剩余 '+s.ap+' 点</div><small>行动力</small>';
+ if(!s.lv)drawReport(s,age);
+ $('forward').innerHTML=(s.y===7?'查看结局':s.y===6?'查看结局':s.y===4?'卸任，观察两年':s.y===5?'进入第六年':'进入下一年')+ic('next',17);
+ $('undo').disabled=stack.length===0||obs;
+ choose(tool);decorate();
+}
+function start(seed,world=-1,initial=false,diff=0){
+ if(completed<(diff?20:19)||![0,1,2,3].includes(diff))return;
+ document.body.classList.remove("training");confirmed=false;forecast=false;
+ hide();anim=null;boot++;game=town(seed,!diff?2:world===-1?Math.floor(rng(seed*733+391)()*3):world,diff);
+ stack=[];yearFour=null;motion=0;elapsed=0;speed=1;paused=true;begun=false;freeze=false;tool=0;bounce=null;sparks=[];clearInput();refresh();msg.classList.remove('on');
+ if(!initial)say('第 1 年 · 点事件卡看后续',1500)
+}
+function action(a,p){
+ if(game.lv&&(keys.indexOf(a.t)>=toolCount()||a.d>=game.count||area(a.i)>=game.count||area(a.j)>=game.count||a.t==='build'&&!avail(game.lv).includes(a.k)))return false;
+ if(previewCity)return false;
+ let reason=check(game,a);
+ if(reason){clearInput();tip();say(reason);return false}
+ confirmed=false;forecast=false;
+ let old=measure.mean,was=measure.rows;
+ stack.push(copy(game));apply(game,a);
+ if(!begun){begun=true;paused=false}
+ if(a.t==='link')bounce={i:a.i,j:a.j,t:motion};
+ refresh();
+ const diff=measure.mean-old;
+ if(p&&!hideRate(game))sparks.push({kind:'pop',p,t:motion,life:.82,good:diff<=0,text:diff?(diff>0?'＋':'')+diff:''});
+ if(a.d!==undefined&&a.t!=='build'&&(!game.lv||!doneNow())){
+  let d=a.d,delta=measure.rows[d].value-was[d].value;
+  say(DN[d]+' · '+(a.t==='club'?(game.split[d]?'已分社':'已合社'):gnames[a.v])+'　'+(delta>0?'+':'')+delta,1400);
+ }
+ let reasonText='';
+ if(a.t==='link'||a.t==='cut'){
+  const reverse=measure.rows.filter((r,i)=>a.t==='link'?r.value>was[i].value:r.value<was[i].value).sort((x,y)=>Math.abs(y.value-was[y.d].value)-Math.abs(x.value-was[x.d].value))[0];
+  if(reverse){
+   const r=reverse,o=was[r.d],sgn=a.t==='link'?1:-1;
+   const why=(r.surge-o.surge)*sgn>.05?(sgn>0?'消息传得更广':'消息传播减少'):(r.cult-o.cult)*sgn>.05?(sgn>0?'关系更集中':'集体压力减轻'):'支持发生变化';
+   reasonText=DN[r.d]+' '+o.value+' → '+r.value+' · '+why
+  }
+ }
+ if(game.lv&&doneNow())showSuccess();
+ else if(reasonText&&!hideRate(game))say(reasonText,2400);else if(!game.ap&&!game.lv)say('行动力用完 · 可进入下一年');
+ return true;
+}
+function undo(){
+ if(!stack.length||game.y>4)return;confirmed=false;forecast=false;game=stack.pop();sparks=[];bounce=null;clearInput();refresh();say('已撤回',750);
+}
+function advance(){
+ if(game.lv){submitLesson();return}
+ if(game.y===7){showEnd();return}
+ if(freeze||drag||view)return;
+ const last=game.y;next(game);stack=[];elapsed=0;tool=0;begun=true;paused=false;sparks=[];clearInput();
+ if(game.y===4)yearFour=copy(game);
+ if(game.y===7){refresh();showEnd();return}
+ refresh();
+ const p=game.plan[game.y-1];
+ say('第 '+game.y+' 年  ·  '+DN[p.d]+' · '+reports[p.k][0],2200);
+}
+function rewind(){
+ if(!yearFour)return;
+ hide();game=copy(yearFour);stack=[];elapsed=0;paused=true;begun=true;speed=1;tool=0;sparks=[];bounce=null;clearInput();refresh();say('回到第四年 · 点继续或直接操作');
+}
+function toggle(){if(game.lv||game.y>6)return;clearInput();begun=true;setPause(!paused);tip()}
+function local(e){const r=board.getBoundingClientRect();const scale=game.count===1?2:1;return {x:(e.clientX-r.left)*560/r.width/scale,y:(e.clientY-r.top)*320/r.height/scale-(game.count===2?80:0)}}
+function nearest(p,no=-1){
+ let id=-1,m=board.getBoundingClientRect().width<600?19:16;
+ for(const i of nodes){if(i===no||area(i)>=game.count)continue;let v=dist(p,poses[i]);if(v<m){m=v;id=i}}
+ return id;
+}
+function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,r=cap(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return unit(p.x-a.x-r*dx,p.y-a.y-r*dy)}
+function strand(p,limit=5){
+ let id=-1;
+ game.e.forEach(([a,b],k)=>{
+  let g=poses[a],h=poses[b],v=yarn(g,h,motion,k),u=g;if(game.lv===5&&Math.min(a,b)===6&&Math.max(a,b)===8)v.y-=32;
+  for(let n=1;n<=9;n++){const q=atLine(g,h,v,n/9),r=segDist(p,u,q);if(r<limit){limit=r;id=k}u=q}
+ });return id
+}
+function scissor(p,q){
+ const cnt=Math.max(1,Math.ceil(dist(p,q)/1.6));
+ for(let j=1;j<=cnt&&swipe.size<game.ap;j++){let k=strand({x:mix(p.x,q.x,j/cnt),y:mix(p.y,q.y,j/cnt)},2.8);if(k>=0)swipe.add(k)}
+}
+function notch(p,d){return cap(Math.round((p.x-ox(d)-51)/89),0,2)}
+function still(p){return p.x>=0&&p.x<560&&p.y>=0&&p.y<320&&(!game.lv||dxy(p)<game.count)}
+board.addEventListener('pointerdown',e=>{
+ if(e.button!==0||view||game.y>4||drag)return;
+ if(previewCity){say(confirmed?'已通过，可以进入全城大考':'点「返回调整」继续操作');return}
+ e.preventDefault();const p=local(e),d=dxy(p),mode=tool;if(!still(p)){clearInput();tip();return}
+ if(game.ap<actionCost(game,keys[mode])){say(game.lv?'行动力不足 · 可撤回或重试':'行动力不足 · 可换工具或进入下一年');return}
+ if(mode===0){
+  const k=nearest(p);
+  if(k<0){clearInput();tip();say('从小人身上拖到另一人',1100);return}
+  drag={mode,start:chosen<0?k:chosen,held:chosen,p,from:p};focus=-1;
+ }else if(mode===1){
+  swipe.clear();pickEdge=strand(p,6);if(pickEdge>=0)swipe.add(pickEdge);
+  drag={mode,p,from:p,path:[p]}
+ }else if(mode===2){
+  if(p.y-oy(d)<95){say('点下方三档规制',1000);return}
+  drag={mode,p,d,v:notch(p,d),from:p}
+ }else{drag={mode,p,from:p,d}}
+ drag.id=e.pointerId;board.setPointerCapture(e.pointerId);
+});
+board.addEventListener('pointermove',e=>{
+ if(view||previewCity||game.y>4||drag&&drag.id!==e.pointerId)return;
+ const p=local(e);onDistrict=still(p)?dxy(p):-1;
+ if(tool===0){focus=nearest(p,drag?.start??-1);board.style.cursor=drag?'grabbing':focus>=0?'grab':'crosshair'}
+ if(tool===1)pickEdge=strand(p,5);
+ if(!drag)return;
+ if(tool===1){scissor(drag.p,p);drag.path.push(p)}
+ if(tool===2)drag.v=notch(p,drag.d);
+ drag.p=p;
+});
+board.addEventListener('pointerup',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const p=local(e),a=drag;drag=null;
+ if(!still(p)){clearInput();tip();return}
+ if(a.mode===0){
+  let to=nearest(p);
+  if(to===a.start&&dist(a.from,p)<7){
+   chosen=a.held===a.start?-1:a.start;focus=-1;tip();return;
+  }
+  if(to<0||to===a.start){clearInput();tip();say('松手时对准另一位居民',1000);return}
+  action({t:'link',i:a.start,j:to},p)
+ }else if(a.mode===1){
+  scissor(a.p,p);
+  const cut=[...swipe].slice(0,game.ap).map(k=>game.e[k]);swipe.clear();pickEdge=-1;
+  if(!cut.length){say('划过或点中绳子',1000);return}
+  for(const [i,j] of cut){
+   let q=atLine(poses[i],poses[j],yarn(poses[i],poses[j],motion,0),.5);
+   sparks.push({kind:'snap',i,j,p:q,t:motion,life:.32});action({t:'cut',i,j},q);if(view||game.lv&&doneNow())break;
+  }
+ }else if(a.mode===2){action({t:'reg',d:a.d,v:notch(p,a.d)},p)}
+ else if(dxy(p)===a.d){
+  if(a.mode===3)action({t:'club',d:a.d},p);else shop(a.d)
+ }
+});
+board.addEventListener('pointercancel',()=>{clearInput();tip()});
+board.addEventListener('pointerleave',()=>{if(!drag){focus=pickEdge=onDistrict=-1}});
+board.addEventListener('contextmenu',e=>{e.preventDefault();clearInput();tip()});
+
+const scenery={};
+for(const count of [2,3])scenery[count]=tiles.map((a,f)=>{let v=document.createElement('canvas');v.width=560;v.height=320;drawVoyage(v.getContext('2d'),count,f,a);return v});
+const difficulty=['全城大考','初级','中级','高级'],yearAP=d=>d===1?8:d===3?5:!d?5:6,initGold=d=>d===1?180:d===3?90:110;
+let initialRates=[];
+const saveKey='lakecity.course.20.v3';
+let completed=0,writable=true,showClue=false,confirmed=false,forecast=false,phaseSave=null;
+const toolCount=()=>!game.lv||game.lv>=6?5:Math.min(game.lv,4);
+const activeIndex=()=>game.lv||(game.diff?0:20);
+const doneNow=()=>cleared(game,measure)&&!(game.lv===15&&game.phase===1)&&!(game.lv===19&&!confirmed);
+const stagePass=()=>game.lv===15&&game.phase===1&&cleared(game,measure);
+const buildingLesson=n=>n>=6&&n<=9;
+const readCount=()=>{try{const m=Number(localStorage.getItem(saveKey));return Number.isInteger(m)&&m>=0&&m<=20?m:0}catch{writable=false;return 0}};
+function completeLevel(n){
+ if(n!==completed+1||previewRun)return;
+ completed=n;
+ try{localStorage.setItem(saveKey,String(Math.max(completed,readCount())))}catch{writable=false}
+}
+function loadCourse(){
+ if(previewRun){completed=20;if(previewRun===21)start(7753,2,true,3);else if(previewRun===20){start(1983,2,true);finalBrief()}else openLevel(previewRun,1983);return}
+ completed=readCount();
+ try{localStorage.setItem(saveKey,String(completed))}catch{writable=false}
+ openLevel(Math.min(completed+1,20));
+ if(completed===20)levelMenu()
+}
+function openLevel(n,seed=randomSeed()){
+ if(!Number.isInteger(n)||n<1||n>20||n>completed+1)return;
+ if(n===20){start(completed===19?1983:seed,completed===19?2:-1,true);if(completed<20)finalBrief();return}
+ hide();document.body.classList.add('training');
+ boot++;game=lesson(n,seed);initialState=copy(game);baseline=qStats(initialState);initialRates=baseline.rows.map(r=>r.value);stack=[];yearFour=null;phaseSave=null;confirmed=false;forecast=false;showClue=false;
+ motion=0;elapsed=0;speed=1;paused=false;begun=false;freeze=false;tool=course[n][6];bounce=null;sparks=[];
+ clearInput();refresh();msg.classList.remove('on');if(n===10&&(completed<10||previewRun))opsIntro()
+}
+function retryLevel(){
+ if(game.lv===15&&game.phase===2&&phaseSave){
+  hide();game=copy(phaseSave);stack=[];tool=0;begun=false;showClue=false;bounce=null;sparks=[];refresh();say('回到第二季');return
+ }
+ if(game.lv)openLevel(game.lv,game.seed);else start(game.seed,game.w,false,game.diff)
+}
+function decorate(){
+ const s=game,n=s.lv,g=measure;
+ const elem=$('lessonHud'),nav=$('seed'),b=$('forward'),tools=$('tools');
+ tools.style.gridTemplateColumns='repeat('+toolCount()+',minmax(0,1fr))';
+ $('townTitle').textContent=unText(n?'湖畔市  /  第 '+n+' 关':s.diff?'自由模式 · '+difficulty[s.diff]+'  /  '+s.seed:'第 20 关 · '+course[20][0]+'');
+ nav.innerHTML=ic('flag',15)+'关卡';nav.title=unText('选择关卡与自由模式');
+ $('new').innerHTML=ic('refresh',15)+(s.diff?'换局':n===15&&s.phase===2?'重试本季':'重试');
+ if(previewCity){for(let k=0;k<5;k++)$('tool'+k).disabled=true;}
+ $('undo').title=unText('撤回上一步 (Z)');
+ $('bottomnote').textContent=unText('《自杀论》课堂游戏 · 仅作理论模拟　/　'+(n?'不限时　·　Z 撤回'+(toolCount()>1?'　·　1–'+toolCount()+' 换工具':''):'空格 暂停　·　Z 撤回　·　1–5 换工具'));
+ board.setAttribute('aria-label',unText((n?'第'+n+'关，'+course[n][0]:'全城模拟')+'。街区互动地图。'));
+ b.className='btn primary';b.disabled=false;
+ if(!n){elem.innerHTML='';$('mission').innerHTML='';toolsAndSaving(s);return}
+ const quads=$('zones').querySelectorAll('.quad');
+ for(let q of quads){
+  if(s.count===1){q.classList.add('solo');q.style.width='100%';q.style.height='100%'}
+  if(s.count===2)q.style.top='25%';
+ }
+ if(s.count===3)$('zones').insertAdjacentHTML('beforeend','<span class="lockedZone">'+ic('lock',14)+' 第 16 关开放</span>');
+ if(n===5)$('wallet').lastElementChild.hidden=true;
+ lessonPanel(s,g,b,elem);toolsAndSaving(s)
+}
+function submitLesson(){
+ if(view||drag||!game.lv)return;
+ if(doneNow()){openLevel(game.lv+1);return}
+ if(stagePass()){
+  phaseTwo(game);phaseSave=copy(game);stack=[];showClue=false;tool=0;begun=false;bounce=null;sparks=[];refresh();say('第二季 · '+game.desc);return
+ }
+ if(game.lv===19&&cleared(game,measure)){
+  if(forecast){forecast=false;showClue=1;refresh();return}
+  forecast=true;confirmed=cleared(game,future(game));
+  showClue=false;
+  refresh();if(confirmed)showSuccess();return
+ }
+ if(!game.ap){retryLevel();return}
+ showClue=showClue===2?0:showClue?2:1;decorate()
+}
+function levelMenu(){
+ const i=activeIndex();
+ const route=chapters.map((name,k)=>'<div class="chapter"><div class="chapterName"><canvas id="flagship'+k+'" width="76" height="46"></canvas><strong>'+name+'</strong></div><div class="rail">'+[1,2,3,4,5].map(j=>{
+  const n=5*k+j,locked=n>completed+1,passed=n<=completed;
+  return '<button class="stop '+(passed?'won ':'')+(i===n?'here ':'')+(isTest(n)?'exam':'')+'" data-do="level:'+n+'" '+(locked?'disabled':'')+' aria-label="第 '+n+' 关 '+course[n][0]+(locked?' 未开放':passed?' 已通过':'')+'"><b>'+n+' '+(passed?ic('ok',14):locked?ic('lock',13):isTest(n)?ic('star',14):'')+'</b><span>'+(n===20?course[n][0]:course[n][1])+'</span></button>'
+ }).join('')+'</div></div>').join('');
+ const free='<div class="freeLine"><strong>'+ic(completed<20?'lock':'star',18)+' 自由模式</strong>'+(completed<20?'<small>通过第 20 关后开放</small>':'')+'<div class="row">'+[1,2,3].map(d=>'<button class="btn '+(d===game.diff?'primary':'')+'" data-do="free:'+d+'" '+(completed<20?'disabled':'')+'>'+difficulty[d]+'</button>').join('')+'</div></div>';
+ show('levels','湖畔市　'+completed+' / 20',route+free+'<p class="muted">'+(previewRun?'教师预览可自由选关。':writable?'通关后自动保存。':'进度只在本次打开期间有效。')+'切换关卡会重新开局。</p>','wide chartroom');
+ four.forEach(d=>drawBlock($('flagship'+d).getContext('2d'),d,38,42,1))
+}
+function localLine(item){if(!item)return '';return DN[item.d]+' · 运转 '+item.value+'% / '+item.min+'% '+(item.pass?'✓':'')}
+function examSchedule(s){
+ const notes=["金线和报社把招聘消息传到邻区。第一年消息传得越远，第四年接单时人手越足。","订单缩水，报酬怎么分？工会或适中的规制有助于协商，第五年更容易调齐人手。","社团合并了。居民还有圈外朋友吗？这一年的圈外支持会影响第六年的新闻冲击。","订单到了，检查人手、协作和运力。这是交棒前最后一次调整。","一条金线中断。提前安排其他联络人，给增加的任务留出运力。","订单猛增，分配争议和新增任务同时到来。提前协调报酬，留出运力。","收入骤降，生产吃紧。交棒前先稳住分配，再为新增任务留足人手。","抢修要统一调度，也要有人运送物资。提前检查该区的协作和运力。","报道沿关系网传播，报社会扩大影响。第三年积累的圈外支持能缓冲冲击。"],g=stats(s),e=g.effects,y=Math.min(6,s.y);
+ return '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:9px">'+s.plan.map((p,i)=>{
+ const r=reports[p.k],now=i+1===y,j=i===4?({8:4,1:5,2:6,10:7}[p.k]):i===5?8:i,gate=s.history[i]?.local||(now?g.local:null);
+ let info='';
+ if(i===0)info='招工消息送达 '+e.staff+'%';
+ if(i===1&&y>=2)info='第 5 年协作 '+(e.trust>0?'+':'')+e.trust;
+ if(i===2&&y>=3)info='有圈外朋友 '+e.support+' / 15';
+ if(i===3||i===4)info=gate?localLine(gate):'运转 ≥ '+(i===3?70:60)+'%';
+ return '<div class="block" style="margin:0;padding:11px 13px;'+(now?'box-shadow:inset 0 0 0 2px #ffda81':'')+'"><b>'+ic(r[1],16)+' 第 '+(i+1)+' 年 · '+DN[p.d]+' · '+r[0]+'</b><div style="margin:5px 0;line-height:1.55;font-size:.92em">'+notes[j]+'</div>'+(info?'<small style="color:#ffdc88">'+info+'</small>':'')+'</div>'
+ }).join('')+'</div>'
+}
+function finalBrief(){
+ show('brief','第 20 关 · '+course[20][0]+'','<div class="block"><b>任职 4 年，卸任后观察 2 年。</b><br>'+course[20][2]+'</div><p>全市 ≤ 12　最高街区 ≤ 18　运转 ≥ 70%</p><p>'+insights[20].hint+' 首次操作后每年 45 秒，空格暂停。额外通过四项考验可得「百年之城」。</p><p>'+'每座建筑消耗{点数}点行动力。'.replace('{点数}',actionCost(game,'build'))+'</p><div class="resActions">'+button('event','六年事件')+button('hide','接管全城','primary')+'</div>')
+}
+
+
+
+
+
+function drawReport(s,age){
+ const p=s.plan[age-1],r=reports[p.k],last=s.plan[5],n=s.plan[age];
+ let line=age<=4?'下年 · '+reports[n.k][0]:age===5?'最后一年':'卸任后';
+ $('event').innerHTML='<div class="eventline"><div class="stamp">'+ic(r[1],23)+'</div><div><strong>'+r[0]+'</strong><small>'+DN[p.d]+'</small></div>'+ic('help',17)+'</div><div class="feed"><span>'+line+'</span><b>末年 · '+DN[last.d]+'新闻</b></div>'
+}
+function spreadNote(s){
+ const g=previewMeasure||measure;
+ if(!s.shock.some(v=>v))return '';
+ const d=s.shock.findIndex(v=>v>0),others=g.rows.filter(r=>r.d!==d&&r.wave>.001).sort((a,b)=>b.wave-a.wave),top=others[0];
+ const unit=r=>Math.round(100*r.wave);
+ if(!top)return '<p>'+DN[d]+'的消息没有传到其他区。</p>';
+ return '<p>消息强度　'+DN[d]+' '+unit(g.rows[d])+' → '+DN[top.d]+' '+unit(top)+'。'+(s.w===0?'本局的消息没有改变年自杀率。':'消息沿金线传递，途中会衰减。')+'</p>'
+}
+function eventBox(){
+ const s=game;
+ if(s.lv){
+  show('event','第 '+s.lv+' 关 · '+course[s.lv][0],'<div class="block"><b>'+ic(s.card,19)+' '+(s.desc||course[s.lv][1])+'</b><p>'+lessonEvent(s)+'</p>'+spreadNote(s)+'</div><div class="resActions">'+(s.lv===10?button('opsIntro','运转图解'):s.lv>2?button('model','计算方法'):button('manual','游戏说明'))+button('hide','继续','primary')+'</div>');return
+ }
+ const y=Math.min(s.y,6),p=s.plan[y-1],r=reports[p.k];
+ if(examCity(s)){show('event',ic('paper',20)+' 六年事件',examSchedule(s)+spreadNote(s)+'<div class="resActions">'+button('district:'+p.d,'本区详情')+button('trials','百年考验')+button('hide','继续','primary')+'</div>','wide');return}
+ const outlook=s.plan.map((a,i)=>'<div class="ledger '+(i+1===y?'current':'')+'"><small>'+(i>=4?'卸任 ':'')+'第 '+(i+1)+' 年</small><b>'+DN[a.d]+'</b><span>'+reports[a.k][0]+'</span></div>').join('');
+ const later=s.plan[4],extra=!s.diff?26:later.k===10?34:later.k===8?12:22;
+ const demand=s.diff===3||!s.diff?'<p class="muted">从第 5 年起，'+DN[later.d]+'的任务量增加 '+extra+'。提前留出余力。</p>':'';
+ show('event',ic(r[1],22)+' '+DN[p.d]+' · '+r[0],'<div class="block">'+r[2]+spreadNote(s)+'</div>'+outlook+demand+'<div class="resActions">'+button('district:'+p.d,'本区详情')+button('trials','百年考验')+button('hide','继续','primary')+'</div>')
+}
+function districtBox(d){
+ const s=previewCity||game,g=previewMeasure||measure,r=g.rows[d];
+ if(!r)return;
+ if(hideRate(s)){
+  show('district',DN[d],'<div class="block"><b>落单 '+r.n+' 人</b>'+(s.lv===2?'<p>联系最多的居民有 '+r.hub+' 条线。</p>':'')+'<p>'+lessonEvent(s)+'</p></div><div class="resActions">'+button('hide','继续','primary')+'</div>');return
+ }
+ const coeff=s.w===1?0:s.w===0?1.22:1;
+ const val=n=>(Math.round(10*n)/10).toFixed(1);
+ const list=[['支持不足',r.iso*coeff],['集体压力',r.cult*coeff],['分配失序',r.anomy*coeff],['管制过严',r.cage*coeff],['消息冲击',r.surge],['往年余波',r.echo]];
+ const last=stack.length&&!previewCity?stats(stack.at(-1)).rows[d]:null;
+ const changes=last?[r.iso-last.iso,r.cult-last.cult,r.anomy-last.anomy,r.cage-last.cage,r.surge-last.surge,r.echo-last.echo].map((x,k)=>x*(k<4?coeff:1)):[];
+ const change=k=>!last||Math.abs(changes[k])<.05?'':'<small class="'+(changes[k]<0?'good':'bad')+'">'+(changes[k]>0?'+':'')+val(changes[k])+'</small>';
+ const max=Math.max(...list.map(v=>v[1]),1);
+ const rows=list.map(([n,v],k)=>'<div class="meterrow"><span>'+n+'</span><div><i style="background:'+(v===max?'#ffb491':'#75cbb7')+';width:'+Math.min(100,v/Math.max(max,5)*100)+'%"></i></div><span>'+change(k)+'</span><b>'+val(v)+'</b></div>').join('');
+ const out=['生产','协作','流通'].map((name,i)=>'<div class="'+(i===r.bottleId?'bad':'')+'">'+name+' <b>'+Math.round([r.prod,r.coord,r.flow][i])+'</b></div>').join('');
+ const line=r.access<=2&&!s.lv?'最多通往一个邻区，流通上限 65。':r.bottleId===2?'要增加运力，金线两端都得换人。':r.bottleId===0?'落单、严管或开办学校都占用人手。':r.bottleId===1?'合社便于调度，工会也能帮助协作。':'本区任务全部完成。';
+ const info='<div class="stats capline"><b>模拟年自杀率　'+r.value+'</b><small>基数 5 ＋ 各项，取整</small></div>'+rows+
+ (changes.some(v=>Math.abs(v)>=.05)?'<small>彩色数字为上一步的变化。</small>':'')+
+ '<div class="block district-meta"><div class="stats"><b>'+gnames[s.reg[d]]+' · '+(r.single?'合社':'分社')+'</b><span>有圈外朋友 '+r.outside+' / 15</span></div><div class="stats"><span>落单 '+r.n+' 人</span><span>每人平均联系 '+val((r.links*2)/15)+' 人</span></div><div class="stats"><span>平均接触 '+val(r.div)+' 个社团</span><span>圈外支持'+(r.depend>.7?'少':r.depend>.4?'有限':'较多')+'</span></div></div>'+
+ (s.lv&&s.lv<10?'':'<div class="stats capline"><b>运转　'+r.economy+'%</b><small>任务量 '+r.demand+' · '+(s.count===1?'本区自给':r.routes+' 对独立联络')+'</small></div><div class="outputs">'+out+'</div><p class="muted">'+line+'</p>');
+ const spread=(s.lv>=9||!s.lv)&&(!!r.offer||!!r.wave||!!r.echo);
+ show('district',(previewCity?'卸任后 · ':'')+DN[d]+' · '+r.txt,info+(spread?'<p class="muted">招工消息强度 '+Math.round(r.offer*100)+'　消息强度 '+Math.round(r.wave*100)+'　'+(r.news?'本区有报社':'')+'</p>':'')+'<div class="resActions">'+button('model','计算方法')+button('hide','继续','primary')+'</div>')
+}
+function modelBox(){
+ show('model','这些数是怎么算的？','<div class="block"><b>街区模拟年自杀率</b><p>用虚构的每 10 万人年率做模拟。以 5 为基数，加上街区的结构压力和消息影响。点区名看每一项。各区人口相同，全市取各区年率的平均值，四舍五入。</p></div>'+
+ '<details open><summary>关系、规制与消息</summary><p>缺少支持对应利己型。第一条关系最有用，朋友的朋友和不同圈子也能提供支持。集体义务重、圈外选择少时，对单一组织的依附加深，对应利他型。圈外支持也包括经由朋友获得的间接联系和学校带来的转岗机会。</p><p>繁荣或衰退会让旧分配标准失效，对应失范型。长期严管限制选择，对应宿命型。宽松每年多 25 金，适中利于日常协作，严苛适合紧急动员。</p><p>同区同旗属于一个社。金线表示跨区，能传递招聘信息和新闻。广场、工会、报社会扩大传播。消息也会留下余波。旗子和金线表示可获得的支持，用来近似衡量依附程度。</p></details>'+
+ '<details><summary>城市运转</summary><p>各区能完成的任务量，取生产、协作、流通和任务需求中最小的值。全市运转等于各区完成量之和除以全市需求，按百分比取整。</p><p>每位居民只能承担一条独立的跨区运输线。全城模拟中，若一个区最多只能通往另一个区，流通上限为 65。</p></details>'+
+ '<details><summary>三个世界</summary><p>涂尔干世界只给结构压力计分。塔尔德世界只给消息及余波计分。混合世界把两者相加，结构压力还会放大冲击、延长余波。三者的运转算法相同。</p><p>这是三种解释的课堂对照，参数为游戏设定。小人代表群体位置，模拟值不用于判断个人风险。</p></details>'+
+ '<div class="resActions">'+button('help','玩法')+button('hide','继续','primary')+'</div>')
+}
+function trialBox(){
+ const s=game,done=s.y===7;
+ const rows=trialNames.map((name,k)=>{
+  const t=s.trials[k],d=s.testSites[k];
+  const who=DN[d]+(s.diff===3&&k<2?'、'+DN[(d+1)%4]:'');
+  return '<div class="trialrow"><div class="stats"><b>'+name+'</b><span>'+who+'</span>'+(done?'<strong class="'+(t.pass?'good':'bad')+'">'+(t.pass?'通过':'未过')+'</strong>':'')+'</div>'+(done?'<div class="stats values">'+['全市 '+t.mean,'最高 '+t.worst,'运转 '+t.ops+'%'].map((z,j)=>'<span class="'+([t.mean<=12,t.worst<=18,t.ops>=70][j]?'good':'bad')+'">'+z+'</span>').join('')+'</div>':'')+'</div>'
+ }).join('');
+ show('trials','百年之城 · 四项考验','<div class="block">'+(s.diff?'第 5、6 年都达标，就能获胜。再从第 6 年末的同一座城出发，分别模拟四种变化。四次都达标，才是「百年之城」。':'第 4 至 6 年都达标才算通过。再从第 6 年末分别模拟四次冲击，全部达标可得「百年之城」。')+'</div>'+rows+'<p class="muted">'+(s.diff===3?'经济变化波及两区，首区多 16 份任务。联络中断会损失至多两条金线。':'经济变化时，事发区多 16 份任务。联络中断会损失至多一条金线。')+'</p><p class="muted">全市 ≤ 12　最高街区 ≤ 18　运转 ≥ 70%</p><div class="resActions">'+button(done?'end':'hide',done?'返回结局':'继续','primary')+'</div>')
+}
+
+const insights=[null,{"concept":"社会整合","source":"涂尔干","why":"这两个人都有朋友了！涂尔干提出了社会整合说，考察的就是个人和群体的联系有多紧密。你连接的那条线，让落单的人有了依靠。","hint":"看看谁的头顶有「…」，谁身上一条线也没有。"},{"concept":"关系集中","source":"网络分析","why":"最忙的人减了负，每个人也依然都还有足够多的朋友。在网络分析中，我们把这些“线”称为“边”，看一张关系网，既要数这些边的数量，也要看这些边都集中在了谁身上。","hint":"看看金圈周围，哪条线的另一端还有别的朋友？"},{"concept":"社会规制与失范","source":"涂尔干","why":"订单翻番，多少奖金才算应得？旧分法一旦失去约束力，群体内部就就可能出现“失范”现象。此时，如何订立新规则，新规则对谁有更大影响，都会改变群体内部的关系。","hint":"既要让奖金分配有章可循，也必须给工人留下选择空间。"},{"concept":"过度整合","source":"涂尔干","why":"集体的义务压过个人的意愿时，就可能会出现“过度整合”。集体强压下，个人不见了。分社后，老朋友关系没变，但无需被迫只依靠一个规则互动，大家的想法可以有所不同。","hint":"朋友还是那些人，能不能让他们分属不同社团？"},{"concept":"整合的两端","source":"涂尔干","why":"涂尔干用整合不足解释利己型自杀，用整合过强解释利他型自杀。在你到来之前，老城里已经有这两种倾向了，感谢你通过社区工作，将人们的关系调整为更加合适的状态","hint":"先找落单的人和最忙的人，再看社团和奖金分法。"},{"concept":"公共领域","source":"哈贝马斯","why":"广场、公园等公共空间为陌生人提供了相识相知的机会。假如有一天，市长决定把公园改成停车场，居民们聚在一起，公开讨论这一决定是否合理，逐渐形成公共意见。这就涉及哈贝马斯所说的“公共领域”了。","hint":"这么多人刚搬来，哪里能让好几个人同时认识？"},{"concept":"职业群体与规制","source":"涂尔干","why":"牵线让工人有了朋友，工会让他们能一起商量报酬。一个职业群体既能给人归属，也能确立分配规则。","hint":"有人缺朋友，工人们还缺一个商量报酬的地方。"},{"concept":"显功能与潜功能","source":"默顿","why":"我们上学是为了学习知识、掌握技能，这些是学校的显功能。但你有没有想过，大学毕业十年后，当年学的知识可能已经忘得差不多了，同宿舍的几个人却依然是你最好的朋友。默顿将这类未被预期和认识到的社会后果称为潜功能。","hint":"除了传授知识，学校还能给人们带来什么？"},{"concept":"大众传播与人际传播","source":"塔尔德","why":"你从来不看热搜，但你的朋友会把热搜讲给你听。早在一百多年前，塔尔德就发现，报纸为人们提供了日常交谈的话题，即使是那些从不读报的人，也会在与他人的交谈中受到报纸的影响。","hint":"消息要先让人听见，再想办法传到对岸。"},{"concept":"有机团结","source":"涂尔干","why":"你身上穿的衣服，有多少人参与了它的生产和运输？其中又有几个人是你认识的？涂尔干发现，现代社会中，人们的职业分工越来越细，个人越来越独立，却也越来越离不开他人。这种建立在社会分工基础上的团结，被称为有机团结。","hint":"即使每个人都有了朋友，这座城市就一定能正常运转吗？"},{"concept":"社会规制与失范","source":"涂尔干","why":"假如你毕业后的月薪是一万元，你会满意吗？如果你的同学普遍月薪三万元呢？涂尔干认为，人的欲望本身没有天然的上限。社会为我们提供了衡量合理欲望的尺度。当社会发生剧烈变化，原有的尺度失去效力，新的尺度尚未建立，失范便可能发生。","hint":"一个街区希望获得更多的经营自由，另一个街区却急需重新确立工资分配的标准。"},{"concept":"宿命型自杀","source":"涂尔干","why":"抢险活动必须听指挥，由统一的规则调度。但是，十年后你从事什么工作，也该由统一的规则来决定吗？当过度规制使个人失去改变自身命运的可能，涂尔干便将与这种处境相关的自杀称为宿命型自杀。","hint":"一个区急着集合队伍，另一个区已经管得太久。"},{"concept":"模仿律","source":"塔尔德与涂尔干","why":"塔尔德认为，模仿是社会生活的基本机制。涂尔干也承认自杀行为可能被模仿，但他追问，个体之间的模仿，足以解释不同社会之间自杀率的差异吗？在《自杀论》中找找答案吧","hint":"还记得你是怎么传播招聘消息的吗？"},{"concept":"群体边界","source":"社会网络分析","why":"你没有增加或减少任何一段友谊，仅仅改变了社团的划分，原来的圈内朋友就可能变成圈外朋友。人与人之间的关系，也会因他们所属群体的变化而获得不同的社会意义。","hint":"哪边缺人协调，哪边恰好是同一个组织管得太多？"},{"concept":"非预期后果","source":"默顿","why":"上一季为赶工、开市做的安排，在第二季反而影响了居民应对消息的能力。默顿将其总结为“非预期后果”，即一次行动常常会带来计划之外的影响。","hint":"第一季要兼顾三个区。下一季会沿用这次的安排。"},{"concept":"过度整合与过度规制","source":"涂尔干","why":"把集体义务置于个人生命之上，就是涂尔干所说的利他型自杀。严管让人看不到出路，就是涂尔干所说的宿命型自杀。两种压力可能在同一场景中并存。","hint":"点军营区，看集体压力和管制压力。减轻压力后，谁来组织行动？"},{"concept":"路径冗余","source":"社会网络分析","why":"换人联络，能分散对某个人的依赖。换路联络，能分散对一座桥的依赖。十个人都走同一座桥，桥断了还是过不去。","hint":"一位居民退出和整座桥关闭，影响的是同一批金线吗？"},{"concept":"交互效应","source":"社会科学研究方法","why":"把新闻的影响单独拿出来看。消息强度相同，分配越混乱、集体压力越大，模拟年率升得越多。这就是交互效应。","hint":"先看两个街区各自承受着什么压力。能让消息照常传播，同时减轻它的影响吗？"},{"concept":"系统韧性","source":"霍林 · 理论拓展","why":"能绕路，还得运得动。桥停用了，最吃紧的街区依然能完成大部分任务。系统受到冲击后保住了基本功能。","hint":"检修会同时切断两区间的全部金线。哪一个区最可能运不出货？"},{"concept":"模型稳健性","source":"社会科学研究方法","why":"把同一套操作放进三个世界，只换解释方式。哪些结果依旧成立？哪些依赖于我们对社会关系和消息传播的假设？","hint":"先看事件卡，提前安排第 5 年的人手和运力。"}];
+
+const manualTitle='游戏说明';
+const manualText='你负责湖畔市的社区工作。先看上方任务，点浅黄色事件卡了解缘由。用行动力帮助居民，过关后看看哪一步带来了变化。';
+const remark='小人代表群体中的位置。所有年自杀率均为虚构的课堂模拟值。';
+const guides=[
+ [1,'spark','行动力','牵线用 1 点行动点。点击撤回，可以拿回行动力。'],
+ [1,'dots','落单','头顶有省略号的人，表示他们还没有和其他人的直接联系。'],
+ [2,'ring','金圈','圈出联系过度集中的居民。'],
+ [3,'trend','模拟年自杀率','区名旁的数字是模拟年自杀率，单位为每 10 万人。'],
+ [4,'flag','社团旗','同区同旗属于一个社。不同社的朋友算圈外朋友。'],
+ [6,'bridge','金线','跨区联系。两端的居民互为圈外朋友。'],
+ [6,'coin','金币','建造设施当然要花金币的啦，点街区查看设施价格。'],
+ [8,'club','圈外朋友','每位居民有一个圈外朋友就计 1 人，多交几个仍计 1 人。'],
+ [9,'case','招聘','绿色波纹表示岗位消息。报社可以让消息传得更远。'],
+ [10,'gear','城市运转','全城实际完成的工作量占任务总量的比例。'],
+ [13,'paper','新闻','粉色波纹表示新闻传播。新闻可以沿金线传到邻区。'],
+ [17,'link','独立联络','两条跨区线若共用一人，运输时只能算一对。']
+];
+const lessonsIntro=[
+ ['factory','生产','能做多少？','工厂做出 100 件货的原料。'],
+ ['club','协作','能组织好多少？','各组工序相互配合，可能只能装好 80 件货。'],
+ ['bridge','流通','能送到多少？','跨区运力只能将 60 件货物送到消费市场。']
+];
+let baseline=null,initialState=null;
+const hideRate=s=>s.lv===1||s.lv===2;
+function emblem(name,n=18){
+ if(name==='bridge')return '<i class="symb goldwire" aria-hidden="true"></i>';
+ if(name==='dots')return '<i class="symb bubble" aria-hidden="true">…</i>';
+ if(name==='ring')return '<i class="symb ring" aria-hidden="true"></i>';
+ return ic(name,n)
+}
+function guideRow(g){return '<div class="gRow"><i>'+emblem(g[1],20)+'</i><strong>'+g[2]+'</strong><span>'+g[3]+'</span></div>'}
+function manual(){
+ const n=game.lv||20;
+ show('manual',manualTitle,'<p class="manualText">'+manualText+'</p><div class="legend">'+guides.filter(g=>g[0]<=n).map(guideRow).join('')+'</div><p class="muted">'+remark+'</p><div class="resActions">'+(n>=10?button('opsIntro','运转图解'):'')+(n>2?button('model','计算方法'):'')+editJump('manual')+button('hide','继续','primary')+'</div>')
+}
+function opsIntro(){
+ show('intro','一笔订单能完成多少？','<div class="shipment">'+lessonsIntro.map(([ico,title,desc,why],i)=>'<div><i>'+emblem(ico,21)+'</i><div><b>'+title+'</b>　'+desc+'<p>'+why+'</p><div class="track"><i style="width:'+(100-i*20)+'%"></i></div></div></div>').join('')+'</div><div class="block">订单要 100 件，实际送到 60 件，运转就是 <b>60%</b>。三个环节里，最慢的一环决定了能完成多少。</div><p class="muted">点区名看各环节。全市按总完成量和总任务量计算。</p><div class="resActions">'+button('hide','去试试','primary')+'</div>')
+}
+function editJump(key){
+ if(!previewRun||typeof window==='undefined'||!window.parent||window.parent===window)return '';
+ return '<button class="btn editJump" data-edit="'+key+'">'+(key==='manual'?'编辑说明':'编辑讲解')+'</button>'
+}
+if(previewRun&&typeof window!=='undefined'&&window.parent!==window)document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-edit]');if(!b)return;
+ window.parent.postMessage({action:'lake-lesson',to:b.dataset.edit},'*')
+});
+function noteCard(n){
+ const c=insights[n];
+ return '<div class="concept"><div class="stats"><b>'+c.concept+'</b><span>'+c.source+'</span></div><p>'+c.why+'</p>'+editJump(n)+'</div>'
+}
+function saveText(){
+ return previewRun?'教师预览 · 不存进度':writable?(completed?'进度已保存 · 第 '+completed+' 关':'过关后自动保存'):'仅本次有效 · 浏览器未保存'
+}
+function progressDetails(){
+ show('progress','关卡进度','<div class="block"><b>'+saveText()+'</b><p>'+(previewRun?'预览不会写入学生的通关记录。':writable?'用同一浏览器打开同一文件，可从已解锁的关卡继续。未过关的操作不会保留。':'无法保存到浏览器，关闭页面会丢失本次进度。')+'</p></div><div class="resActions">'+button('levels','选关')+button('hide','继续','primary')+'</div>')
+}
+function outcome(){
+ const n=game.lv,now=previewMeasure||measure,g0=baseline;
+ const was=targets(initialState,g0),is=targets(game,now);
+ const showVal=(u,v)=>String(v)+u;
+ let arr=[];
+ if(n===15||n===19){
+  const prev=n===19?measure:g0;
+const minOps=g=>Math.min(...g.rows.map(r=>r.economy))+'%';
+arr=n===19?[['交棒前后 · 运转',prev.ops+'%',now.ops+'%'],['最弱街区 · 运转',minOps(prev),minOps(now)],['街区最高年自杀率',prev.worst,now.worst]]:[['第二季 · 全市年率',game.seasonStart.mean,now.mean],['第二季 · 最高年率',game.seasonStart.worst,now.worst],['城市运转',game.seasonStart.ops+'%',now.ops+'%']];
+ }else{
+  is.forEach(([lab,v,,,,u=''],k)=>{
+    const old=was[k];
+    if(old&&old[1]!==v)arr.push([lab,showVal(u,old[1]),showVal(u,v)])
+  });
+ }
+
+ if(n===18){
+ const d=game.focal,old=g0.rows[d],gain=old.wave*old.reach*(4.15+.67*Math.min(now.rows[d].unrest,16));
+ arr=[['同样的消息 · 年率增幅','+'+old.surge.toFixed(1),'+'+gain.toFixed(1)],['街区最高年自杀率',g0.worst,now.worst],['城市运转',g0.ops+'%',now.ops+'%']];
+}
+if(!arr.length)arr.push(['全市模拟年自杀率',g0.mean,now.mean]);
+ return '<div class="receipt">'+arr.slice(0,3).map(x=>'<div><span>'+x[0]+'</span><em>'+x[1]+'</em><i>→</i><b>'+x[2]+'</b></div>').join('')+'</div>'+(n===18?'<small class="muted">'+DN[game.focal]+' · 固定开局的消息和传播范围，只比较街区处境改变前后。</small>':'');
+}
+function showSuccess(){
+ if(!game.lv||!doneNow()||view)return;
+ const n=game.lv;
+ clearTimeout(timer);msg.classList.remove('on');
+ const nextText=n===19?'进入全城大考':isTest(n)?'前往'+chapters[zones(n)]:'下一关';
+ const banner='<div class="winhero"><div class="winstamp">'+ic('star',22)+'<canvas id="passArt" width="84" height="48"></canvas>'+ic('star',20)+'</div><h3>'+course[n][4]+'</h3></div>';
+ show('success','第 '+n+' 关 · 本关通过',banner+outcome()+noteCard(n)+'<div class="savednote">'+ic(writable?'ok':'alert',14)+saveText()+'</div><div class="resActions">'+button('hide','看地图')+button('restart','再试一次')+button('proceed',nextText+ic('next',15),'primary')+'</div>','passcard');
+ drawBlock($('passArt').getContext('2d'),zones(n)-1,42,44,1)
+}
+function zoneLabels(s,g){
+ const achieved=!!s.lv&&doneNow(),skip=hideRate(s);
+ return g.rows.map((r,d)=>{
+  const ok=s.lv?lessonFine(s,r):r.value<=18;
+  const kind=r.icon;
+  const label=skip?'':('<b>'+r.value+'</b>');
+  let tip=achieved?'':r.txt;
+  if(!achieved&&s.lv===17){tip=r.routes+' 对联络'}
+if(!achieved&&s.lv===19&&r.value<=11){tip='运转 '+r.economy+'%'}
+if(s.lv===1||s.lv===2)tip=r.n?'落单 '+r.n+' 人':s.lv===2&&r.hub>4?'联系集中':'';
+  const badge=achieved?'<div class="symptom fine">'+ic('ok',13)+'达标</div>':tip?'<div class="symptom '+(((s.lv===17||s.lv===19)?ok:kind==='ok')?'fine':'')+'">'+ic(s.lv===17||s.lv===19?(ok?'ok':'alert'):kind,13)+tip+'</div>':'';
+  return '<div class="quad" style="left:'+ox(d)/5.6+'%;top:'+oy(d)/3.2+'%;--mark:'+(ok?'#91e3b6':'#ffab85')+'"><button class="zone '+(skip?'noRate':'')+'" data-do="district:'+d+'" title="查看街区详情">'+DN[d]+label+'</button>'+badge+'</div>'
+ }).join('')
+}
+function toolsAndSaving(s){
+ const btn=$('saveBadge');
+ btn.innerHTML=ic(writable?'ok':'alert',14)+saveText();
+ $('manualBtn').innerHTML=ic('paper',15)+'说明';
+ for(let i=0;i<5;i++){
+  const text=s.lv&&s.lv<=4?'每次 '+actionCost(s,keys[i])+' 点':ic('spark',11)+actionCost(s,keys[i]);
+  $('tool'+i).innerHTML='<kbd>'+(i+1)+'</kbd>'+ic(keys[i],24)+'<span><strong>'+names[i]+'</strong><small>'+text+'</small></span>'
+ }
+}
+function miniGuide(n){
+ const which=({1:0,2:2,3:3,4:4,6:5,8:7,9:8,10:9,13:10,17:11})[n];
+ if(which==null)return '';
+ const g=guides[which];
+ const intro=n===1?'省略号表示落单。牵线用 1 点行动力。':g[3];
+ return '<button class="miniGuide" data-do="'+(n===10?'opsIntro':'manual')+'">'+emblem(n===1?'dots':g[1],17)+'<span>'+intro+'</span>'+ic('help',13)+'</button>'
+}
+function kickoff(n){
+ const s=game;
+ return stagePass()?'第一季已达标，准备迎接下一季。':previewCity?'现在看到的是卸任后的城市。':lessonTask(s)
+}
+function courseTip(){
+ const s=game,l=s.lv;
+ let line=how[tool];
+ if(l===1)line='拖动或依次点两位带「…」的居民。';
+ if(l===2&&tool===1)line='点一根线剪断。先看看哪条线可以少。';
+ if(l===4&&tool===3)line='所谓“分社”，即分属不同社团，目前整齐划一步伐的样子，即所有人群中只有一个社团';
+ if(l===17&&tool===0)line='每区至少 4 对，金线两端都要换人。同一座桥上的线会一起中断。';
+ if(chosen>=0)line='再点一位居民，或按 Esc 取消。';
+ if(!s.ap)line='行动力用完了。可以撤回，也可以重试。';
+ if(stagePass())line='第一季达标。下季另给 5 点行动力，余点不结转。';
+ if(l===19&&forecast&&!confirmed)line='这是卸任后的城市。返回调整，另找联络人绕过断桥。';
+ if(doneNow())line=course[l][4];
+ $('tip').innerHTML=ic(doneNow()||stagePass()?'ok':'hint',17)+'<span>'+line+'</span>'
+}
+function agendaRow(lab,v,rel,goal,ok,pct=''){
+ const s=game,n=s.lv;
+ if(n===1)return '<div class="taskOne"><b>'+(v?'还有 '+v+' 人落单':'人人都有朋友了')+'</b><div class="twoFaces"><canvas id="pair" width="94" height="35"></canvas></div><span>'+(v?'让每个人都有联系':'可以进入下一关')+'</span></div>';
+ let end=rel==='≤'?'最多 ':rel==='≥'?'至少 ':rel==='＝'?'目标 ':rel+' ';
+ return '<div class="target"><div><span>'+lab+'</span>'+(rel?'<b>'+end+goal+pct+'</b>':'')+'</div><strong class="'+(ok?'good':'bad')+'">'+(ok?ic('ok',16):'')+v+pct+'</strong></div>'
+}
+function pairArt(){
+ const c=$('pair').getContext('2d'),ls=nodes.slice(0,15).filter(i=>!measure.degree[i]);
+ const pair=[ls[0]??6,ls[1]??(ls[0]===7?6:7)];
+ if(!ls.length&&edge(game,6,7)>=0)wire(c,{x:24,y:21},{x:70,y:21},{x:47,y:30},ink,sea,2.3);
+ pair.forEach((n,k)=>{const x=24+46*k;drawCitizen(c,n,x,31,0,k?1:-1,false);if(ls.includes(n)){for(let t=-2;t<=2;t+=2)fill(c,x+t,7,1,1,ivory)}})
+}
+function lessonPanel(s,g,b,elem){
+ const n=s.lv,idx=(n-1)%5;
+ const reached=doneNow(),nextPhase=stagePass(),canTest=n===19&&cleared(s,g)&&!confirmed;
+ if(reached)completeLevel(n);
+ const agenda=targets(s,previewMeasure||g),mark=reached||nextPhase;
+ const [title,topic]=course[n];
+ const indicator=previewCity&&!confirmed?'卸任未达标':mark?(nextPhase?'第一季达标':'本关通过'):n===15?'第 '+s.phase+' 季':topic;
+ $('mission').innerHTML='<span class="number">第 '+n+' 关</span><b>'+title+'</b><span class="purpose">'+kickoff(n)+'</span>';
+ const header='<div class="pane intro '+(mark?'solved':'')+'"><div class="stats"><b>'+(previewCity?'卸任后':mark?'已达标':'本关目标')+'</b><span class="tag">'+(mark?ic('ok',14):isTest(n)?ic('star',14):'')+indicator+'</span></div><div class="way">'+[0,1,2,3,4].map(j=>'<i class="'+(j<idx||j===idx&&reached?'past':j===idx?'now':'')+'"></i>').join('')+'</div></div>';
+ const ev=s.desc?'<button class="bulletin" data-do="event" title="点开了解事件背景">'+ic(s.card,19)+'<strong>'+s.desc+'</strong>'+ic('help',16)+'</button>':'';
+ const preview=previewCity?'<div class="forecast '+(confirmed?'good':'bad')+'">卸任后 · '+DN[s.roadFrom]+'与'+DN[s.side]+'断桥</div>':'';
+ const mini=mark||showClue?'':miniGuide(n);
+ 
+ const panel=n>=3&&n<=10&&agenda.length<=2&&!showClue?'<div class="before"><div class="stats"><b>模拟年自杀率</b><span>开局　→　现在</span></div>'+g.rows.map((r,d)=>{
+ const v=initialRates[d],y=r.value;
+ return '<div class="miniRate"><span>'+DN[d]+'</span><strong>'+v+'</strong><span>→</span><b class="'+(v===y?'':v>y?'good':'bad')+'">'+y+'</b></div>'
+ }).join('')+'</div>':'';
+ const goals='<div class="pane goals">'+agenda.map(t=>agendaRow(...t)).join('')+preview+panel+(n<3?'':'<small>模拟年自杀率 · 每 10 万人</small>')+'</div>';
+ const assist=showClue&&!mark?'<div class="clue">'+ic('hint',17)+'<span>'+(showClue===2?lessonClue(s):insights[n].hint)+'</span></div>':'';
+ elem.innerHTML=header+ev+goals+mini+assist+(reached?'<button class="recapLink" data-do="recap">'+ic('star',15)+'回看讲解</button>':'');
+ if(n===1)pairArt();
+ if(reached)b.innerHTML=(n===19?'进入全城大考':isTest(n)?'前往'+chapters[zones(n)]:'下一关')+ic('next',18);
+ else if(nextPhase)b.innerHTML='进入第二季'+ic('next',18);
+ else if(canTest&&forecast)b.innerHTML=ic('undo',18)+'返回调整';
+ else if(canTest)b.innerHTML='交棒测试'+ic('flag',18);
+ else if(!s.ap)b.innerHTML=ic('refresh',17)+(s.phase===2?'重试本季':'重试本关');
+ else{b.innerHTML=ic('hint',18)+(showClue===2?'收起提示':showClue?'看看具体做法':'给我提示');b.className='btn clueButton'}
+}
+function lessonHelp(){
+ const n=game.lv;
+ const list=how.slice(0,toolCount()).map((t,k)=>'<div>'+ic(keys[k],21)+'<b>'+names[k]+'</b><span>'+t+'</span></div>').join('');
+ show('help','第 '+n+' 关 · '+course[n][0],'<div class="block">'+lessonEvent(game)+'</div><div class="steps">'+list+'</div><p>'+ic('spark',14)+' 点撤回可拿回行动力。</p><div class="resActions">'+([9,11,12,13,14,17,18,19].includes(n)?button('reroll','换个情境'):'')+(n===10?button('opsIntro','运转图解'):'')+button('manual','游戏说明')+button('hide','继续','primary')+'</div>')
+}
+
+const modal=$('modal');
+function button(a,t,cl=''){return '<button '+(a==='rollplay'?'id="rollplay" ':'')+'class="btn '+cl+'" data-do="'+a+'">'+t+'</button>'}
+function show(page,title,html,cl=''){
+ const old=modal.querySelector('.dialog')?.scrollTop||0,keep=view===page;
+ clearInput();anim=null;view=page;modal.hidden=false;$('root').inert=true;
+ modal.innerHTML='<article class="dialog '+cl+'" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="panelTop"><h2 id="mt">'+title+'</h2><button class="keybtn" data-do="'+(page==='replay'||page==='trials'&&game.y===7?'end':'hide')+'" aria-label="关闭">'+ic('close')+'</button></div>'+html+'</article>';
+ modal.querySelector('.dialog').scrollTop=keep?old:0;
+}
+function hide(){view='';modal.hidden=true;modal.innerHTML='';$('root').inert=false;anim=null}
+function shop(d){
+ const s=game;
+ show('shop',DN[d]+' · 建造', '<div class="stats" style="margin-bottom:12px"><b>'+ic('coin')+' '+s.gold+'　'+ic('spark',14)+' '+buildPrice(s)+'</b><small>已建 '+s.built[d].length+' / 2　次年净收入 '+wage(s)+'</small></div><div class="grid">'+facilities.map(([name,cost,a,b],k)=>{
+  if(s.lv&&!avail(s.lv).includes(k))return '';
+  if(!s.lv&&k===2)a='优先帮没有圈外朋友的居民跨圈结伴，持续三年';
+  const blocked=has(s,d,k)?1:s.built[d].length>=2?2:s.gold<cost?3:0,dis=['','已建','已满','金币不足'][blocked];
+  return '<button class="card" data-do="place:'+d+':'+k+'" '+(blocked?'disabled':'')+'><canvas id="preview'+k+'" width="33" height="26"></canvas><span><span class="price">'+(blocked===3?ic('coin',14)+cost+' · 不足':dis||ic('coin',14)+cost)+'</span><b>'+name+'</b><small class="boost">＋ '+a+'</small><small class="cost">− '+b+'</small></span></button>'
+ }).join('')+'</div><p class="muted">点设施直接落成。建错可以撤回。</p>','wide');
+ facilities.forEach((_,k)=>$('preview'+k)&&drawFacility($('preview'+k).getContext('2d'),k,16,24,1));
+}
+function help(){
+ if(game.lv){lessonHelp();return}
+ show('help','市长手册','<div class="block"><b>'+(game.diff?'任职 4 年，卸任后连续 2 年达标':'任职四年，交棒后观察两年。第 4、5、6 年都要达标。')+'</b><br>全市 ≤ 12　最高街区 ≤ 18　运转 ≥ 70%</div><div class="steps">'+how.map((v,k)=>'<div>'+ic(keys[k],21)+'<b>'+names[k]+'</b><span>'+(k===4?ic('spark',13)+' '+buildPrice(game)+'　':'')+v+'</span></div>').join('')+'</div><p>每年 45 秒，补 '+yearAP(game.diff)+' 点行动力，最多结转 2 点。空格暂停，暂停时可以操作。事件卡可查看后续安排。</p><div class="resActions">'+button('model','计算方法')+button('trials','百年考验')+button('hide','继续','primary')+'</div>')
+}
+function settings(diff=game.diff||2){
+ if(completed<20)return levelMenu();
+ show('settings','自由模式','<div class="settings"><label for="dif">难度</label><select id="dif">'+[1,2,3].map(d=>'<option value="'+d+'" '+(d===diff?'selected':'')+'>'+difficulty[d]+' · 每年 '+yearAP(d)+' 点 / 开局 '+initGold(d)+' 金 · 建造 '+actionCost({diff:d},'build')+' 点</option>').join('')+'</select></div><div class="settings"><label for="code">四位局号</label><div class="row" style="gap:8px"><input type="text" inputmode="numeric" maxlength="4" id="code" value="'+(game.diff?game.seed:randomSeed())+'">'+button('roll','随机')+'</div></div><div class="settings"><label for="world">世界规则</label><select id="world"><option value="-1">隐藏世界 · 随局号</option>'+WN.map((w,k)=>'<option value="'+k+'">'+w+'</option>').join('')+'</select></div><div class="block"><small>同局号保留地图与事件。选「隐藏世界」时，规则在结局揭晓。适合全班同局挑战。</small></div><p id="err" class="bad"></p><p class="muted">高级模式任务更重，卸任后有两轮冲击。</p><div class="resActions">'+button('hide','取消')+button('start','开始新局','primary')+'</div>')
+}
+function endTable(q){
+ return '<div class="evalrow labels"><span>年末</span><span>全市 ≤12</span><span>最高 ≤18</span><span>运转 ≥70%</span><span>达标</span></div>'+q.history.map((h,i)=>'<div class="evalrow"'+(!q.diff&&i>=3?' style="background:#ffffff08"':'')+'><span>第 '+(i+1)+' 年</span>'+[h.mean,h.worst,h.ops].map((v,k)=>'<span class="'+((k===0?v<=12:k===1?v<=18:v>=70)?'good':'bad')+'">'+v+(k===2?'%':'')+'</span>').join('')+'<span class="'+(h.pass?'good':'bad')+'">'+(h.pass?'✓':'—')+'</span></div>').join('')
+}
+function showEnd(){
+ const s=game,h=s.history,last=h[5],won=(!!s.diff||h[3].pass)&&h[4].pass&&last.pass;
+ if(s.y!==7)return;
+ if(!s.diff&&won){completeLevel(20);toolsAndSaving(s)}
+ let cue='';
+ if(!won){
+  const missed=!s.diff&&!h[3].pass?3:h[4].pass?5:4,g=stats(replay(s,s.w).steps.filter(f=>f.s.y===missed+1).at(-1).s);
+  const place=g.rows.slice().sort((a,b)=>b.value-a.value)[0],slow=g.rows.slice().sort((a,b)=>a.economy-b.economy)[0];
+  cue='第 '+(missed+1)+' 年未达标 · '+(h[missed].local&&!h[missed].local.pass?localLine(h[missed].local):g.ops<70?DN[slow.d]+'运转最低，受限于'+slow.bottle+'。':DN[place.d]+'年自杀率最高，'+place.txt+'。');
+ }
+ const score=s.trials.filter(t=>t.pass).length;
+ show('result',(s.diff?difficulty[s.diff]:won?'大考通过':'大考未过')+' · '+s.seed+' · '+WN[s.w],'<h3 class="ending">'+(won?ic('star',28)+' ':'')+ending(s)+'</h3><div class="summary">'+(won?(s.diff?'卸任两年均达标。':course[20][4]):cue)+'</div>'+(!s.diff&&won?noteCard(20)+'<p class="muted">第 6 年 · 全市年率 · '+WN.map((v,w)=>v+' '+(w===s.w?h[5]:replay(s,w).q.history[5]).mean).join('　')+'</p>'+'<div class="savednote">'+saveText()+'</div>':'')+endTable(s)+'<button class="testlink" data-do="trials">'+ic('star',19)+' 百年考验　'+score+' / 4 '+ic('next',15)+'</button><p class="muted">'+WT[s.w]+'</p><div class="resActions">'+button('replay',ic('film')+' 三世界回放','primary')+button('rewind','重玩第四年')+button('retry','重开本局')+(!s.diff&&won?button('levels','自由模式','primary'):button('again',s.diff?'随机新局':'换一道题'))+'</div>')
+}
+const actName=a=>a.t==='link'?'牵线':a.t==='cut'?'剪线':DN[a.d]+' · '+(a.t==='reg'?'调规制':a.t==='club'?'改社团':facilities[a.k][0]);
+function theatre(){
+ const sims=WN.map((_,w)=>replay(game,w)),len=sims[0].steps.length;
+ show('replay','平行世界 · 同一局操作','<div class="theatres">'+WN.map((n,w)=>'<section class="world '+(game.w===w?'origin':'')+'"><div class="stats"><strong>'+n+'</strong><small>'+(game.w===w?'你的一局':'对照')+'</small></div><canvas id="scr'+w+'" width="560" height="320"></canvas><div id="rstat'+w+'" class="stats"></div><canvas id="chart'+w+'" width="480" height="94"></canvas><div class="block">'+WT[w]+'</div></section>').join('')+'</div><div class="timeline">'+button('rollplay',ic('pause',14),'keybtn')+'<b id="ryear"></b><input id="seek" type="range" aria-label="回放进度" min="0" max="'+(len-1)+'" value="0"><span id="ract" style="min-width:112px;text-align:right"></span></div><div class="stats" style="margin-top:12px"><small>曲线为全市模拟年自杀率，虚线为 12。三组使用相同人口、事件与操作。</small>'+button('end','返回结局')+'</div>','theatre');
+ anim={sims,i:0,f:0,len,play:true,before:-1,cache:[]};
+ $('seek').addEventListener('input',e=>{if(!anim)return;anim.i=+e.target.value;anim.play=false;anim.f=0;drawReplay()});
+ drawReplay();
+}
+function curve(c,steps,i){
+ c.clearRect(0,0,480,94);c.fillStyle='#0b2531';c.fillRect(0,0,480,94);
+ const xy=(n,v)=>[14+452*n/(steps.length-1),83-v*1.28];
+ c.strokeStyle='#77ddb8';c.setLineDash([5,4]);c.lineWidth=1.3;c.beginPath();c.moveTo(...xy(0,12));c.lineTo(...xy(steps.length-1,12));c.stroke();c.setLineDash([]);
+ let z=steps[0].s.y;
+ for(let n=1;n<steps.length;n++)if(steps[n].s.y!==z){z++;let x=xy(n,0)[0];fill(c,x,2,1,88,'#284954')}
+ c.beginPath();c.strokeStyle='#ffcf69';c.lineWidth=3;c.lineJoin='round';for(let j=0;j<=i;j++){const [x,y]=xy(j,steps[j].v);if(j===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();
+ circle(c,...xy(i,steps[i].v),4,ivory)
+}
+function drawReplay(){
+ let a=anim;if(!a)return;
+ const end=a.i===a.len-1;
+ if(a.before!==a.i){
+  a.before=a.i;
+  const snap=a.sims[0].steps[a.i],s=snap.s;
+  $('ryear').textContent=unText('第 '+s.y+' 年');$('ract').textContent=unText(end?'终局':snap.a?actName(snap.a):reports[s.plan[s.y-1].k][0]);$('seek').value=a.i;
+  for(let w=0;w<3;w++){
+   let sim=a.sims[w],f=sim.steps[a.i],g=stats(f.s);
+   a.cache[w]=g;
+   $('rstat'+w).innerHTML='<b>全市 '+g.mean+'</b><span>最高 '+g.worst+'</span><span>运转 '+g.ops+'%</span><strong class="'+(g.pass?'good':'bad')+'">'+(end?ending(sim.q):g.pass?'达标':'—')+'</strong>';
+   if(!sim.ready){sim.steps.forEach(e=>e.v=stats(e.s).mean);sim.ready=true}
+   curve($('chart'+w).getContext('2d'),sim.steps,a.i)
+  }
+ }
+ const icon=a.play?'pause':end?'refresh':'play';
+ if($('rollplay').dataset.icon!==icon){$('rollplay').innerHTML=ic(icon,14);$('rollplay').dataset.icon=icon;$('rollplay').setAttribute('aria-label',unText(icon==='pause'?'暂停回放':'播放'))}
+ for(let w=0;w<3;w++){
+  const q=a.sims[w].steps[a.i].s,g=a.cache[w];
+  paint($('scr'+w).getContext('2d'),q,g,motion,posture(q,g,motion),true)
+ }
+}
+function flipReplay(){
+ if(anim.i===anim.len-1){anim.i=0;anim.f=0;anim.play=true}else anim.play=!anim.play;
+ drawReplay()
+}
+const randomSeed=()=>1000+Math.floor(Math.random()*9000);
+document.addEventListener('click',e=>{
+ if(e.target===modal){if(view==='replay'||view==='trials'&&game.y===7)showEnd();else hide();return}
+ const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
+ const [a,i,j]=b.dataset.do.split(':');
+ if(a==='hide'){hide();tip()}
+ if(a==='manual')manual();
+ if(a==='progress')progressDetails();
+ if(a==='opsIntro')opsIntro();
+ if(a==='recap')showSuccess();
+ if(a==='proceed'){hide();submitLesson();return}
+ if(a==='help')help();
+ if(a==='event')eventBox();
+ if(a==='district')districtBox(+i);
+ if(a==='model')modelBox();
+ if(a==='trials')trialBox();
+ if(a==='levels')levelMenu();
+ if(a==='level'){if(+i===game.lv||+i===20&&!game.lv&&!game.diff){hide();return}openLevel(+i)}
+ if(a==='restart'){if(game.diff)settings();else retryLevel()}
+ if(a==='hint'){showClue=!showClue;decorate()}
+ if(a==='free')settings(+i);
+ if(a==='reroll')openLevel(game.lv);
+ if(a==='settings')settings();
+ if(a==='roll')$('code').value=randomSeed();
+ if(a==='start'){
+  let txt=$('code').value.trim();
+  if(!/^[1-9][0-9]{3}$/.test(txt)){$('err').textContent=unText('局号范围为 1000 到 9999');return}
+  start(+txt,+$('world').value,false,+$('dif').value)
+ }
+ if(a==='full'){
+  try{let p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p.catch(()=>say('浏览器不支持全屏'))}catch{say('可用浏览器的全屏键')}
+ }
+ if(a==='tool'&&!previewCity)choose(+i);
+ if(a==='pause')toggle();
+ if(a==='speed'){speed=speed===1?2:speed===2?4:1;$('speed').textContent=unText(speed+'×')}
+ if(a==='undo')undo();
+ if(a==='place'){
+  const d=+i,k=+j;hide();
+  if(action({t:'build',d,k},{x:ox(d)+240,y:oy(d)+60})&&!view){say(DN[d]+' · '+facilities[k][0]+'落成');choose(0)}
+ }
+ if(a==='next')advance();
+ if(a==='retry')start(game.seed,game.w,false,game.diff);
+ if(a==='again')start(randomSeed(),-1,false,game.diff);
+ if(a==='rewind')rewind();
+ if(a==='replay')theatre();
+ if(a==='rollplay')flipReplay();
+ if(a==='end')showEnd()
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(view==='replay'||view==='trials'&&game.y===7)showEnd();else if(view)hide();else if(!previewCity){clearInput();choose(0)}
+  return
+ }
+ if(view||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key.toLowerCase()==='z')undo();
+ if(!previewCity&&game.y<=4&&/^[1-5]$/.test(e.key))choose(+e.key-1);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!game.lv&&begun&&game.y<7){setPause(true);clearInput();tip()}});
+function frame(ms){
+ if(!last)last=ms;
+ let dt=Math.min(.16,Math.max(0,(ms-last)/1000));last=ms;
+ if(document.hidden){requestAnimationFrame(frame);return}
+ if(!game.lv&&!view&&!paused&&!drag&&chosen<0&&game.y<7){
+  elapsed+=dt*speed;if(elapsed>=seconds()){advance();elapsed=0}
+  let value='0:'+timeTag(seconds()-elapsed);if(game.y<7&&$('time').textContent!==value)clock()
+ }
+ if(anim&&anim.play){
+  anim.f+=dt;
+  if(anim.f>=(anim.sims[0].steps[anim.i].a ? .68 : 1.18)){
+   anim.f=0;anim.i++;
+   if(anim.i>=anim.len-1){anim.i=anim.len-1;anim.play=false}
+  }
+ }
+ if((!view&&(!paused||!begun||sparks.length))||anim?.play)motion+=dt;
+ if(ms-drew>=(anim?60:31)){
+  drew=ms;
+  if(anim)drawReplay();
+  else if(!view){
+   sparks=sparks.filter(o=>motion-o.t<o.life);
+   if(!drag&&chosen<0&&(!paused||!begun||!poses.length))poses=posture(previewCity||game,previewCity?previewMeasure:measure,motion);
+   paint(pen,previewCity||game,previewCity?previewMeasure:measure,motion,poses);
+  }
+ }
+ requestAnimationFrame(frame);
+}
+function init(){
+ const l=$('logo').getContext('2d');drawFacility(l,2,16,28,0);fill(l,16,1,1,9,'#ebdbac');fill(l,17,1,8,5,'#ff8164');fill(l,25,2,2,4,'#ffd56d');
+ $('tools').innerHTML=names.map((name,k)=>'<button id="tool'+k+'" class="tool" title="'+how[k]+'" data-do="tool:'+k+'"><kbd>'+(k+1)+'</kbd>'+ic(keys[k],24)+'<span><strong>'+name+'</strong><small>'+ic('spark',11)+actionCost(game,keys[k])+'</small></span></button>').join('');
+ $('help').innerHTML=ic('help',15)+'玩法';$('new').innerHTML=ic('refresh',15)+'换局';$('full').innerHTML=ic('full',16);$('undo').innerHTML=ic('undo',18)+'撤回';
+ loadCourse();paint(pen,game,measure,motion,poses);requestAnimationFrame(frame);
+}
+let last=0,drew=0;
+init();
+
+})();
+</script>
+</body></html>
